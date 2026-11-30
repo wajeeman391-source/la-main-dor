@@ -313,6 +313,29 @@ footer p{color:#99958c!important}
 .cart-controls button{border-color:#c9a65e!important;color:inherit!important}
 @media(max-width:900px){.future-hero{grid-template-columns:1fr 1fr;padding:45px 5%;min-height:540px}.hero-visual{height:420px}.future-toolbar{grid-template-columns:1fr 1fr!important}.future-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.future-category-grid{grid-template-columns:repeat(4,1fr)!important}.future-model-grid .model-card{height:350px}.future-brand-note{grid-template-columns:1fr 2fr}.note-mark{display:none}}
 @media(max-width:650px){header{position:relative;justify-content:center!important}.future-hero{grid-template-columns:1fr;padding:42px 6% 55px}.future-hero h1{font-size:68px!important}.hero-visual{justify-self:center;height:420px;margin:10px 12px 0 0;max-width:100%}.hero-index{margin-top:40px}.section,.model-editorial,.film-section{padding:65px 5%!important}.section-heading{align-items:start;flex-direction:column}.section-side{max-width:none}.future-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.future-model-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.future-model-grid .model-card{height:300px}.future-model-grid .model-card:nth-child(2),.future-model-grid .model-card:nth-child(5){margin-top:0}.future-film .film-gallery{grid-template-columns:1fr}.future-toolbar{grid-template-columns:1fr 1fr!important}.future-toolbar .search{grid-column:1/-1}.future-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 10px!important}.product-buy{grid-template-columns:1fr!important}.product-buy .add{width:100%!important}.future-brand-note{grid-template-columns:1fr;padding:65px 7%}.note-mark{display:block;text-align:left;font-size:22px}.brand-logo{width:175px!important}nav{display:none!important}}
+
+/* Extensions de l'univers LA MAIN D'OR */
+.extra-univers,.services-section,.faq-section{max-width:none!important;padding-left:max(6%,calc((100% - 1220px)/2))!important;padding-right:max(6%,calc((100% - 1220px)/2))!important}
+.occasion-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.occasion-grid a{min-height:170px;padding:24px;border:1px solid #ffffff24;background:linear-gradient(135deg,#191a18,#0b0c0b);color:#f4f1ea;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;transition:.25s}
+.occasion-grid a:hover{border-color:#c6a15b;transform:translateY(-4px)}
+.occasion-grid span,.service-grid article>span{font-size:10px;letter-spacing:.2em;color:#c6a15b}
+.occasion-grid strong{font:24px Georgia,serif;font-weight:400}
+.occasion-grid small{font-size:11px;letter-spacing:.08em;color:#c8c2b6}
+.service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.service-grid article{padding:25px 20px;border:1px solid #ffffff24;min-height:250px;display:flex;flex-direction:column;background:#111210}
+.service-grid h3{font:25px Georgia,serif;font-weight:400;margin:24px 0 10px}
+.service-grid p,.faq-list p{font-size:13px;line-height:1.8;color:#bcb8ae}
+.service-grid a{margin-top:auto;color:#d7bd80;font-size:11px;text-decoration:none;letter-spacing:.08em}
+.faq-list{max-width:900px;border-top:1px solid #ffffff30}
+.faq-list details{border-bottom:1px solid #ffffff30;padding:20px 4px}
+.faq-list summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font:21px Georgia,serif}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary span{color:#c6a15b;font:20px Arial}
+.faq-list details[open] summary span{transform:rotate(45deg)}
+.faq-list p{max-width:720px;margin:16px 0 2px}
+@media(max-width:800px){.occasion-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.occasion-grid,.service-grid{grid-template-columns:1fr}.occasion-grid a{min-height:140px}.service-grid article{min-height:210px}.faq-list summary{font-size:18px}}
 </style>
 </head>
 <body id="accueil">
@@ -383,14 +406,43 @@ footer p{color:#99958c!important}
       <div class="section-heading"><div><p class="kicker">04 — LE VESTIAIRE</p><h2>LA COLLECTION<br><em>À DÉCOUVRIR.</em></h2></div><p class="section-side">Chaque pièce est présentée sur une silhouette.<br>Choisis ta taille, ajoute au panier, compose ton look.</p></div>
       <div class="shop-toolbar future-toolbar">
         <input class="search" id="search" type="search" placeholder="Rechercher une pièce, un style…" aria-label="Rechercher dans la collection">
-        <select id="category-select" aria-label="Filtrer par catégorie"><option value="Tous">Toutes les catégories</option><option>Femme</option><option>Homme</option><option>Vestes</option><option>Robes</option><option>Manteaux</option><option>Costumes</option><option>Chemises</option><option>Maille</option><option>Pantalons</option><option>Chaussures</option><option>Sacs</option><option>Accessoires</option></select>
+        <select id="category-select" aria-label="Filtrer par catégorie"><option value="Tous">Toutes les catégories</option><option>Femme</option><option>Homme</option><option>Vestes</option><option>Robes</option><option>Manteaux</option><option>Costumes</option><option>Chemises</option><option>Maille</option><option>Pantalons</option><option>Chaussures</option><option>Sacs</option><option>Accessoires</option><option>Jupes</option><option>Tops</option><option>Jeans</option><option>Polos</option><option>Blousons</option></select>
         <select id="sort-select" aria-label="Trier les articles"><option value="featured">Sélection de la maison</option><option value="low">Prix croissant</option><option value="high">Prix décroissant</option><option value="az">Nom A à Z</option></select>
         <button class="filter favorites-filter" id="favorites-filter" type="button">♡ Mes favoris <span id="favorite-count">0</span></button>
       </div>
-      <div class="collection-meta"><span id="result-count">24 pièces</span><span>IMAGES ÉDITORIALES · LA MAIN D’OR</span></div>
+      <div class="collection-meta"><span id="result-count">48 pièces</span><span>IMAGES ÉDITORIALES · LA MAIN D’OR</span></div>
       <div class="product-grid future-product-grid" id="product-grid" aria-live="polite"></div>
     </section>
 
+    <section class="extra-univers section" id="univers">
+      <div class="section-heading"><div><p class="kicker">06 — TROUVER SON STYLE</p><h2>UNE ALLURE<br><em>POUR CHAQUE MOMENT.</em></h2></div><p class="section-side">Du quotidien aux grandes occasions,<br>compose ton vestiaire à ta façon.</p></div>
+      <div class="occasion-grid">
+        <a href="#boutique" data-category="Costumes"><span>01</span><strong>Le bureau, autrement</strong><small>Tailoring & silhouettes affirmées ↗</small></a>
+        <a href="#boutique" data-category="Robes"><span>02</span><strong>Les grandes occasions</strong><small>Robes & pièces du soir ↗</small></a>
+        <a href="#boutique" data-category="Jeans"><span>03</span><strong>Le quotidien premium</strong><small>Denim & essentiels ↗</small></a>
+        <a href="#boutique" data-category="Manteaux"><span>04</span><strong>Les pièces fortes</strong><small>Manteaux & vestes ↗</small></a>
+        <a href="#boutique" data-category="Maille"><span>05</span><strong>La douceur des matières</strong><small>Maille & superpositions ↗</small></a>
+        <a href="#boutique" data-category="Accessoires"><span>06</span><strong>Le détail qui change tout</strong><small>Sacs & accessoires ↗</small></a>
+      </div>
+    </section>
+    <section class="services-section section" id="services">
+      <div class="section-heading"><div><p class="kicker">07 — LES SERVICES DE LA MAISON</p><h2>BIEN PLUS<br><em>QU’UNE BOUTIQUE.</em></h2></div><p class="section-side">Une attention particulière à chaque étape,<br>du choix de la pièce à sa découverte.</p></div>
+      <div class="service-grid">
+        <article><span>01 / CONSEIL</span><h3>Rendez-vous style</h3><p>Échange avec la maison pour trouver les coupes, associations et pièces qui correspondent à ton allure.</p><a href="mailto:MAINDOR@GMAIL.COM?subject=Rendez-vous%20style">Demander un rendez-vous ↗</a></article>
+        <article><span>02 / SÉLECTION</span><h3>Personal shopping</h3><p>Une sélection de pièces et de silhouettes préparée selon tes envies et ton budget.</p><a href="mailto:MAINDOR@GMAIL.COM?subject=Personal%20shopping">Parler à la maison ↗</a></article>
+        <article><span>03 / SECONDE VIE</span><h3>Dépôt-vente premium</h3><p>Tu souhaites proposer une belle pièce ? Contacte-nous pour présenter ton article à notre équipe.</p><a href="mailto:MAINDOR@GMAIL.COM?subject=Depot-vente">Proposer une pièce ↗</a></article>
+        <article><span>04 / ACCOMPAGNEMENT</span><h3>Commande & livraison</h3><p>Contacte-nous pour confirmer les disponibilités, les tailles et les modalités de livraison avant commande.</p><a href="mailto:MAINDOR@GMAIL.COM?subject=Question%20commande">Nous contacter ↗</a></article>
+      </div>
+    </section>
+    <section class="faq-section section" id="questions">
+      <div class="section-heading"><div><p class="kicker">08 — BESOIN D’AIDE ?</p><h2>LES RÉPONSES<br><em>À TES QUESTIONS.</em></h2></div><p class="section-side">Les informations essentielles<br>pour découvrir la maison.</p></div>
+      <div class="faq-list">
+        <details><summary>Comment choisir ma taille ? <span>＋</span></summary><p>Les tailles peuvent varier selon les coupes et les créateurs. Écris-nous avec la pièce qui t’intéresse pour obtenir un conseil avant commande.</p></details>
+        <details><summary>Les articles sont-ils tous disponibles ? <span>＋</span></summary><p>Les visuels présentés sont une sélection éditoriale de démonstration. La disponibilité réelle et les caractéristiques de chaque article doivent être confirmées auprès de la boutique.</p></details>
+        <details><summary>Comment passer commande ? <span>＋</span></summary><p>Ajoute tes articles au panier puis envoie ta demande par e-mail. La boutique te confirmera les disponibilités et les modalités de paiement.</p></details>
+        <details><summary>Comment proposer un article en dépôt-vente ? <span>＋</span></summary><p>Envoie-nous une description et des photos de ton article à MAINDOR@GMAIL.COM. L’équipe pourra étudier ta proposition.</p></details>
+      </div>
+    </section>
     <section class="future-brand-note" id="histoire"><div class="note-number">LMD / 2026</div><div><p class="kicker">05 — L’ESPRIT DE LA MAISON</p><h2>LE LUXE EST<br><em>UN SAVOIR-FAIRE.</em></h2><p>LA MAIN D’OR rend hommage aux petites mains de la mode. À Paris, nous réunissons prêt-à-porter, créateurs indépendants et pièces choisies avec exigence. Une maison pensée pour celles et ceux qui veulent affirmer leur propre allure.</p><a href="mailto:MAINDOR@GMAIL.COM" class="text-link">Entrer en contact ↗</a></div><div class="note-mark">L’OR<br>EST<br>EN VOUS.</div></section>
   </main>  <footer id="contact"><div class="footer-inner"><div><div class="footer-brand">LA MAIN <span>D’OR</span></div><p>L’élégance entre vos mains.<br>Paris · France</p><p><a href="tel:+33156535232">01 56 53 52 32</a><br><a href="mailto:MAINDOR@GMAIL.COM">MAINDOR@GMAIL.COM</a></p></div><div><strong>LA MAISON</strong><p><a href="#categories">Univers</a><br><a href="#modeles">Lookbook</a><br><a href="#boutique">Collection</a><br><a href="#histoire">Notre histoire</a></p></div><div><strong>CONTACT</strong><p>Une question sur une pièce ou une commande ?<br><a href="mailto:MAINDOR@GMAIL.COM">Écris-nous ↗</a></p></div></div><div class="copyright">© 2026 LA MAIN D’OR — TOUS DROITS RÉSERVÉS</div></footer>
 </div>
@@ -428,6 +480,30 @@ const products = [
 {id:122,name:'Sneakers minimalistes',category:'Chaussures',audience:'Homme',price:210,tag:'MOUVEMENT',image:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=90'},
 {id:123,name:'Accessoire de silhouette',category:'Accessoires',audience:'Femme',price:95,tag:'DÉTAIL',image:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=90'},
 {id:124,name:'Mocassins élégants',category:'Chaussures',audience:'Homme',price:245,tag:'CUIR',image:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=90'}
+{id:125,name:"Veste en cuir souple",category:"Vestes",audience:"Femme",price:420,tag:"ATELIER",image:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=90'},
+{id:126,name:"Blouson structuré",category:"Blousons",audience:"Homme",price:390,tag:"NOUVEAU",image:'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=90'},
+{id:127,name:"Jupe longue satinée",category:"Jupes",audience:"Femme",price:185,tag:"ÉDITION",image:'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=90'},
+{id:128,name:"Jupe tailleur",category:"Jupes",audience:"Femme",price:210,tag:"SIGNATURE",image:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=90'},
+{id:129,name:"Top drapé",category:"Tops",audience:"Femme",price:125,tag:"ESSENTIEL",image:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=90'},
+{id:130,name:"T-shirt premium",category:"Tops",audience:"Homme",price:85,tag:"BASIQUE LUXE",image:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=90'},
+{id:131,name:"Jean droit brut",category:"Jeans",audience:"Homme",price:160,tag:"DENIM",image:'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=900&q=90'},
+{id:132,name:"Jean large",category:"Jeans",audience:"Femme",price:175,tag:"NOUVEAU",image:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=90'},
+{id:133,name:"Polo en maille",category:"Polos",audience:"Homme",price:145,tag:"MAISON",image:'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=90'},
+{id:134,name:"Polo col ouvert",category:"Polos",audience:"Femme",price:135,tag:"ÉDITION",image:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=90'},
+{id:135,name:"Cardigan texturé",category:"Maille",audience:"Femme",price:195,tag:"DOUCEUR",image:'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=90'},
+{id:136,name:"Pull col roulé",category:"Maille",audience:"Homme",price:185,tag:"INTEMPOREL",image:'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=900&q=90'},
+{id:137,name:"Trench ceinturé",category:"Manteaux",audience:"Femme",price:560,tag:"PIÈCE FORTE",image:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=90'},
+{id:138,name:"Pardessus long",category:"Manteaux",audience:"Homme",price:610,tag:"ATELIER",image:'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=90'},
+{id:139,name:"Pantalon large",category:"Pantalons",audience:"Femme",price:220,tag:"COUPE FLUIDE",image:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=90'},
+{id:140,name:"Pantalon cargo chic",category:"Pantalons",audience:"Homme",price:205,tag:"URBAIN",image:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=90'},
+{id:141,name:"Robe cocktail",category:"Robes",audience:"Femme",price:345,tag:"SOIRÉE",image:'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=90'},
+{id:142,name:"Robe chemise",category:"Robes",audience:"Femme",price:265,tag:"NOUVEAU",image:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=90'},
+{id:143,name:"Costume croisé",category:"Costumes",audience:"Homme",price:640,tag:"TAILORING",image:'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=90'},
+{id:144,name:"Veste de costume",category:"Costumes",audience:"Homme",price:360,tag:"TAILORING",image:'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=900&q=90'},
+{id:145,name:"Sac cabas signature",category:"Sacs",audience:"Femme",price:380,tag:"MAROQUINERIE",image:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=90'},
+{id:146,name:"Sac week-end",category:"Sacs",audience:"Homme",price:420,tag:"VOYAGE",image:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=90'},
+{id:147,name:"Ceinture en cuir",category:"Accessoires",audience:"Homme",price:110,tag:"DÉTAIL",image:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=90'},
+{id:148,name:"Escarpins élégants",category:"Chaussures",audience:"Femme",price:275,tag:"SOIRÉE",image:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=90'}
 ];
 let activeFilter='Tous';
 let showFavoritesOnly=false;

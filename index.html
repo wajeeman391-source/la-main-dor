@@ -336,6 +336,17 @@ footer p{color:#99958c!important}
 .faq-list p{max-width:720px;margin:16px 0 2px}
 @media(max-width:800px){.occasion-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.occasion-grid,.service-grid{grid-template-columns:1fr}.occasion-grid a{min-height:140px}.service-grid article{min-height:210px}.faq-list summary{font-size:18px}}
+
+/* Grand lookbook : 30 silhouettes et filtres dédiés */
+.future-model-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:14px!important}
+.future-model-grid .model-card{height:360px!important;margin-top:0!important}
+.future-model-grid .model-card:nth-child(5n+2),.future-model-grid .model-card:nth-child(5n+4){margin-top:34px!important}
+.future-model-grid .model-card[hidden]{display:none!important}
+.model-filter-bar{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 28px}
+.model-filter{border:1px solid #ffffff3b;background:transparent;color:#e8e2d5;padding:11px 18px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}
+.model-filter.active,.model-filter:hover{background:#c6a15b;color:#10100f;border-color:#c6a15b}
+@media(max-width:1050px){.future-model-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.future-model-grid .model-card:nth-child(n){margin-top:0!important}.future-model-grid .model-card:nth-child(3n+2){margin-top:28px!important}}
+@media(max-width:620px){.future-model-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.future-model-grid .model-card{height:270px!important}.future-model-grid .model-card:nth-child(n){margin-top:0!important}.model-filter{padding:10px 12px;font-size:9px}}
 </style>
 </head>
 <body id="accueil">
@@ -382,14 +393,43 @@ footer p{color:#99958c!important}
     </section>
 
     <section class="model-editorial future-lookbook" id="modeles">
-      <div class="section-heading"><div><p class="kicker">02 — PORTÉ, VIVANT, INCARNÉ</p><h2>LE STYLE SE<br><em>PORTE.</em></h2></div><p class="section-side">Découvre les silhouettes en situation :<br>des inspirations homme et femme.</p></div>
-      <div class="model-grid future-model-grid">
-        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=90" alt="Mannequin femme portant un look complet"><span><small>LOOK 001 · FEMME</small>La ligne essentielle ↗</span></a>
-        <a class="model-card" href="#boutique" data-look="Homme"><img loading="lazy" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=90" alt="Mannequin homme portant un costume"><span><small>LOOK 002 · HOMME</small>Le tailoring moderne ↗</span></a>
-        <a class="model-card" href="#boutique" data-look="Robes"><img loading="lazy" src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=90" alt="Mannequin portant une silhouette féminine"><span><small>LOOK 003 · FEMME</small>Mouvement & matière ↗</span></a>
-        <a class="model-card" href="#boutique" data-look="Homme"><img loading="lazy" src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=900&q=90" alt="Mannequin homme en look contemporain"><span><small>LOOK 004 · HOMME</small>L’élégance libre ↗</span></a>
-        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=90" alt="Mannequin femme en tenue de ville"><span><small>LOOK 005 · FEMME</small>La silhouette urbaine ↗</span></a>
-        <a class="model-card" href="#boutique" data-look="Homme"><img loading="lazy" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=90" alt="Mannequin homme en portrait mode"><span><small>LOOK 006 · HOMME</small>Présence et caractère ↗</span></a>
+      <div class="section-heading"><div><p class="kicker">02 — LE GRAND LOOKBOOK</p><h2>30 VISAGES.<br><em>30 ALLURES.</em></h2></div><p class="section-side">Trente inspirations différentes, femme et homme.<br>Choisis un modèle pour explorer son univers.</p></div>
+      <div class="model-filter-bar" aria-label="Filtrer les modèles">
+        <button type="button" class="model-filter active" data-model-filter="Tous">Tous les modèles · 30</button>
+        <button type="button" class="model-filter" data-model-filter="Femme">Femme</button>
+        <button type="button" class="model-filter" data-model-filter="Homme">Homme</button>
+      </div>
+      <div class="model-grid future-model-grid" id="model-gallery">
+        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=85" alt="Mannequin femme — Ligne parisienne"><span><small>LOOK 01 · FEMME</small>Ligne parisienne ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Homme"><img loading="lazy" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=85" alt="Mannequin homme — Tailoring moderne"><span><small>LOOK 02 · HOMME</small>Tailoring moderne ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=85" alt="Mannequin femme — Mouvement couture"><span><small>LOOK 03 · FEMME</small>Mouvement couture ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Homme"><img loading="lazy" src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=85" alt="Mannequin homme — Allure urbaine"><span><small>LOOK 04 · HOMME</small>Allure urbaine ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=85" alt="Mannequin femme — Silhouette affirmée"><span><small>LOOK 05 · FEMME</small>Silhouette affirmée ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Homme"><img loading="lazy" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=85" alt="Mannequin homme — Portrait de maison"><span><small>LOOK 06 · HOMME</small>Portrait de maison ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=85" alt="Mannequin femme — Élégance du soir"><span><small>LOOK 07 · FEMME</small>Élégance du soir ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=800&q=85" alt="Mannequin femme — Esprit créateur"><span><small>LOOK 08 · FEMME</small>Esprit créateur ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=85" alt="Mannequin femme — Style citadin"><span><small>LOOK 09 · FEMME</small>Style citadin ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&w=800&q=85" alt="Mannequin femme — Ligne essentielle"><span><small>LOOK 10 · FEMME</small>Ligne essentielle ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=85" alt="Mannequin femme — Vestiaire contemporain"><span><small>LOOK 11 · FEMME</small>Vestiaire contemporain ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=85" alt="Mannequin femme — Silhouette lumière"><span><small>LOOK 12 · FEMME</small>Silhouette lumière ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85" alt="Mannequin femme — Portrait éditorial"><span><small>LOOK 13 · FEMME</small>Portrait éditorial ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=85" alt="Mannequin femme — Attitude parisienne"><span><small>LOOK 14 · FEMME</small>Attitude parisienne ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1512316609839-ce289d3eba0a?auto=format&fit=crop&w=800&q=85" alt="Mannequin femme — Style minimal"><span><small>LOOK 15 · FEMME</small>Style minimal ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=800&q=85" alt="Mannequin femme — L’allure libre"><span><small>LOOK 16 · FEMME</small>L’allure libre ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=800&q=85" alt="Mannequin femme — Élégance naturelle"><span><small>LOOK 17 · FEMME</small>Élégance naturelle ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=85" alt="Mannequin femme — Édition couture"><span><small>LOOK 18 · FEMME</small>Édition couture ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Homme"><img loading="lazy" src="https://images.unsplash.com/photo-1520975958225-9e4a5a7b6f9c?auto=format&fit=crop&w=800&q=85" alt="Mannequin homme — Vestiaire moderne"><span><small>LOOK 19 · HOMME</small>Vestiaire moderne ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=800&q=85" alt="Mannequin femme — La grâce du détail"><span><small>LOOK 20 · FEMME</small>La grâce du détail ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Homme"><img loading="lazy" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85" alt="Mannequin homme — Présence affirmée"><span><small>LOOK 21 · HOMME</small>Présence affirmée ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=800&q=85" alt="Mannequin femme — L’esprit couture"><span><small>LOOK 22 · FEMME</small>L’esprit couture ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Homme"><img loading="lazy" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=85" alt="Mannequin homme — Chic décontracté"><span><small>LOOK 23 · HOMME</small>Chic décontracté ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Homme"><img loading="lazy" src="https://images.unsplash.com/photo-1526510747491-58f928ec870f?auto=format&fit=crop&w=800&q=85" alt="Mannequin homme — Portrait signature"><span><small>LOOK 24 · HOMME</small>Portrait signature ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Homme"><img loading="lazy" src="https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=800&q=85" alt="Mannequin homme — Caractère contemporain"><span><small>LOOK 25 · HOMME</small>Caractère contemporain ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Homme"><img loading="lazy" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=85" alt="Mannequin homme — Ligne masculine"><span><small>LOOK 26 · HOMME</small>Ligne masculine ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Homme"><img loading="lazy" src="https://images.unsplash.com/photo-1534528741519-3b1a3e6e5f6a?auto=format&fit=crop&w=800&q=85" alt="Mannequin homme — Tailoring signature"><span><small>LOOK 27 · HOMME</small>Tailoring signature ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Homme"><img loading="lazy" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2e?auto=format&fit=crop&w=800&q=85" alt="Mannequin homme — Le style libre"><span><small>LOOK 28 · HOMME</small>Le style libre ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Homme"><img loading="lazy" src="https://images.unsplash.com/photo-1544005313-94ddf0286df3?auto=format&fit=crop&w=800&q=85" alt="Mannequin homme — Portrait contemporain"><span><small>LOOK 29 · HOMME</small>Portrait contemporain ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Homme"><img loading="lazy" src="https://images.unsplash.com/photo-1526510747491-58f928ec870f2?auto=format&fit=crop&w=800&q=85" alt="Mannequin homme — Élégance essentielle"><span><small>LOOK 30 · HOMME</small>Élégance essentielle ↗</span></a>
       </div>
     </section>
 
@@ -406,7 +446,7 @@ footer p{color:#99958c!important}
       <div class="section-heading"><div><p class="kicker">04 — LE VESTIAIRE</p><h2>LA COLLECTION<br><em>À DÉCOUVRIR.</em></h2></div><p class="section-side">Chaque pièce est présentée sur une silhouette.<br>Choisis ta taille, ajoute au panier, compose ton look.</p></div>
       <div class="shop-toolbar future-toolbar">
         <input class="search" id="search" type="search" placeholder="Rechercher une pièce, un style…" aria-label="Rechercher dans la collection">
-        <select id="category-select" aria-label="Filtrer par catégorie"><option value="Tous">Toutes les catégories</option><option>Femme</option><option>Homme</option><option>Vestes</option><option>Robes</option><option>Manteaux</option><option>Costumes</option><option>Chemises</option><option>Maille</option><option>Pantalons</option><option>Chaussures</option><option>Sacs</option><option>Accessoires</option><option>Jupes</option><option>Tops</option><option>Jeans</option><option>Polos</option><option>Blousons</option></select>
+        <select id="category-select" aria-label="Filtrer par catégorie"><option value="Tous">Toutes les catégories</option><option>Femme</option><option>Homme</option><option>Vestes</option><option>Robes</option><option>Manteaux</option><option>Costumes</option><option>Chemises</option><option>Maille</option><option>Pantalons</option><option>Chaussures</option><option>Sacs</option><option>Accessoires</option><option>Jupes</option><option>Tops</option><option>Jeans</option><option>Polos</option><option>Blousons</option><option>Combinaisons</option><option>Shorts</option><option>Gilets</option><option>Sweats</option><option>Sport chic</option></select>
         <select id="sort-select" aria-label="Trier les articles"><option value="featured">Sélection de la maison</option><option value="low">Prix croissant</option><option value="high">Prix décroissant</option><option value="az">Nom A à Z</option></select>
         <button class="filter favorites-filter" id="favorites-filter" type="button">♡ Mes favoris <span id="favorite-count">0</span></button>
       </div>
@@ -504,6 +544,16 @@ const products = [
 {id:146,name:"Sac week-end",category:"Sacs",audience:"Homme",price:420,tag:"VOYAGE",image:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=90'},
 {id:147,name:"Ceinture en cuir",category:"Accessoires",audience:"Homme",price:110,tag:"DÉTAIL",image:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=90'},
 {id:148,name:"Escarpins élégants",category:"Chaussures",audience:"Femme",price:275,tag:"SOIRÉE",image:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=90'}
+{id:149,name:"Combinaison élégante",category:"Combinaisons",audience:"Femme",price:295,tag:"NOUVEAU",image:'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=90'},
+{id:150,name:"Short tailleur",category:"Shorts",audience:"Femme",price:145,tag:"ÉDITION",image:'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=90'},
+{id:151,name:"Bermuda structuré",category:"Shorts",audience:"Homme",price:135,tag:"ESSENTIEL",image:'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=900&q=90'},
+{id:152,name:"Gilet sans manches",category:"Gilets",audience:"Femme",price:175,tag:"ATELIER",image:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=90'},
+{id:153,name:"Gilet tailoring",category:"Gilets",audience:"Homme",price:195,tag:"TAILORING",image:'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=90'},
+{id:154,name:"Sweat premium",category:"Sweats",audience:"Homme",price:125,tag:"CASUAL LUXE",image:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=90'},
+{id:155,name:"Sweat oversize",category:"Sweats",audience:"Femme",price:135,tag:"NOUVEAU",image:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=90'},
+{id:156,name:"Ensemble sport chic",category:"Sport chic",audience:"Femme",price:225,tag:"MOUVEMENT",image:'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=90'},
+{id:157,name:"Veste sport élégante",category:"Sport chic",audience:"Homme",price:245,tag:"URBAIN",image:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=90'},
+{id:158,name:"Combinaison urbaine",category:"Combinaisons",audience:"Homme",price:310,tag:"ÉDITION",image:'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=900&q=90'}
 ];
 let activeFilter='Tous';
 let showFavoritesOnly=false;
@@ -549,6 +599,11 @@ document.getElementById('cart-items').addEventListener('click',e=>{
 document.getElementById('filters')?.addEventListener('click',e=>{const btn=e.target.closest('[data-filter]');if(!btn)return;activeFilter=btn.dataset.filter;renderProducts();});
 document.querySelectorAll('.category').forEach(btn=>btn.addEventListener('click',()=>{activeFilter=btn.dataset.category;document.getElementById('category-select').value='Tous';renderProducts();document.getElementById('boutique').scrollIntoView({behavior:'smooth'});}));
 document.querySelectorAll('[data-look]').forEach(btn=>btn.addEventListener('click',()=>{activeFilter=btn.dataset.look;document.getElementById('category-select').value='Tous';renderProducts();}));
+document.querySelectorAll('[data-model-filter]').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('[data-model-filter]').forEach(b=>b.classList.toggle('active',b===btn));
+ const selected=btn.dataset.modelFilter;
+ document.querySelectorAll('#model-gallery .model-card').forEach(card=>{card.hidden=selected!=='Tous'&&card.dataset.look!==selected;});
+}));
 document.getElementById('search').addEventListener('input',renderProducts);
 document.getElementById('category-select').addEventListener('change',()=>{activeFilter='Tous';renderProducts();});
 document.getElementById('sort-select').addEventListener('change',renderProducts);

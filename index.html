@@ -217,6 +217,102 @@ nav{gap:18px;flex-wrap:wrap}
 .cart-controls .remove-item{border:0;text-decoration:underline;font-size:10px}
 #checkout-button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:460px){.product-buy{align-items:stretch;flex-direction:column}.product-buy .add{width:100%}}
+
+/* FUTURE EDITION — nouvelle direction artistique */
+:root{color-scheme:dark;--site-primary:#c9a65e;--site-background:#080909;--site-on-background:#f3f0e8}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body,#app{background:#080909!important;color:#f3f0e8!important;font-family:Arial,Helvetica,sans-serif}
+header{max-width:none!important;padding:18px 5.5%!important;border-bottom:1px solid #c9a65e35;background:#080909!important;position:sticky;top:0;z-index:8;backdrop-filter:blur(18px)}
+.brand-logo{max-height:76px!important;width:210px!important}
+nav a{font-size:10px!important;letter-spacing:.18em!important;color:#eee9dd!important}
+nav a:hover{color:#c9a65e!important}
+.icon-btn{color:#c9a65e!important;font-size:23px!important}
+.cart-count{background:#c9a65e!important;color:#080909!important}
+.future-hero{position:relative;max-width:1500px;margin:auto;min-height:650px;display:grid;grid-template-columns:1fr .95fr;align-items:center;padding:65px 7%;overflow:hidden;background:radial-gradient(ellipse at 70% 40%,#28251d 0%,#111211 38%,#080909 72%)}
+.hero-gridline{position:absolute;inset:0;opacity:.13;pointer-events:none;background-image:linear-gradient(#c9a65e22 1px,transparent 1px),linear-gradient(90deg,#c9a65e22 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(90deg,black,transparent)}
+.hero-copy{position:relative;z-index:2;padding:35px 0}
+.eyebrow,.kicker{color:#c9a65e!important;letter-spacing:.23em!important;font-size:10px!important;font-weight:700}
+.live-dot{display:inline-block;width:7px;height:7px;background:#c9a65e;border-radius:50%;margin-right:9px;box-shadow:0 0 14px #c9a65e}
+.future-hero h1{font-family:Georgia,serif!important;font-size:clamp(58px,8vw,116px)!important;line-height:.88!important;letter-spacing:-.07em!important;font-weight:400!important;margin:24px 0!important}
+.future-hero h1 em,.section-heading h2 em,.future-brand-note h2 em{color:#c9a65e;font-style:normal}
+.hero-intro{max-width:420px;color:#c4c0b7;font-size:15px;line-height:1.9;letter-spacing:.02em}
+.hero-actions{display:flex;align-items:center;gap:26px;margin-top:34px;flex-wrap:wrap}
+.future-cta{background:#c9a65e;color:#080909;text-decoration:none;padding:16px 21px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;display:inline-flex;gap:25px;align-items:center;transition:.25s}
+.future-cta:hover{background:#f0dfb8;transform:translateY(-3px)}
+.text-link{color:#c9a65e;text-decoration:none;font-size:10px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #c9a65e;padding-bottom:7px}
+.hero-index{display:flex;gap:35px;margin-top:75px;color:#77766f;font-size:9px;letter-spacing:.18em}
+.hero-visual{position:relative;height:530px;max-width:520px;width:100%;justify-self:end}
+.hero-visual:before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid #c9a65e;z-index:0}
+.hero-visual img{width:100%;height:100%;object-fit:cover;object-position:center 25%;position:relative;z-index:1;filter:grayscale(20%) contrast(1.05)}
+.hero-stamp{position:absolute;z-index:2;right:-30px;top:35px;width:100px;height:100px;border-radius:50%;background:#c9a65e;color:#080909;display:grid;place-content:center;text-align:center;font-family:Georgia,serif;font-size:28px;line-height:.9;transform:rotate(9deg)}
+.hero-stamp small{font:7px Arial;letter-spacing:.2em;line-height:1.5;margin-top:5px}
+.hero-vertical{position:absolute;z-index:2;left:-32px;bottom:40px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:8px;letter-spacing:.25em;color:#e6d5aa}
+.ticker{overflow:hidden;border-block:1px solid #c9a65e55;background:#0e100f;padding:17px 0;white-space:nowrap;color:#c6c1b6;font-size:10px;letter-spacing:.22em}
+.ticker div{min-width:max-content;animation:marquee 35s linear infinite}.ticker b{color:#c9a65e;margin:0 32px}
+@keyframes marquee{to{transform:translateX(-25%)}}
+.section,.model-editorial,.film-section{max-width:1380px!important;padding:100px 6%!important;margin:auto!important}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:38px}
+.section-heading h2{font-family:Georgia,serif!important;font-size:clamp(38px,5vw,68px)!important;line-height:.96!important;letter-spacing:-.045em!important;font-weight:400!important}
+.section-side{color:#99958c;font-size:12px;line-height:1.8;max-width:280px}
+.future-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+.future-category-grid .category-visual{height:auto!important;aspect-ratio: .82;border:1px solid #ffffff1a;border-radius:0!important;background:#151615!important}
+.category-visual img{filter:grayscale(18%);transition:transform .6s,filter .6s}
+.category:hover .category-visual img{transform:scale(1.06);filter:grayscale(0)}
+.category-name{color:#e8e2d5!important;font-size:10px!important;letter-spacing:.16em!important;padding:14px 2px!important}
+.future-lookbook{background:#101211;max-width:none!important;padding-left:max(6%,calc((100% - 1220px)/2))!important;padding-right:max(6%,calc((100% - 1220px)/2))!important}
+.future-model-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.future-model-grid .model-card{height:440px;position:relative;overflow:hidden;display:block;text-decoration:none;background:#191a18}
+.future-model-grid .model-card:nth-child(2),.future-model-grid .model-card:nth-child(5){margin-top:48px}
+.future-model-grid .model-card img{width:100%;height:100%;object-fit:cover;filter:grayscale(25%);transition:transform .7s,filter .7s}
+.future-model-grid .model-card:hover img{transform:scale(1.05);filter:grayscale(0)}
+.future-model-grid .model-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#050606df)}
+.future-model-grid .model-card span{position:absolute;z-index:1;bottom:22px;left:22px;color:white;font-family:Georgia,serif;font-size:22px}
+.future-model-grid .model-card small{display:block;color:#d2b979;font:9px Arial;letter-spacing:.2em;margin-bottom:10px}
+.future-film{padding-top:100px!important}
+.future-film .film-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.future-film .film-tile{background:#101211;border:1px solid #c9a65e35;padding:10px}
+.future-film .film-frame{aspect-ratio:16/10;overflow:hidden;background:#171817}
+.future-film iframe{width:100%;height:100%;border:0}
+.future-film .film-tile p{color:#e5dfd2;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:8px 4px 2px}
+.future-shop{background:#0b0d0c;max-width:none!important;padding-left:max(6%,calc((100% - 1220px)/2))!important;padding-right:max(6%,calc((100% - 1220px)/2))!important}
+.future-toolbar{display:grid!important;grid-template-columns:minmax(200px,1.5fr) repeat(2,minmax(170px,1fr)) auto;gap:10px!important;margin:28px 0 18px!important}
+.future-toolbar .search,.future-toolbar select,.favorites-filter{border:1px solid #4d493d!important;border-radius:0!important;background:#111412!important;color:#eee9df!important;padding:14px!important;font-size:10px!important;letter-spacing:.08em}
+.future-toolbar .search{min-width:0!important}
+.future-toolbar select{color:#d8c99e!important}
+.favorites-filter{white-space:nowrap;cursor:pointer}
+.favorites-filter.active{background:#c9a65e!important;color:#080909!important}
+.collection-meta{display:flex;justify-content:space-between;color:#827e73;font-size:9px;letter-spacing:.16em;padding:8px 0 18px;border-bottom:1px solid #ffffff1c}
+.future-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:30px 16px!important;margin-top:20px}
+.future-product-grid .product-card{background:transparent!important;min-width:0}
+.future-product-grid .product-visual{aspect-ratio:.76!important;border-radius:0!important;background:#171917!important;border:1px solid #ffffff16}
+.future-product-grid .product-visual:before{display:none}
+.future-product-grid .product-visual img{object-fit:cover;object-position:center 25%;transition:transform .6s,filter .6s;filter:grayscale(12%)}
+.future-product-grid .product-card:hover .product-visual img{transform:scale(1.035);filter:grayscale(0)}
+.future-product-grid .product-tag{left:10px;top:10px;border-radius:0!important;background:#c9a65e!important;color:#0a0b0a!important;font-size:8px!important;letter-spacing:.13em}
+.product-fav{position:absolute;right:10px;top:10px;z-index:2;border:1px solid #c9a65e;background:#090a09dd;color:#e3c77e;width:34px;height:34px;cursor:pointer;font-size:18px}
+.product-fav.active{background:#c9a65e;color:#090a09}
+.future-product-grid .product-info{padding:14px 2px 6px!important}
+.future-product-grid .product-name{color:#f0ece3!important;font-size:12px!important;letter-spacing:.04em}
+.future-product-grid .product-type{color:#8e8b82!important;font-size:9px!important;letter-spacing:.14em;text-transform:uppercase}
+.future-product-grid .price{color:#d7bd7a!important;font-size:12px!important}
+.product-buy{display:grid!important;grid-template-columns:1fr auto;gap:7px!important;margin-top:7px!important}
+.size-choice{border:1px solid #4c493f!important;background:#111412!important;color:#e9e3d7!important;border-radius:0!important;padding:10px!important;font-size:10px!important;min-width:0}
+.product-buy .add{position:static!important;width:auto!important;height:auto!important;min-height:38px;border-radius:0!important;padding:9px 12px!important;background:#c9a65e!important;color:#090a09!important;font-size:9px!important;letter-spacing:.08em;text-transform:uppercase}
+.future-brand-note{display:grid;grid-template-columns:1fr 2fr 1fr;gap:30px;align-items:center;padding:100px 8%;border-top:1px solid #c9a65e4d;border-bottom:1px solid #c9a65e4d;background:radial-gradient(ellipse at 50% 50%,#242118,#0b0d0c 70%)}
+.note-number{font-size:10px;color:#c9a65e;letter-spacing:.2em;align-self:start}
+.future-brand-note h2{font:400 clamp(38px,5vw,65px)/.98 Georgia,serif;letter-spacing:-.04em}
+.future-brand-note p:not(.kicker){max-width:550px;color:#aaa69b;font-size:13px;line-height:1.9;margin:25px 0}
+.note-mark{font:italic 30px Georgia,serif;color:#c9a65e;line-height:1.2;text-align:right;letter-spacing:.06em}
+footer{background:#070808!important;border-top:1px solid #c9a65e55!important;color:#eee9df!important}
+footer p{color:#99958c!important}
+.footer-brand{font-family:Georgia,serif!important;letter-spacing:.04em!important}
+.footer-brand span{color:#c9a65e!important}
+.cart-panel{background:#111412!important;color:#f3f0e8!important;border-left:1px solid #c9a65e!important}
+.cart-row,.cart-total{border-color:#4b473a!important}
+.cart-note{color:#aaa69b!important}
+.cart-controls button{border-color:#c9a65e!important;color:inherit!important}
+@media(max-width:900px){.future-hero{grid-template-columns:1fr 1fr;padding:45px 5%;min-height:540px}.hero-visual{height:420px}.future-toolbar{grid-template-columns:1fr 1fr!important}.future-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.future-category-grid{grid-template-columns:repeat(4,1fr)!important}.future-model-grid .model-card{height:350px}.future-brand-note{grid-template-columns:1fr 2fr}.note-mark{display:none}}
+@media(max-width:650px){header{position:relative;justify-content:center!important}.future-hero{grid-template-columns:1fr;padding:42px 6% 55px}.future-hero h1{font-size:68px!important}.hero-visual{justify-self:center;height:420px;margin:10px 12px 0 0;max-width:100%}.hero-index{margin-top:40px}.section,.model-editorial,.film-section{padding:65px 5%!important}.section-heading{align-items:start;flex-direction:column}.section-side{max-width:none}.future-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.future-model-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.future-model-grid .model-card{height:300px}.future-model-grid .model-card:nth-child(2),.future-model-grid .model-card:nth-child(5){margin-top:0}.future-film .film-gallery{grid-template-columns:1fr}.future-toolbar{grid-template-columns:1fr 1fr!important}.future-toolbar .search{grid-column:1/-1}.future-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 10px!important}.product-buy{grid-template-columns:1fr!important}.product-buy .add{width:100%!important}.future-brand-note{grid-template-columns:1fr;padding:65px 7%}.note-mark{display:block;text-align:left;font-size:22px}.brand-logo{width:175px!important}nav{display:none!important}}
 </style>
 </head>
 <body id="accueil">
@@ -230,83 +326,73 @@ nav{gap:18px;flex-wrap:wrap}
     <div class="header-actions"><button class="icon-btn" aria-label="Ouvrir le panier" id="open-cart" title="Mon panier">🛍️<span class="cart-count" id="cart-count">0</span></button></div>
   </header>
   <main>
-    <section class="hero" id="accueil">
-      <div class="hero-panel">
-        <div class="hero-copy">
-          <p class="eyebrow">Style · Attitude · Élégance</p>
-          <h1>Ton style.<br>Ta signature.</h1>
-          <p>Un lieu où se rencontrent prêt-à-porter de luxe, créateurs indépendants et pièces de seconde main soigneusement sélectionnées. La mode pour exprimer librement ta personnalité.</p>
-          <button class="cta" onclick="document.getElementById('boutique').scrollIntoView({behavior:'smooth'})">Découvrir la boutique&nbsp; →</button>
-        </div>
-        <div class="hero-art" aria-label="Nouvelle campagne mode homme et femme"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=90" alt="Campagne éditoriale de mode" style="width:100%;height:430px;object-fit:cover;object-position:center 25%;border-radius:2px;border:1px solid #C6A15B;box-shadow:0 25px 55px #0009"></div>
+    <section class="future-hero" id="accueil">
+      <div class="hero-gridline"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> PARIS · COLLECTION 2026</p>
+        <h1>L’ALLURE<br><em>DU FUTUR.</em></h1>
+        <p class="hero-intro">La mode comme une signature. Des silhouettes fortes, des matières choisies et une élégance sans époque.</p>
+        <div class="hero-actions"><a class="future-cta" href="#boutique">Explorer la collection <span>↗</span></a><a class="text-link" href="#modeles">Voir le lookbook</a></div>
+        <div class="hero-index"><span>01 / 04</span><span>LA MAIN D’OR — PARIS</span></div>
       </div>
-    </section>
-    <section class="section" id="categories">
-      <div class="section-head"><div><p class="kicker">Trouve ton univers</p><h2>Nos catégories</h2></div></div>
-      <div class="category-grid">
-        <button class="category" data-category="Femme"><span class="category-visual"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=650&q=85" alt="Mannequin portant une tenue femme"></span><span class="category-name">Mode femme ↗</span></button>
-        <button class="category" data-category="Homme"><span class="category-visual"><img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=650&q=85" alt="Mannequin portant une tenue homme"></span><span class="category-name">Mode homme ↗</span></button>
-        <button class="category" data-category="Chaussures"><span class="category-visual"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=650&q=85" alt="Chaussures élégantes"></span><span class="category-name">Chaussures ↗</span></button>
-        <button class="category" data-category="Accessoires"><span class="category-visual"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=650&q=85" alt="Sac et accessoires de mode"></span><span class="category-name">Accessoires ↗</span></button>
-        <button class="category" data-category="Vestes"><span class="category-visual"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=650&q=85" alt="Collection de vestes"></span><span class="category-name">Vestes ↗</span></button>
-        <button class="category" data-category="Robes"><span class="category-visual"><img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=650&q=85" alt="Collection de robes"></span><span class="category-name">Robes ↗</span></button>
-        <button class="category" data-category="Manteaux"><span class="category-visual"><img src="https://images.unsplash.com/photo-1548126032-079a0fb0099d?auto=format&fit=crop&w=650&q=85" alt="Collection de manteaux"></span><span class="category-name">Manteaux ↗</span></button>
-        <button class="category" data-category="Costumes"><span class="category-visual"><img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=650&q=85" alt="Collection de costumes"></span><span class="category-name">Costumes ↗</span></button>
-        <button class="category" data-category="Chemises"><span class="category-visual"><img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=650&q=85" alt="Collection de chemises"></span><span class="category-name">Chemises ↗</span></button>
-        <button class="category" data-category="Maille"><span class="category-visual"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=650&q=85" alt="Collection de maille"></span><span class="category-name">Maille ↗</span></button>
-        <button class="category" data-category="Pantalons"><span class="category-visual"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=650&q=85" alt="Collection de pantalons"></span><span class="category-name">Pantalons ↗</span></button>
-        <button class="category" data-category="Sacs"><span class="category-visual"><img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=650&q=85" alt="Collection de sacs"></span><span class="category-name">Sacs ↗</span></button>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=90" alt="Mannequin portant une silhouette de mode contemporaine">
+        <div class="hero-stamp">LMD<br><small>ATELIER<br>PARIS</small></div>
+        <div class="hero-vertical">ÉDITION LIMITÉE · STYLE SANS FRONTIÈRES</div>
       </div>
     </section>
 
-    <section class="model-editorial" id="modeles">
-      <div class="section-head"><div><p class="kicker">L’allure au féminin & au masculin</p><h2>Nos silhouettes</h2></div></div>
-      <div class="model-grid">
-        <div class="model-card"><img loading="lazy" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=90" alt="Nouvelle campagne mannequin femme"><span>La silhouette parisienne</span></div>
-        <div class="model-card"><img loading="lazy" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=90" alt="Mannequin homme en costume moderne"><span>L’élégance masculine</span></div>
-        <div class="model-card"><img loading="lazy" src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=90" alt="Mannequin femme en look mode"><span>La femme contemporaine</span></div>
-        <div class="model-card"><img loading="lazy" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=90" alt="Portrait mannequin homme"><span>Le style au masculin</span></div>
-        <div class="model-card"><img loading="lazy" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=90" alt="Portrait de mannequin femme"><span>Beauté naturelle</span></div>
-        <div class="model-card"><img loading="lazy" src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=900&q=90" alt="Mannequin homme en portrait éditorial"><span>Nouvelle allure</span></div>
+    <section class="ticker" aria-label="Signature de la marque"><div>COUPES PRÉCISES <b>✳</b> ESPRIT COUTURE <b>✳</b> ALLURE CONTEMPORAINE <b>✳</b> LA MAIN D’OR <b>✳</b> COUPES PRÉCISES <b>✳</b> ESPRIT COUTURE <b>✳</b></div></section>
+
+    <section class="section future-categories" id="categories">
+      <div class="section-heading"><div><p class="kicker">01 — EXPLORER</p><h2>UN UNIVERS.<br><em>PLUSIEURS ALLURES.</em></h2></div><p class="section-side">Choisis ton vestiaire et découvre<br>les pièces qui composent ta signature.</p></div>
+      <div class="category-grid future-category-grid">
+        <button class="category" data-category="Femme"><span class="category-visual"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=90" alt="Mannequin portant une tenue féminine"></span><span class="category-name">01 / Femme ↗</span></button>
+        <button class="category" data-category="Homme"><span class="category-visual"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=700&q=90" alt="Mannequin portant une tenue masculine"></span><span class="category-name">02 / Homme ↗</span></button>
+        <button class="category" data-category="Vestes"><span class="category-visual"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=90" alt="Silhouette en veste de créateur"></span><span class="category-name">03 / Vestes ↗</span></button>
+        <button class="category" data-category="Robes"><span class="category-visual"><img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=700&q=90" alt="Mannequin portant une robe"></span><span class="category-name">04 / Robes ↗</span></button>
+        <button class="category" data-category="Costumes"><span class="category-visual"><img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=700&q=90" alt="Mannequin en tenue habillée"></span><span class="category-name">05 / Costumes ↗</span></button>
+        <button class="category" data-category="Chaussures"><span class="category-visual"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=90" alt="Chaussures de mode"></span><span class="category-name">06 / Chaussures ↗</span></button>
+        <button class="category" data-category="Sacs"><span class="category-visual"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=90" alt="Sac de créateur"></span><span class="category-name">07 / Sacs ↗</span></button>
+        <button class="category" data-category="Accessoires"><span class="category-visual"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=90" alt="Look accessoirisé porté par un mannequin"></span><span class="category-name">08 / Accessoires ↗</span></button>
       </div>
     </section>
-    <section class="film-section" id="film">
-      <div class="section-head"><div><p class="kicker">La Main d’Or en mouvement</p><h2>Le film de la mode</h2></div></div>
+
+    <section class="model-editorial future-lookbook" id="modeles">
+      <div class="section-heading"><div><p class="kicker">02 — PORTÉ, VIVANT, INCARNÉ</p><h2>LE STYLE SE<br><em>PORTE.</em></h2></div><p class="section-side">Découvre les silhouettes en situation :<br>des inspirations homme et femme.</p></div>
+      <div class="model-grid future-model-grid">
+        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=90" alt="Mannequin femme portant un look complet"><span><small>LOOK 001 · FEMME</small>La ligne essentielle ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Homme"><img loading="lazy" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=90" alt="Mannequin homme portant un costume"><span><small>LOOK 002 · HOMME</small>Le tailoring moderne ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Robes"><img loading="lazy" src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=90" alt="Mannequin portant une silhouette féminine"><span><small>LOOK 003 · FEMME</small>Mouvement & matière ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Homme"><img loading="lazy" src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=900&q=90" alt="Mannequin homme en look contemporain"><span><small>LOOK 004 · HOMME</small>L’élégance libre ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Femme"><img loading="lazy" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=90" alt="Mannequin femme en tenue de ville"><span><small>LOOK 005 · FEMME</small>La silhouette urbaine ↗</span></a>
+        <a class="model-card" href="#boutique" data-look="Homme"><img loading="lazy" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=90" alt="Mannequin homme en portrait mode"><span><small>LOOK 006 · HOMME</small>Présence et caractère ↗</span></a>
+      </div>
+    </section>
+
+    <section class="film-section future-film" id="film">
+      <div class="section-heading"><div><p class="kicker">03 — L’IMAGE EN MOUVEMENT</p><h2>REGARDER.<br><em>RESSENTIR.</em></h2></div><p class="section-side">Films et inspirations de défilés<br>pour entrer dans l’univers de la mode.</p></div>
       <div class="film-gallery">
-        <article class="film-tile"><div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/xQW6CcZgVBc?rel=0" title="Défilé Miu Miu automne hiver 2025" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p>Défilé — silhouettes féminines et créativité contemporaine</p><a href="https://www.youtube.com/watch?v=xQW6CcZgVBc" target="_blank" rel="noopener noreferrer">Voir le film ↗</a></article>
-        <article class="film-tile"><div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/guedmbnJAZM?rel=0" title="Défilé Gucci automne hiver 2025" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p>Défilé — inspiration couture et allure sophistiquée</p><a href="https://www.youtube.com/watch?v=guedmbnJAZM" target="_blank" rel="noopener noreferrer">Voir le film ↗</a></article>
-        <article class="film-tile"><div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/N9om3y9hMng?rel=0" title="Défilé haute couture Chanel automne hiver 2025" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p>Défilé — savoir-faire et détails haute couture</p><a href="https://www.youtube.com/watch?v=N9om3y9hMng" target="_blank" rel="noopener noreferrer">Voir le film ↗</a></article>
-      </div>
-      <div class="film-caption"><p>Trois films de défilés intégrés au site via YouTube. Les vidéos restent hébergées par leurs chaînes d’origine, sans frais d’hébergement pour la boutique.</p></div>
-    </section>
-    <section class="about" id="histoire">
-      <div class="about-panel">
-        <p class="kicker">Notre histoire · Paris 14e</p>
-        <h2>La mode, un savoir-faire et une liberté.</h2>
-        <p class="about-lead">LA MAIN D’OR rend hommage aux petites mains de la mode, celles qui donnent vie aux tissus et aux belles pièces.</p>
-        <p>L’histoire commence au début des années 2020. Après dix ans comme acheteuse de mode pour de grandes maisons de Haute Couture parisiennes, Éléonore imagine un concept différent : réunir le prêt-à-porter de luxe, les créations indépendantes et un dépôt-vente haut de gamme, choisi avec exigence.</p>
-        <p>Installée dans le 14e arrondissement de Paris, face au Lycée Erik Satie, LA MAIN D’OR défend un luxe qui n’est pas fait pour frimer, mais pour s’exprimer. Avec audace et poésie, chacun compose son identité et affirme son style.</p>
+        <article class="film-tile"><div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/xQW6CcZgVBc?rel=0" title="Film de défilé mode femme" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p>01 / Silhouettes & mouvement</p></article>
+        <article class="film-tile"><div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/guedmbnJAZM?rel=0" title="Film de défilé mode luxe" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p>02 / L’esprit couture</p></article>
+        <article class="film-tile"><div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/N9om3y9hMng?rel=0" title="Film de défilé haute couture" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p>03 / Le savoir-faire</p></article>
       </div>
     </section>
-    <section class="section" id="boutique">
-      <div class="section-head"><div><p class="kicker">La sélection du moment</p><h2>La collection premium</h2></div><span style="font-size:11px;color:#847a75">Des pièces élégantes et soigneusement choisies</span></div>
-      <div class="shop-toolbar">
-        <div class="filters" id="filters">
-          <button class="filter active" data-filter="Tous">Tout voir</button><button class="filter" data-filter="Femme">Femme</button><button class="filter" data-filter="Homme">Homme</button><button class="filter" data-filter="Chaussures">Chaussures</button><button class="filter" data-filter="Accessoires">Accessoires</button><button class="filter" data-filter="Vestes">Vestes</button><button class="filter" data-filter="Robes">Robes</button><button class="filter" data-filter="Manteaux">Manteaux</button><button class="filter" data-filter="Costumes">Costumes</button><button class="filter" data-filter="Chemises">Chemises</button><button class="filter" data-filter="Pantalons">Pantalons</button><button class="filter" data-filter="Maille">Maille</button><button class="filter" data-filter="Sacs">Sacs</button>
-        </div>
-        <input class="search" id="search" type="search" placeholder="Rechercher un article…" aria-label="Rechercher un article">
+
+    <section class="section future-shop" id="boutique">
+      <div class="section-heading"><div><p class="kicker">04 — LE VESTIAIRE</p><h2>LA COLLECTION<br><em>À DÉCOUVRIR.</em></h2></div><p class="section-side">Chaque pièce est présentée sur une silhouette.<br>Choisis ta taille, ajoute au panier, compose ton look.</p></div>
+      <div class="shop-toolbar future-toolbar">
+        <input class="search" id="search" type="search" placeholder="Rechercher une pièce, un style…" aria-label="Rechercher dans la collection">
+        <select id="category-select" aria-label="Filtrer par catégorie"><option value="Tous">Toutes les catégories</option><option>Femme</option><option>Homme</option><option>Vestes</option><option>Robes</option><option>Manteaux</option><option>Costumes</option><option>Chemises</option><option>Maille</option><option>Pantalons</option><option>Chaussures</option><option>Sacs</option><option>Accessoires</option></select>
+        <select id="sort-select" aria-label="Trier les articles"><option value="featured">Sélection de la maison</option><option value="low">Prix croissant</option><option value="high">Prix décroissant</option><option value="az">Nom A à Z</option></select>
+        <button class="filter favorites-filter" id="favorites-filter" type="button">♡ Mes favoris <span id="favorite-count">0</span></button>
       </div>
-      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <div class="collection-meta"><span id="result-count">24 pièces</span><span>IMAGES ÉDITORIALES · LA MAIN D’OR</span></div>
+      <div class="product-grid future-product-grid" id="product-grid" aria-live="polite"></div>
     </section>
-    <section class="promo">
-      <div><p class="eyebrow">LA MAIN D’OR · COLLECTION</p><h2>Le détail qui change tout.</h2><p>Affirme ton style avec notre sélection mode.</p></div>
-      <button class="cta" onclick="document.getElementById('boutique').scrollIntoView({behavior:'smooth'})">Voir les articles&nbsp; →</button>
-    </section>
-  </main>
-  <footer id="contact">
-    <div class="footer-inner"><div><div class="footer-brand">LA MAIN <span>D’OR</span></div><p>La mode à ta façon.<br>Une collection pour chaque personnalité.</p><p>2 rue Pierre Castagnou<br>75014 Paris<br><a href="tel:+33156535232">01 56 53 52 32</a><br><a href="mailto:maindor@gmail.com">maindor@gmail.com</a><br><a href="https://lyc-erik-satie.ac-paris.fr" target="_blank" rel="noopener noreferrer">lyc-erik-satie.ac-paris.fr</a></p></div><div><strong style="font-size:12px;letter-spacing:.1em">BESOIN D’AIDE ?</strong><p>Contacte-nous pour toute question<br>sur une commande ou un produit.</p><div class="footer-links"><a href="mailto:maindor@gmail.com">Nous contacter</a><a href="#boutique">La boutique</a><a href="#histoire">Notre histoire</a></div></div></div>
-    <div class="copyright">© 2026 LA MAIN D’OR — Tous droits réservés. <span style="float:right">Site de démonstration</span></div>
-  </footer>
+
+    <section class="future-brand-note" id="histoire"><div class="note-number">LMD / 2026</div><div><p class="kicker">05 — L’ESPRIT DE LA MAISON</p><h2>LE LUXE EST<br><em>UN SAVOIR-FAIRE.</em></h2><p>LA MAIN D’OR rend hommage aux petites mains de la mode. À Paris, nous réunissons prêt-à-porter, créateurs indépendants et pièces choisies avec exigence. Une maison pensée pour celles et ceux qui veulent affirmer leur propre allure.</p><a href="mailto:MAINDOR@GMAIL.COM" class="text-link">Entrer en contact ↗</a></div><div class="note-mark">L’OR<br>EST<br>EN VOUS.</div></section>
+  </main>  <footer id="contact"><div class="footer-inner"><div><div class="footer-brand">LA MAIN <span>D’OR</span></div><p>L’élégance entre vos mains.<br>Paris · France</p><p><a href="tel:+33156535232">01 56 53 52 32</a><br><a href="mailto:MAINDOR@GMAIL.COM">MAINDOR@GMAIL.COM</a></p></div><div><strong>LA MAISON</strong><p><a href="#categories">Univers</a><br><a href="#modeles">Lookbook</a><br><a href="#boutique">Collection</a><br><a href="#histoire">Notre histoire</a></p></div><div><strong>CONTACT</strong><p>Une question sur une pièce ou une commande ?<br><a href="mailto:MAINDOR@GMAIL.COM">Écris-nous ↗</a></p></div></div><div class="copyright">© 2026 LA MAIN D’OR — TOUS DROITS RÉSERVÉS</div></footer>
 </div>
 <div class="overlay" id="overlay"></div>
 <aside class="cart-panel" id="cart-panel" aria-label="Panier">
@@ -318,136 +404,92 @@ nav{gap:18px;flex-wrap:wrap}
 </aside>
 <script>
 const products = [
-  {id:1,name:'Blazer oversize en laine',category:'Femme',price:289,tag:'Pièce signature',emoji:'🧥',image:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#d8c3ad,#f2e8dc)'},
-  {id:2,name:'Manteau long en laine',category:'Homme',price:495,tag:'Sélection premium',emoji:'🧥',image:'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#aebbb4,#e1e4d9)'},
-  {id:3,name:'Mocassins en cuir',category:'Chaussures',price:320,tag:'Cuir véritable',emoji:'👞',image:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#c9b29b,#eee0ce)'},
-  {id:4,name:'Sac structuré en cuir',category:'Accessoires',price:450,tag:'Belle maroquinerie',emoji:'👜',image:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#b99a83,#e7d5c5)'},
-  {id:5,name:'Robe longue en satin',category:'Femme',price:195,tag:'Élégance',emoji:'👗',image:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#d9b8c2,#f1e0df)'},
-  {id:6,name:'Chemise premium en coton',category:'Homme',price:135,tag:'Intemporel',emoji:'👔',image:'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#c4d0d0,#e8e9e1)'},
-  {id:7,name:'Escarpins en cuir',category:'Chaussures',price:275,tag:'Atelier chic',emoji:'👠',image:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#d7b5ae,#f0dfd7)'},
-  {id:8,name:'Foulard en soie',category:'Accessoires',price:115,tag:'Soie délicate',emoji:'🧣',image:'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#d8c9a8,#f1e7d1)'}
-  ,{id:9,name:'Ensemble tailleur élégant',category:'Femme',price:249,tag:'Nouvelle collection',emoji:'👗',image:'https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#d9c4b6,#f3e8dc)'}
-  ,{id:10,name:'Veste en cuir',category:'Homme',price:359,tag:'Style premium',emoji:'🧥',image:'https://images.unsplash.com/photo-1520975958225-5bcd2d4c1b5b?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#b8aaa0,#e5d8ca)'}
-  ,{id:11,name:'Pull col roulé en maille',category:'Homme',price:129,tag:'Confort chic',emoji:'🧶',image:'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#c8c1b6,#eee7dc)'}
-  ,{id:12,name:'Jean droit premium',category:'Femme',price:119,tag:'Essentiel',emoji:'👖',image:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#aab8c8,#e0e7ed)'}
-  ,{id:13,name:'Baskets blanches',category:'Chaussures',price:145,tag:'Casual chic',emoji:'👟',image:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#d9d4ca,#f4f0e9)'}
-  ,{id:14,name:'Bottines en cuir',category:'Chaussures',price:210,tag:'Ligne élégante',emoji:'🥾',image:'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#b9a18e,#e8d9c9)'}
-  ,{id:15,name:'Lunettes de soleil',category:'Accessoires',price:89,tag:'Accessoire tendance',emoji:'🕶️',image:'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#c8c1b2,#eee7d8)'}
-  ,{id:16,name:'Ceinture en cuir',category:'Accessoires',price:75,tag:'Finition soignée',emoji:'👜',image:'https://images.unsplash.com/photo-1624222247344-550fb8d7c6f7?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#c3a58e,#eddfd1)'}
+{id:101,name:'Blazer sculptural',category:'Vestes',audience:'Femme',price:289,tag:'ÉDITION 01',image:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=90'},
+{id:102,name:'Tailleur contemporain',category:'Costumes',audience:'Homme',price:495,tag:'SIGNATURE',image:'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=90'},
+{id:103,name:'Robe fluide graphique',category:'Robes',audience:'Femme',price:225,tag:'NOUVEAU',image:'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=90'},
+{id:104,name:'Ensemble urbain',category:'Homme',audience:'Homme',price:315,tag:'LOOK 04',image:'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=900&q=90'},
+{id:105,name:'Silhouette minimaliste',category:'Femme',audience:'Femme',price:260,tag:'SÉLECTION',image:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=90'},
+{id:106,name:'Manteau droit',category:'Manteaux',audience:'Homme',price:520,tag:'PIÈCE FORTE',image:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=90'},
+{id:107,name:'Veste courte couture',category:'Vestes',audience:'Femme',price:245,tag:'ÉDITION 02',image:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=90'},
+{id:108,name:'Chemise oversize',category:'Chemises',audience:'Homme',price:145,tag:'ESSENTIEL',image:'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=90'},
+{id:109,name:'Robe de soirée',category:'Robes',audience:'Femme',price:385,tag:'SOIRÉE',image:'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=90'},
+{id:110,name:'Look tailoring',category:'Costumes',audience:'Homme',price:590,tag:'ATELIER',image:'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=900&q=90'},
+{id:111,name:'Maille seconde peau',category:'Maille',audience:'Femme',price:155,tag:'DOUCEUR',image:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=90'},
+{id:112,name:'Pantalon à pinces',category:'Pantalons',audience:'Homme',price:185,tag:'COUPE DROITE',image:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=90'},
+{id:113,name:'Manteau ceinturé',category:'Manteaux',audience:'Femme',price:465,tag:'HIVER 26',image:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=90'},
+{id:114,name:'Veste urbaine',category:'Vestes',audience:'Homme',price:335,tag:'NOUVEAU',image:'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=90'},
+{id:115,name:'Look monochrome',category:'Femme',audience:'Femme',price:295,tag:'LOOK COMPLET',image:'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=90'},
+{id:116,name:'Maille col montant',category:'Maille',audience:'Homme',price:175,tag:'ESSENTIEL',image:'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=900&q=90'},
+{id:117,name:'Pantalon fluide',category:'Pantalons',audience:'Femme',price:195,tag:'MOUVEMENT',image:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=90'},
+{id:118,name:'Chemise blanche',category:'Chemises',audience:'Homme',price:125,tag:'INTEMPOREL',image:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=90'},
+{id:119,name:'Allure de ville',category:'Femme',audience:'Femme',price:275,tag:'LOOK 19',image:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=90'},
+{id:120,name:'Silhouette moderne',category:'Homme',audience:'Homme',price:325,tag:'LOOK 20',image:'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=90'},
+{id:121,name:'Sac porté épaule',category:'Sacs',audience:'Femme',price:320,tag:'MAROQUINERIE',image:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=90'},
+{id:122,name:'Sneakers minimalistes',category:'Chaussures',audience:'Homme',price:210,tag:'MOUVEMENT',image:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=90'},
+{id:123,name:'Accessoire de silhouette',category:'Accessoires',audience:'Femme',price:95,tag:'DÉTAIL',image:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=90'},
+{id:124,name:'Mocassins élégants',category:'Chaussures',audience:'Homme',price:245,tag:'CUIR',image:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=90'}
 ];
-products.push(
- {id:17,name:'Veste blazer noire',category:'Vestes',price:189,tag:'Élégance urbaine',emoji:'🧥',image:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#171717,#b18a3d)'},
- {id:18,name:'Veste en jean',category:'Vestes',price:99,tag:'Style décontracté',emoji:'🧥',image:'https://images.unsplash.com/photo-1543076447-215ad9ba6923?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#303b4b,#c6a15b)'},
- {id:19,name:'Veste courte en cuir',category:'Vestes',price:249,tag:'Pièce tendance',emoji:'🧥',image:'https://images.unsplash.com/photo-1520975958225-5bcd2d4c1b5b?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#171717,#6d6255)'},
- {id:20,name:'Trench beige',category:'Vestes',price:219,tag:'Classique chic',emoji:'🧥',image:'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#bca98b,#f1e7d7)'},
- {id:21,name:'Veste matelassée',category:'Vestes',price:159,tag:'Confort premium',emoji:'🧥',image:'https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#242424,#b18a3d)'},
- {id:22,name:'Robe noire satinée',category:'Femme',price:169,tag:'Soirée élégante',emoji:'👗',image:'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#171717,#c6a15b)'},
- {id:23,name:'Pantalon tailleur',category:'Femme',price:139,tag:'Coupe parfaite',emoji:'👖',image:'https://images.unsplash.com/photo-1509551388413-e18d0ac5d495?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#d8d1c5,#b18a3d)'},
- {id:24,name:'Polo premium',category:'Homme',price:89,tag:'Essentiel chic',emoji:'👕',image:'https://images.unsplash.com/photo-1627225924765-552d49cf47ad?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#171717,#c6a15b)'},
- {id:25,name:'Sneakers en cuir',category:'Chaussures',price:175,tag:'Ligne contemporaine',emoji:'👟',image:'https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#eeeeee,#c6a15b)'},
- {id:26,name:'Sac à main élégant',category:'Accessoires',price:195,tag:'Maroquinerie chic',emoji:'👜',image:'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=700&q=85',bg:'linear-gradient(145deg,#171717,#c6a15b)'}
-);
-
-products.push(
-{id:27,name:'Robe midi noire',category:'Robes',price:185,tag:'Édition élégante',image:'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
-{id:28,name:'Robe de soirée satin',category:'Robes',price:245,tag:'Soirée',image:'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
-{id:29,name:'Robe chemise',category:'Robes',price:159,tag:'Chic quotidien',image:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
-{id:30,name:'Manteau ceinturé femme',category:'Manteaux',price:329,tag:'Grand classique',image:'https://images.unsplash.com/photo-1548126032-079a0fb0099d?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
-{id:31,name:'Manteau long homme',category:'Manteaux',price:395,tag:'Ligne intemporelle',image:'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
-{id:32,name:'Trench long',category:'Manteaux',price:289,tag:'Parisien',image:'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
-{id:33,name:'Costume deux pièces',category:'Costumes',price:520,tag:'Coupe premium',image:'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
-{id:34,name:'Veste de costume',category:'Costumes',price:310,tag:'Vestiaire chic',image:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
-{id:35,name:'Chemise blanche',category:'Chemises',price:110,tag:'Indispensable',image:'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
-{id:36,name:'Chemise fluide femme',category:'Chemises',price:125,tag:'Ligne douce',image:'https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
-{id:37,name:'Pantalon droit noir',category:'Pantalons',price:145,tag:'Coupe parfaite',image:'https://images.unsplash.com/photo-1509551388413-e18d0ac5d495?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
-{id:38,name:'Jean brut',category:'Pantalons',price:125,tag:'Essentiel',image:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
-{id:39,name:'Pull cachemire',category:'Maille',price:220,tag:'Maille douce',image:'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
-{id:40,name:'Cardigan raffiné',category:'Maille',price:175,tag:'Confort chic',image:'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
-{id:41,name:'Sac porté épaule',category:'Sacs',price:275,tag:'Maroquinerie',image:'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
-{id:42,name:'Sac cabas structuré',category:'Sacs',price:310,tag:'Format quotidien',image:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
-{id:43,name:'Veste croisée homme',category:'Vestes',price:285,tag:'Silhouette urbaine',image:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
-{id:44,name:'Blouson minimaliste',category:'Vestes',price:239,tag:'Style affirmé',image:'https://images.unsplash.com/photo-1520975958225-5bcd2d4c1b5b?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
-{id:45,name:'Derbies en cuir',category:'Chaussures',price:235,tag:'Finition soignée',image:'https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
-{id:46,name:'Sac pochette soirée',category:'Sacs',price:155,tag:'Édition soirée',image:'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=700&q=85',bg:'#171717'}
-);
-
-
-// Sélection supplémentaire — nouvelles pièces et nouveaux visuels
-products.push(
-{id:47,name:'Blazer croisé ivoire',category:'Vestes',price:295,tag:'Nouveau',image:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
-{id:48,name:'Veste courte structurée',category:'Vestes',price:265,tag:'Édition limitée',image:'https://images.unsplash.com/photo-1548126032-079a0fb0099d?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
-{id:49,name:'Robe fluide de soirée',category:'Robes',price:275,tag:'Nouveau',image:'https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
-{id:50,name:'Robe midi élégante',category:'Robes',price:215,tag:'Sélection',image:'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
-{id:51,name:'Costume noir ajusté',category:'Costumes',price:590,tag:'Tailoring',image:'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
-{id:52,name:'Costume beige moderne',category:'Costumes',price:545,tag:'Nouveau',image:'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
-{id:53,name:'Chemise oversize blanche',category:'Chemises',price:125,tag:'Essentiel',image:'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
-{id:54,name:'Chemise rayée',category:'Chemises',price:139,tag:'Nouveau',image:'https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
-{id:55,name:'Pull col rond',category:'Maille',price:165,tag:'Maille premium',image:'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
-{id:56,name:'Cardigan en maille',category:'Maille',price:185,tag:'Nouveau',image:'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
-{id:57,name:'Pantalon large tailleur',category:'Pantalons',price:175,tag:'Coupe fluide',image:'https://images.unsplash.com/photo-1509551388413-e18d0ac5d495?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
-{id:58,name:'Jean droit brut',category:'Pantalons',price:135,tag:'Nouveau',image:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
-{id:59,name:'Sac porté épaule noir',category:'Sacs',price:320,tag:'Maroquinerie',image:'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
-{id:60,name:'Sac cabas minimaliste',category:'Sacs',price:285,tag:'Nouveau',image:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
-{id:61,name:'Manteau long ceinturé',category:'Manteaux',price:425,tag:'Pièce forte',image:'https://images.unsplash.com/photo-1548126032-079a0fb0099d?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
-{id:62,name:'Trench classique',category:'Manteaux',price:385,tag:'Nouveau',image:'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
-{id:63,name:'Look femme monochrome',category:'Femme',price:245,tag:'Look complet',image:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
-{id:64,name:'Look homme contemporain',category:'Homme',price:295,tag:'Look complet',image:'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
-{id:65,name:'Veste en cuir minimaliste',category:'Vestes',price:365,tag:'Pièce signature',image:'https://images.unsplash.com/photo-1520975958225-5bcd2d4c1b5b?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
-{id:66,name:'Bottines élégantes',category:'Chaussures',price:245,tag:'Nouveau',image:'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=90',bg:'#171717'}
-);
-
 let activeFilter='Tous';
+let showFavoritesOnly=false;
+let favorites=JSON.parse(localStorage.getItem('maindor-favorites')||'[]');
 let cart=[];
-try { cart=JSON.parse(localStorage.getItem('maindor-cart')||'[]'); if(!Array.isArray(cart)) cart=[]; } catch(e) { cart=[]; }
+try{cart=JSON.parse(localStorage.getItem('maindor-cart')||'[]');if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
 const grid=document.getElementById('product-grid');
 const euro=n=>Number(n).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
-const sizeOptions=['Choisir taille / pointure','XS','S','M','L','XL','36','37','38','39','40','41','42','43','44','45','Taille unique'];
-function saveCart(){ try{localStorage.setItem('maindor-cart',JSON.stringify(cart));}catch(e){} }
+const sizeOptions=['Choisir une taille','XS','S','M','L','XL','XXL','36','37','38','39','40','41','42','43','44','45','Taille unique'];
+function saveCart(){try{localStorage.setItem('maindor-cart',JSON.stringify(cart));}catch(e){}}
+function saveFavorites(){try{localStorage.setItem('maindor-favorites',JSON.stringify(favorites));}catch(e){}document.getElementById('favorite-count').textContent=favorites.length;}
 function renderProducts(){
  const term=document.getElementById('search').value.trim().toLowerCase();
- const shown=products.filter(p=>(activeFilter==='Tous'||p.category===activeFilter)&&(p.name+' '+p.category).toLowerCase().includes(term));
- grid.innerHTML=shown.length?shown.map(p=>`<article class="product-card"><div class="product-visual" style="background:${p.bg}"><img src="${p.image}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.tag}</span></div><div class="product-info"><div><p class="product-name">${p.name}</p><p class="product-type">${p.category}</p></div><span class="price">${euro(p.price)}</span></div><div class="product-buy"><select class="size-choice" aria-label="Taille ou pointure pour ${p.name}" data-size-for="${p.id}">${sizeOptions.map((v,i)=>`<option value="${i===0?'':v}" ${i===0?'selected':''}>${v}</option>`).join('')}</select><button class="add" type="button" aria-label="Ajouter ${p.name} au panier" data-add="${p.id}">Ajouter au panier +</button></div></article>`).join(''):'<div class="empty">Aucun article trouvé. Essaie une autre recherche.</div>';
+ const sort=document.getElementById('sort-select').value;
+ const selected=document.getElementById('category-select').value;
+ let shown=products.filter(p=>(activeFilter==='Tous'||p.audience===activeFilter||p.category===activeFilter)&&(selected==='Tous'||p.audience===selected||p.category===selected)&&(p.name+' '+p.category+' '+p.audience).toLowerCase().includes(term)&&(!showFavoritesOnly||favorites.includes(p.id)));
+ if(sort==='low')shown.sort((a,b)=>a.price-b.price);
+ if(sort==='high')shown.sort((a,b)=>b.price-a.price);
+ if(sort==='az')shown.sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+ document.getElementById('result-count').textContent=shown.length+' pièce'+(shown.length>1?'s':'');
+ grid.innerHTML=shown.length?shown.map(p=>`<article class="product-card"><div class="product-visual"><img src="${p.image}" alt="${p.name} porté par un mannequin" loading="lazy"><span class="product-tag">${p.tag}</span><button type="button" class="product-fav ${favorites.includes(p.id)?'active':''}" data-fav="${p.id}" aria-label="Ajouter aux favoris">${favorites.includes(p.id)?'♥':'♡'}</button></div><div class="product-info"><div><p class="product-name">${p.name}</p><p class="product-type">${p.audience} · ${p.category}</p></div><span class="price">${euro(p.price)}</span></div><div class="product-buy"><select class="size-choice" data-size-for="${p.id}" aria-label="Choisir la taille de ${p.name}">${sizeOptions.map((v,i)=>`<option value="${i===0?'':v}" ${i===0?'selected':''}>${v}</option>`).join('')}</select><button class="add" type="button" data-add="${p.id}">Ajouter +</button></div></article>`).join(''):'<div class="empty">Aucune pièce trouvée. Modifie tes filtres ou ta recherche.</div>';
 }
 function renderCart(){
- const count=cart.reduce((sum,item)=>sum+item.qty,0);
- document.getElementById('cart-count').textContent=count;
+ document.getElementById('cart-count').textContent=cart.reduce((sum,item)=>sum+item.qty,0);
  const wrap=document.getElementById('cart-items');
- wrap.innerHTML=cart.length?cart.map((item,index)=>`<div class="cart-row"><div class="cart-product"><strong>${item.name}</strong><span class="cart-note">${item.size||'Taille à confirmer'} · ${euro(item.price)} l’unité</span><div class="cart-controls"><button type="button" data-qty="-1" data-index="${index}" aria-label="Diminuer la quantité">−</button><span>${item.qty}</span><button type="button" data-qty="1" data-index="${index}" aria-label="Augmenter la quantité">+</button><button type="button" class="remove-item" data-remove="${index}">Supprimer</button></div></div><strong>${euro(item.price*item.qty)}</strong></div>`).join(''):'<p class="cart-note">Ton panier est vide pour le moment. Ajoute tes articles préférés pour les retrouver ici.</p>';
+ wrap.innerHTML=cart.length?cart.map((item,index)=>`<div class="cart-row"><div class="cart-product"><strong>${item.name}</strong><span class="cart-note">${item.size||'Taille à confirmer'} · ${euro(item.price)} l’unité</span><div class="cart-controls"><button type="button" data-qty="-1" data-index="${index}">−</button><span>${item.qty}</span><button type="button" data-qty="1" data-index="${index}">+</button><button type="button" class="remove-item" data-remove="${index}">Retirer</button></div></div><strong>${euro(item.price*item.qty)}</strong></div>`).join(''):'<p class="cart-note">Ton panier est vide. Choisis une pièce dans la collection.</p>';
  document.getElementById('cart-total').textContent=euro(cart.reduce((sum,item)=>sum+item.price*item.qty,0));
- document.getElementById('checkout-button').disabled=!cart.length;
- saveCart();
+ document.getElementById('checkout-button').disabled=!cart.length;saveCart();
 }
 grid.addEventListener('click',e=>{
- const btn=e.target.closest('[data-add]'); if(!btn)return;
- const p=products.find(x=>x.id===Number(btn.dataset.add)); if(!p)return;
- const selector=grid.querySelector('[data-size-for="'+p.id+'"]');
- const size=selector?selector.value:'';
- if(!size){if(selector){selector.focus();selector.setCustomValidity('Choisis une taille ou une pointure.');selector.reportValidity();selector.addEventListener('change',()=>selector.setCustomValidity(''),{once:true});}return;}
- const found=cart.find(x=>x.id===p.id&&x.size===size);
- if(found)found.qty++;else cart.push({...p,size,qty:1});
- renderCart();openCart();
+ const fav=e.target.closest('[data-fav]');
+ if(fav){const id=Number(fav.dataset.fav);favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];saveFavorites();renderProducts();return;}
+ const btn=e.target.closest('[data-add]');if(!btn)return;
+ const p=products.find(x=>x.id===Number(btn.dataset.add));if(!p)return;
+ const selector=grid.querySelector('[data-size-for="'+p.id+'"]');const size=selector?selector.value:'';
+ if(!size){selector.focus();selector.setCustomValidity('Choisis une taille ou une pointure.');selector.reportValidity();selector.addEventListener('change',()=>selector.setCustomValidity(''),{once:true});return;}
+ const found=cart.find(x=>x.id===p.id&&x.size===size);if(found)found.qty++;else cart.push({...p,size,qty:1});renderCart();openCart();
 });
 document.getElementById('cart-items').addEventListener('click',e=>{
- const remove=e.target.closest('[data-remove]');
- if(remove){cart.splice(Number(remove.dataset.remove),1);renderCart();return;}
- const change=e.target.closest('[data-qty]');
- if(change){const item=cart[Number(change.dataset.index)];if(!item)return;item.qty+=Number(change.dataset.qty);if(item.qty<=0)cart.splice(Number(change.dataset.index),1);renderCart();}
+ const remove=e.target.closest('[data-remove]');if(remove){cart.splice(Number(remove.dataset.remove),1);renderCart();return;}
+ const change=e.target.closest('[data-qty]');if(change){const item=cart[Number(change.dataset.index)];if(!item)return;item.qty+=Number(change.dataset.qty);if(item.qty<=0)cart.splice(Number(change.dataset.index),1);renderCart();}
 });
+document.getElementById('filters')?.addEventListener('click',e=>{const btn=e.target.closest('[data-filter]');if(!btn)return;activeFilter=btn.dataset.filter;renderProducts();});
+document.querySelectorAll('.category').forEach(btn=>btn.addEventListener('click',()=>{activeFilter=btn.dataset.category;document.getElementById('category-select').value='Tous';renderProducts();document.getElementById('boutique').scrollIntoView({behavior:'smooth'});}));
+document.querySelectorAll('[data-look]').forEach(btn=>btn.addEventListener('click',()=>{activeFilter=btn.dataset.look;document.getElementById('category-select').value='Tous';renderProducts();}));
+document.getElementById('search').addEventListener('input',renderProducts);
+document.getElementById('category-select').addEventListener('change',()=>{activeFilter='Tous';renderProducts();});
+document.getElementById('sort-select').addEventListener('change',renderProducts);
+document.getElementById('favorites-filter').addEventListener('click',e=>{showFavoritesOnly=!showFavoritesOnly;e.currentTarget.classList.toggle('active',showFavoritesOnly);renderProducts();});
+const panel=document.getElementById('cart-panel'),overlay=document.getElementById('overlay');
+function openCart(){panel.classList.add('open');overlay.classList.add('show');}
+function closeCart(){panel.classList.remove('open');overlay.classList.remove('show');}
+document.getElementById('open-cart').addEventListener('click',openCart);
+document.getElementById('close-cart').addEventListener('click',closeCart);overlay.addEventListener('click',closeCart);
 document.getElementById('checkout-button').addEventListener('click',()=>{
  if(!cart.length)return;
  const lines=cart.map(item=>item.name+' — '+item.size+' — quantité : '+item.qty+' — '+euro(item.price*item.qty));
  const total=euro(cart.reduce((sum,item)=>sum+item.price*item.qty,0));
  const body='Bonjour LA MAIN D’OR,\n\nJe souhaite commander :\n'+lines.join('\n')+'\n\nTotal estimé : '+total+'\n\nNom :\nTéléphone :\nAdresse de livraison :\n\nMerci.';
- window.location.href='mailto:MAINDOR@GMAIL.COM?subject='+encodeURIComponent('Demande de commande — LA MAIN D’OR')+'&body='+encodeURIComponent(body);
+ window.location.href='mailto:MAINDOR@GMAIL.COM?subject='+encodeURIComponent('Commande — LA MAIN D’OR')+'&body='+encodeURIComponent(body);
 });
-document.getElementById('filters').addEventListener('click',e=>{const btn=e.target.closest('[data-filter]');if(!btn)return;activeFilter=btn.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===btn));renderProducts();});
-document.querySelectorAll('.category').forEach(btn=>btn.addEventListener('click',()=>{activeFilter=btn.dataset.category;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter===activeFilter));renderProducts();document.getElementById('boutique').scrollIntoView({behavior:'smooth'});}));
-document.getElementById('search').addEventListener('input',renderProducts);
-const panel=document.getElementById('cart-panel'),overlay=document.getElementById('overlay');
-function openCart(){panel.classList.add('open');overlay.classList.add('show');}
-function closeCart(){panel.classList.remove('open');overlay.classList.remove('show');}
-document.getElementById('open-cart').addEventListener('click',openCart);document.getElementById('close-cart').addEventListener('click',closeCart);overlay.addEventListener('click',closeCart);
-renderProducts();renderCart();
+saveFavorites();renderProducts();renderCart();
 </script>
 </body>
 </html>

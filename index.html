@@ -205,6 +205,18 @@ nav{gap:18px;flex-wrap:wrap}
 .hero-copy h1{color:#fff}
 @media(max-width:850px){.model-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.film-gallery{grid-template-columns:1fr}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:520px){.model-card,.model-card img{min-height:270px!important}.hero-art img{height:300px!important}}
+
+/* Panier fonctionnel */
+.product-buy{display:flex;gap:8px;align-items:center;margin-top:10px}
+.size-choice{min-width:0;flex:1;padding:10px 8px;border:1px solid #C6A15B;background:#171717;color:#F4F1EA;font-size:11px;border-radius:2px}
+.product-buy .add{position:static;width:auto;height:auto;min-height:38px;border-radius:2px;padding:9px 11px;font-size:11px;font-weight:800;white-space:nowrap;background:#C6A15B;color:#0B0B0B}
+.cart-row{align-items:flex-start}
+.cart-product{display:flex;flex-direction:column;gap:7px;min-width:0}
+.cart-controls{display:flex;align-items:center;gap:9px}
+.cart-controls button{border:1px solid #C6A15B;background:transparent;color:inherit;padding:4px 9px;cursor:pointer}
+.cart-controls .remove-item{border:0;text-decoration:underline;font-size:10px}
+#checkout-button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:460px){.product-buy{align-items:stretch;flex-direction:column}.product-buy .add{width:100%}}
 </style>
 </head>
 <body id="accueil">
@@ -215,7 +227,7 @@ nav{gap:18px;flex-wrap:wrap}
     <nav aria-label="Navigation principale">
       <a href="#accueil">Accueil</a><a href="#categories">Univers</a><a href="#modeles">Nos modèles</a><a href="#boutique">Boutique</a><a href="#film">Film</a><a href="#contact">Contact</a>
     </nav>
-    <div class="header-actions"><button class="icon-btn" aria-label="Ouvrir le panier" id="open-cart">♧<span class="cart-count" id="cart-count">0</span></button></div>
+    <div class="header-actions"><button class="icon-btn" aria-label="Ouvrir le panier" id="open-cart" title="Mon panier">🛍️<span class="cart-count" id="cart-count">0</span></button></div>
   </header>
   <main>
     <section class="hero" id="accueil">
@@ -301,8 +313,8 @@ nav{gap:18px;flex-wrap:wrap}
   <div class="cart-top"><h3>TON PANIER</h3><button class="close" id="close-cart" aria-label="Fermer">×</button></div>
   <div class="cart-items" id="cart-items"><p class="cart-note">Ton panier est vide pour le moment.</p></div>
   <div class="cart-total"><span>Total estimé</span><span id="cart-total">0,00 €</span></div>
-  <button class="cta" onclick="alert('Cette maquette est une démonstration : le paiement sera à connecter lors de la mise en ligne.')">Continuer</button>
-  <p class="cart-note">Maquette de démonstration : les produits, prix, moyens de paiement et conditions de livraison sont à remplacer par tes vraies informations.</p>
+  <button class="cta" id="checkout-button" type="button">Envoyer ma demande de commande</button>
+  <p class="cart-note">La demande sera envoyée par e-mail. Le paiement en ligne n’est pas encore activé sur cette boutique.</p>
 </aside>
 <script>
 const products = [
@@ -386,20 +398,48 @@ products.push(
 
 let activeFilter='Tous';
 let cart=[];
+try { cart=JSON.parse(localStorage.getItem('maindor-cart')||'[]'); if(!Array.isArray(cart)) cart=[]; } catch(e) { cart=[]; }
 const grid=document.getElementById('product-grid');
-const euro=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const euro=n=>Number(n).toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const sizeOptions=['Choisir taille / pointure','XS','S','M','L','XL','36','37','38','39','40','41','42','43','44','45','Taille unique'];
+function saveCart(){ try{localStorage.setItem('maindor-cart',JSON.stringify(cart));}catch(e){} }
 function renderProducts(){
  const term=document.getElementById('search').value.trim().toLowerCase();
  const shown=products.filter(p=>(activeFilter==='Tous'||p.category===activeFilter)&&(p.name+' '+p.category).toLowerCase().includes(term));
- grid.innerHTML=shown.length?shown.map(p=>`<article class="product-card"><div class="product-visual" style="background:${p.bg}"><img src="${p.image}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.tag}</span><button class="add" aria-label="Ajouter ${p.name} au panier" data-add="${p.id}">+</button></div><div class="product-info"><div><p class="product-name">${p.name}</p><p class="product-type">${p.category}</p></div><span class="price">${euro(p.price)}</span></div></article>`).join(''):'<div class="empty">Aucun article trouvé. Essaie une autre recherche.</div>';
+ grid.innerHTML=shown.length?shown.map(p=>`<article class="product-card"><div class="product-visual" style="background:${p.bg}"><img src="${p.image}" alt="${p.name}" loading="lazy"><span class="product-tag">${p.tag}</span></div><div class="product-info"><div><p class="product-name">${p.name}</p><p class="product-type">${p.category}</p></div><span class="price">${euro(p.price)}</span></div><div class="product-buy"><select class="size-choice" aria-label="Taille ou pointure pour ${p.name}" data-size-for="${p.id}">${sizeOptions.map((v,i)=>`<option value="${i===0?'':v}" ${i===0?'selected':''}>${v}</option>`).join('')}</select><button class="add" type="button" aria-label="Ajouter ${p.name} au panier" data-add="${p.id}">Ajouter au panier +</button></div></article>`).join(''):'<div class="empty">Aucun article trouvé. Essaie une autre recherche.</div>';
 }
 function renderCart(){
- document.getElementById('cart-count').textContent=cart.reduce((s,p)=>s+p.qty,0);
+ const count=cart.reduce((sum,item)=>sum+item.qty,0);
+ document.getElementById('cart-count').textContent=count;
  const wrap=document.getElementById('cart-items');
- wrap.innerHTML=cart.length?cart.map(p=>`<div class="cart-row"><span>${p.name} × ${p.qty}</span><strong>${euro(p.price*p.qty)}</strong></div>`).join(''):'<p class="cart-note">Ton panier est vide pour le moment.</p>';
- document.getElementById('cart-total').textContent=euro(cart.reduce((s,p)=>s+p.price*p.qty,0));
+ wrap.innerHTML=cart.length?cart.map((item,index)=>`<div class="cart-row"><div class="cart-product"><strong>${item.name}</strong><span class="cart-note">${item.size||'Taille à confirmer'} · ${euro(item.price)} l’unité</span><div class="cart-controls"><button type="button" data-qty="-1" data-index="${index}" aria-label="Diminuer la quantité">−</button><span>${item.qty}</span><button type="button" data-qty="1" data-index="${index}" aria-label="Augmenter la quantité">+</button><button type="button" class="remove-item" data-remove="${index}">Supprimer</button></div></div><strong>${euro(item.price*item.qty)}</strong></div>`).join(''):'<p class="cart-note">Ton panier est vide pour le moment. Ajoute tes articles préférés pour les retrouver ici.</p>';
+ document.getElementById('cart-total').textContent=euro(cart.reduce((sum,item)=>sum+item.price*item.qty,0));
+ document.getElementById('checkout-button').disabled=!cart.length;
+ saveCart();
 }
-grid.addEventListener('click',e=>{const btn=e.target.closest('[data-add]');if(!btn)return;const p=products.find(x=>x.id===Number(btn.dataset.add));const found=cart.find(x=>x.id===p.id);if(found)found.qty++;else cart.push({...p,qty:1});renderCart();btn.textContent='✓';setTimeout(()=>btn.textContent='+',700);});
+grid.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-add]'); if(!btn)return;
+ const p=products.find(x=>x.id===Number(btn.dataset.add)); if(!p)return;
+ const selector=grid.querySelector('[data-size-for="'+p.id+'"]');
+ const size=selector?selector.value:'';
+ if(!size){if(selector){selector.focus();selector.setCustomValidity('Choisis une taille ou une pointure.');selector.reportValidity();selector.addEventListener('change',()=>selector.setCustomValidity(''),{once:true});}return;}
+ const found=cart.find(x=>x.id===p.id&&x.size===size);
+ if(found)found.qty++;else cart.push({...p,size,qty:1});
+ renderCart();openCart();
+});
+document.getElementById('cart-items').addEventListener('click',e=>{
+ const remove=e.target.closest('[data-remove]');
+ if(remove){cart.splice(Number(remove.dataset.remove),1);renderCart();return;}
+ const change=e.target.closest('[data-qty]');
+ if(change){const item=cart[Number(change.dataset.index)];if(!item)return;item.qty+=Number(change.dataset.qty);if(item.qty<=0)cart.splice(Number(change.dataset.index),1);renderCart();}
+});
+document.getElementById('checkout-button').addEventListener('click',()=>{
+ if(!cart.length)return;
+ const lines=cart.map(item=>item.name+' — '+item.size+' — quantité : '+item.qty+' — '+euro(item.price*item.qty));
+ const total=euro(cart.reduce((sum,item)=>sum+item.price*item.qty,0));
+ const body='Bonjour LA MAIN D’OR,\n\nJe souhaite commander :\n'+lines.join('\n')+'\n\nTotal estimé : '+total+'\n\nNom :\nTéléphone :\nAdresse de livraison :\n\nMerci.';
+ window.location.href='mailto:MAINDOR@GMAIL.COM?subject='+encodeURIComponent('Demande de commande — LA MAIN D’OR')+'&body='+encodeURIComponent(body);
+});
 document.getElementById('filters').addEventListener('click',e=>{const btn=e.target.closest('[data-filter]');if(!btn)return;activeFilter=btn.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===btn));renderProducts();});
 document.querySelectorAll('.category').forEach(btn=>btn.addEventListener('click',()=>{activeFilter=btn.dataset.category;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter===activeFilter));renderProducts();document.getElementById('boutique').scrollIntoView({behavior:'smooth'});}));
 document.getElementById('search').addEventListener('input',renderProducts);

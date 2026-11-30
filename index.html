@@ -541,7 +541,7 @@ const products = [
 {id:121,name:'Sac porté épaule',category:'Sacs',audience:'Femme',price:320,tag:'MAROQUINERIE',image:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=90'},
 {id:122,name:'Sneakers minimalistes',category:'Chaussures',audience:'Homme',price:210,tag:'MOUVEMENT',image:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=90'},
 {id:123,name:'Accessoire de silhouette',category:'Accessoires',audience:'Femme',price:95,tag:'DÉTAIL',image:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=90'},
-{id:124,name:'Mocassins élégants',category:'Chaussures',audience:'Homme',price:245,tag:'CUIR',image:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=90'}
+{id:124,name:'Mocassins élégants',category:'Chaussures',audience:'Homme',price:245,tag:'CUIR',image:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=90'},
 {id:125,name:"Veste en cuir souple",category:"Vestes",audience:"Femme",price:420,tag:"ATELIER",image:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=90'},
 {id:126,name:"Blouson structuré",category:"Blousons",audience:"Homme",price:390,tag:"NOUVEAU",image:'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=90'},
 {id:127,name:"Jupe longue satinée",category:"Jupes",audience:"Femme",price:185,tag:"ÉDITION",image:'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=90'},
@@ -565,7 +565,7 @@ const products = [
 {id:145,name:"Sac cabas signature",category:"Sacs",audience:"Femme",price:380,tag:"MAROQUINERIE",image:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=90'},
 {id:146,name:"Sac week-end",category:"Sacs",audience:"Homme",price:420,tag:"VOYAGE",image:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=90'},
 {id:147,name:"Ceinture en cuir",category:"Accessoires",audience:"Homme",price:110,tag:"DÉTAIL",image:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=90'},
-{id:148,name:"Escarpins élégants",category:"Chaussures",audience:"Femme",price:275,tag:"SOIRÉE",image:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=90'}
+{id:148,name:"Escarpins élégants",category:"Chaussures",audience:"Femme",price:275,tag:"SOIRÉE",image:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=90'},
 {id:149,name:"Combinaison élégante",category:"Combinaisons",audience:"Femme",price:295,tag:"NOUVEAU",image:'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=90'},
 {id:150,name:"Short tailleur",category:"Shorts",audience:"Femme",price:145,tag:"ÉDITION",image:'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=90'},
 {id:151,name:"Bermuda structuré",category:"Shorts",audience:"Homme",price:135,tag:"ESSENTIEL",image:'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=900&q=90'},
@@ -579,7 +579,7 @@ const products = [
 ];
 let activeFilter='Tous';
 let showFavoritesOnly=false;
-let favorites=JSON.parse(localStorage.getItem('maindor-favorites')||'[]');
+let favorites=[];try{favorites=JSON.parse(localStorage.getItem('maindor-favorites')||'[]');if(!Array.isArray(favorites))favorites=[];}catch(e){favorites=[];}
 let cart=[];
 try{cart=JSON.parse(localStorage.getItem('maindor-cart')||'[]');if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
 const grid=document.getElementById('product-grid');

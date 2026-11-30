@@ -185,6 +185,26 @@ nav{gap:18px;flex-wrap:wrap}
 .promo{border-radius:2px}
 @media(max-width:850px){.category-grid{grid-template-columns:repeat(3,1fr)}.model-grid{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.category-grid{grid-template-columns:repeat(2,1fr)}.model-card,.model-card img{min-height:260px}.film-section,.model-editorial{padding-left:5%;padding-right:5%}}
+ 
+/* CAMPAGNE 2.0 — LA MAIN D’OR */
+.hero-panel{background:linear-gradient(115deg,#050505 0%,#151515 60%,#3b2d16 100%)!important;color:#fff!important;border:1px solid #C6A15B!important}
+.hero-panel:before,.hero-panel:after{background:#C6A15B!important;opacity:.10!important}
+.hero-art img{object-position:center 28%;filter:contrast(1.04) saturate(.78)}
+.model-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
+.model-card{min-height:390px!important;border:1px solid #8a6c35!important}
+.model-card img{min-height:390px!important;filter:grayscale(.08) contrast(1.05)!important}
+.film-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.film-tile{min-width:0;background:#111;border:1px solid #59451f;padding:10px}
+.film-tile .film-frame{aspect-ratio:16/9}
+.film-tile p{color:#eee8dc;font-size:12px;line-height:1.55;min-height:38px}
+.film-tile>a{color:#C6A15B;font-size:11px;text-decoration:none;letter-spacing:.08em;text-transform:uppercase}
+.category-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.category-visual{height:205px!important}
+.category-visual img{filter:grayscale(.10) contrast(1.04)!important}
+.kicker,.eyebrow,.category-name,.product-type,.price{color:#C6A15B!important}
+.hero-copy h1{color:#fff}
+@media(max-width:850px){.model-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.film-gallery{grid-template-columns:1fr}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:520px){.model-card,.model-card img{min-height:270px!important}.hero-art img{height:300px!important}}
 </style>
 </head>
 <body id="accueil">
@@ -206,7 +226,7 @@ nav{gap:18px;flex-wrap:wrap}
           <p>Un lieu où se rencontrent prêt-à-porter de luxe, créateurs indépendants et pièces de seconde main soigneusement sélectionnées. La mode pour exprimer librement ta personnalité.</p>
           <button class="cta" onclick="document.getElementById('boutique').scrollIntoView({behavior:'smooth'})">Découvrir la boutique&nbsp; →</button>
         </div>
-        <div class="hero-art" aria-label="Mannequin présentant une tenue de mode"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85" alt="Mannequin en tenue élégante" style="width:100%;height:340px;object-fit:cover;object-position:center 25%;border-radius:180px 180px 18px 18px;box-shadow:0 25px 55px #76502b33"></div>
+        <div class="hero-art" aria-label="Nouvelle campagne mode homme et femme"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1100&q=90" alt="Campagne éditoriale de mode" style="width:100%;height:430px;object-fit:cover;object-position:center 25%;border-radius:2px;border:1px solid #C6A15B;box-shadow:0 25px 55px #0009"></div>
       </div>
     </section>
     <section class="section" id="categories">
@@ -217,22 +237,35 @@ nav{gap:18px;flex-wrap:wrap}
         <button class="category" data-category="Chaussures"><span class="category-visual"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=650&q=85" alt="Chaussures élégantes"></span><span class="category-name">Chaussures ↗</span></button>
         <button class="category" data-category="Accessoires"><span class="category-visual"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=650&q=85" alt="Sac et accessoires de mode"></span><span class="category-name">Accessoires ↗</span></button>
         <button class="category" data-category="Vestes"><span class="category-visual"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=650&q=85" alt="Collection de vestes"></span><span class="category-name">Vestes ↗</span></button>
+        <button class="category" data-category="Robes"><span class="category-visual"><img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=650&q=85" alt="Collection de robes"></span><span class="category-name">Robes ↗</span></button>
+        <button class="category" data-category="Manteaux"><span class="category-visual"><img src="https://images.unsplash.com/photo-1548126032-079a0fb0099d?auto=format&fit=crop&w=650&q=85" alt="Collection de manteaux"></span><span class="category-name">Manteaux ↗</span></button>
+        <button class="category" data-category="Costumes"><span class="category-visual"><img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=650&q=85" alt="Collection de costumes"></span><span class="category-name">Costumes ↗</span></button>
+        <button class="category" data-category="Chemises"><span class="category-visual"><img src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=650&q=85" alt="Collection de chemises"></span><span class="category-name">Chemises ↗</span></button>
+        <button class="category" data-category="Maille"><span class="category-visual"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=650&q=85" alt="Collection de maille"></span><span class="category-name">Maille ↗</span></button>
+        <button class="category" data-category="Pantalons"><span class="category-visual"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=650&q=85" alt="Collection de pantalons"></span><span class="category-name">Pantalons ↗</span></button>
+        <button class="category" data-category="Sacs"><span class="category-visual"><img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=650&q=85" alt="Collection de sacs"></span><span class="category-name">Sacs ↗</span></button>
       </div>
     </section>
 
     <section class="model-editorial" id="modeles">
       <div class="section-head"><div><p class="kicker">L’allure au féminin & au masculin</p><h2>Nos silhouettes</h2></div></div>
       <div class="model-grid">
-        <div class="model-card"><img loading="lazy" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=85" alt="Mannequin femme en tenue élégante"><span>Élégance au féminin</span></div>
-        <div class="model-card"><img loading="lazy" src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=85" alt="Mannequin homme en tenue chic"><span>Allure au masculin</span></div>
-        <div class="model-card"><img loading="lazy" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=85" alt="Portrait de mannequin femme"><span>La femme contemporaine</span></div>
-        <div class="model-card"><img loading="lazy" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=85" alt="Portrait de mannequin homme"><span>L’homme moderne</span></div>
+        <div class="model-card"><img loading="lazy" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=90" alt="Nouvelle campagne mannequin femme"><span>La silhouette parisienne</span></div>
+        <div class="model-card"><img loading="lazy" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=90" alt="Mannequin homme en costume moderne"><span>L’élégance masculine</span></div>
+        <div class="model-card"><img loading="lazy" src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=90" alt="Mannequin femme en look mode"><span>La femme contemporaine</span></div>
+        <div class="model-card"><img loading="lazy" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=90" alt="Portrait mannequin homme"><span>Le style au masculin</span></div>
+        <div class="model-card"><img loading="lazy" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=90" alt="Portrait de mannequin femme"><span>Beauté naturelle</span></div>
+        <div class="model-card"><img loading="lazy" src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=900&q=90" alt="Mannequin homme en portrait éditorial"><span>Nouvelle allure</span></div>
       </div>
     </section>
     <section class="film-section" id="film">
       <div class="section-head"><div><p class="kicker">La Main d’Or en mouvement</p><h2>Le film de la mode</h2></div></div>
-      <div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/PIZ5ktwB1jE?rel=0" title="Défilé de mode et coulisses de Fashion Week" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-      <div class="film-caption"><p>Une inspiration défilé pour découvrir les silhouettes, les mouvements et l’énergie de la mode. La vidéo est hébergée gratuitement sur YouTube.</p><a href="https://www.youtube.com/watch?v=PIZ5ktwB1jE" target="_blank" rel="noopener noreferrer" style="color:#C6A15B;font-size:12px">Voir la vidéo sur YouTube ↗</a></div>
+      <div class="film-gallery">
+        <article class="film-tile"><div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/xQW6CcZgVBc?rel=0" title="Défilé Miu Miu automne hiver 2025" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p>Défilé — silhouettes féminines et créativité contemporaine</p><a href="https://www.youtube.com/watch?v=xQW6CcZgVBc" target="_blank" rel="noopener noreferrer">Voir le film ↗</a></article>
+        <article class="film-tile"><div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/guedmbnJAZM?rel=0" title="Défilé Gucci automne hiver 2025" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p>Défilé — inspiration couture et allure sophistiquée</p><a href="https://www.youtube.com/watch?v=guedmbnJAZM" target="_blank" rel="noopener noreferrer">Voir le film ↗</a></article>
+        <article class="film-tile"><div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/N9om3y9hMng?rel=0" title="Défilé haute couture Chanel automne hiver 2025" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p>Défilé — savoir-faire et détails haute couture</p><a href="https://www.youtube.com/watch?v=N9om3y9hMng" target="_blank" rel="noopener noreferrer">Voir le film ↗</a></article>
+      </div>
+      <div class="film-caption"><p>Trois films de défilés intégrés au site via YouTube. Les vidéos restent hébergées par leurs chaînes d’origine, sans frais d’hébergement pour la boutique.</p></div>
     </section>
     <section class="about" id="histoire">
       <div class="about-panel">
@@ -324,6 +357,31 @@ products.push(
 {id:44,name:'Blouson minimaliste',category:'Vestes',price:239,tag:'Style affirmé',image:'https://images.unsplash.com/photo-1520975958225-5bcd2d4c1b5b?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
 {id:45,name:'Derbies en cuir',category:'Chaussures',price:235,tag:'Finition soignée',image:'https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=700&q=85',bg:'#171717'},
 {id:46,name:'Sac pochette soirée',category:'Sacs',price:155,tag:'Édition soirée',image:'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=700&q=85',bg:'#171717'}
+);
+
+
+// Sélection supplémentaire — nouvelles pièces et nouveaux visuels
+products.push(
+{id:47,name:'Blazer croisé ivoire',category:'Vestes',price:295,tag:'Nouveau',image:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
+{id:48,name:'Veste courte structurée',category:'Vestes',price:265,tag:'Édition limitée',image:'https://images.unsplash.com/photo-1548126032-079a0fb0099d?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
+{id:49,name:'Robe fluide de soirée',category:'Robes',price:275,tag:'Nouveau',image:'https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
+{id:50,name:'Robe midi élégante',category:'Robes',price:215,tag:'Sélection',image:'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
+{id:51,name:'Costume noir ajusté',category:'Costumes',price:590,tag:'Tailoring',image:'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
+{id:52,name:'Costume beige moderne',category:'Costumes',price:545,tag:'Nouveau',image:'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
+{id:53,name:'Chemise oversize blanche',category:'Chemises',price:125,tag:'Essentiel',image:'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
+{id:54,name:'Chemise rayée',category:'Chemises',price:139,tag:'Nouveau',image:'https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
+{id:55,name:'Pull col rond',category:'Maille',price:165,tag:'Maille premium',image:'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
+{id:56,name:'Cardigan en maille',category:'Maille',price:185,tag:'Nouveau',image:'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
+{id:57,name:'Pantalon large tailleur',category:'Pantalons',price:175,tag:'Coupe fluide',image:'https://images.unsplash.com/photo-1509551388413-e18d0ac5d495?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
+{id:58,name:'Jean droit brut',category:'Pantalons',price:135,tag:'Nouveau',image:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
+{id:59,name:'Sac porté épaule noir',category:'Sacs',price:320,tag:'Maroquinerie',image:'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
+{id:60,name:'Sac cabas minimaliste',category:'Sacs',price:285,tag:'Nouveau',image:'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
+{id:61,name:'Manteau long ceinturé',category:'Manteaux',price:425,tag:'Pièce forte',image:'https://images.unsplash.com/photo-1548126032-079a0fb0099d?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
+{id:62,name:'Trench classique',category:'Manteaux',price:385,tag:'Nouveau',image:'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
+{id:63,name:'Look femme monochrome',category:'Femme',price:245,tag:'Look complet',image:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
+{id:64,name:'Look homme contemporain',category:'Homme',price:295,tag:'Look complet',image:'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
+{id:65,name:'Veste en cuir minimaliste',category:'Vestes',price:365,tag:'Pièce signature',image:'https://images.unsplash.com/photo-1520975958225-5bcd2d4c1b5b?auto=format&fit=crop&w=800&q=90',bg:'#171717'},
+{id:66,name:'Bottines élégantes',category:'Chaussures',price:245,tag:'Nouveau',image:'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&q=90',bg:'#171717'}
 );
 
 let activeFilter='Tous';

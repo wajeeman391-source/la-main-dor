@@ -200,6 +200,34 @@ footer:before{content:"";position:absolute;top:0;left:7.5%;width:85%;height:1px;
 @keyframes heroEnter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.topline:after{animation:none!important}.js-motion .motion-reveal,.future-hero .hero-copy,.future-hero .eyebrow{opacity:1!important;transform:none!important;animation:none!important}#maindor-scroll-progress{display:none}}
 
+
+/* LA MAIN D'OR — direction artistique haute couture */
+:root{--gold:#b79a62;--gold-light:#e4d3a8;--ivory:#f7f5f0;--paper:#fbfaf7;--ink:#191816}
+html{scroll-behavior:smooth;background:var(--paper)}
+body{background:var(--paper);color:#24221e;letter-spacing:.012em}
+h1,h2,h3,.section-title,.brand-name,.logo-text{letter-spacing:.055em}
+h1,h2,.section-title{font-family:"Times New Roman",Georgia,serif;font-weight:400}
+.topline{background:#f0ece3!important;color:#6e5937!important;border-bottom:1px solid #d8c8a7}
+header,.site-header,.main-header{background:rgba(251,250,247,.96)!important;backdrop-filter:blur(16px);border-bottom:1px solid rgba(183,154,98,.24)}
+nav a,.nav-link{letter-spacing:.14em;text-transform:uppercase;font-size:.68rem}
+nav a:after,.nav-link:after{background:linear-gradient(90deg,#927342,#e3d3a8)!important}
+button,.btn,.cta,.button{border-radius:0!important;letter-spacing:.15em;text-transform:uppercase;transition:all .35s ease}
+.btn-primary,.cta-primary,.button-primary{background:#1d1b18!important;color:#f8f5ed!important;border:1px solid #b79a62!important}
+.btn-primary:hover,.cta-primary:hover,.button-primary:hover{background:#b79a62!important;color:#171512!important;transform:translateY(-2px)}
+.product-card,.model-card,.category{background:#fffdfa!important;border:1px solid rgba(183,154,98,.18)!important;box-shadow:0 8px 30px rgba(34,28,18,.035);transition:transform .5s ease,box-shadow .5s ease,border-color .5s ease}
+.product-card:hover,.model-card:hover{transform:translateY(-6px);border-color:rgba(183,154,98,.55)!important;box-shadow:0 18px 42px rgba(34,28,18,.10)}
+.product-card img,.model-card img{background:#eee9df;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.product-card:hover img,.model-card:hover img{transform:scale(1.035)}
+.product-name,.product-title{font-family:Georgia,"Times New Roman",serif;letter-spacing:.025em}
+.product-price{letter-spacing:.08em;color:#8c7041}
+.section-kicker,.eyebrow,.product-tag{color:#927342!important;letter-spacing:.22em!important;text-transform:uppercase}
+.section-heading:after,.section-title:after{background:linear-gradient(90deg,transparent,#b79a62,transparent)!important}
+.maison-story{background:#f0ece3!important}
+footer{background:#f0ece3!important;color:#27231d!important;border-top:1px solid rgba(183,154,98,.35)}
+footer a{color:#5d4b30!important}
+img{image-rendering:auto}
+@media(max-width:700px){nav a,.nav-link{font-size:.62rem;letter-spacing:.1em}.product-card,.model-card{box-shadow:0 4px 18px rgba(34,28,18,.045)}}
+
 </style>
 
 </head>
@@ -355,7 +383,7 @@ const products = [
 {id:109,name:'Robe de soirée',category:'Robes',audience:'Femme',price:385,tag:'SOIRÉE',image:"https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=88"},
 {id:110,name:'Look tailoring',category:'Costumes',audience:'Homme',price:590,tag:'ATELIER',image:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1000&q=88"},
 {id:111,name:'Maille seconde peau',category:'Maille',audience:'Femme',price:155,tag:'DOUCEUR',image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=88"},
-{id:112,name:'Pantalon à pinces',category:'Pantalons',audience:'Homme',price:185,tag:'COUPE DROITE',image:"https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1000&q=88"},
+{id:112,name:'Pantalon à pinces',category:'Pantalons',audience:'Homme',price:185,tag:'COUPE DROITE',image:"https://images.unsplash.com/photo-1493357335960-4583bfa6f8d9?auto=format&fit=crop&fm=jpg&q=85&w=1200"},
 {id:113,name:'Manteau ceinturé',category:'Manteaux',audience:'Femme',price:465,tag:'HIVER 26',image:"https://unsplash.com/photos/Byk1g2DPQcI/download?force=true"},
 {id:114,name:'Veste urbaine',category:'Vestes',audience:'Homme',price:335,tag:'NOUVEAU',image:"https://unsplash.com/photos/vS0Kya7E5V4/download?force=true"},
 {id:115,name:'Look monochrome',category:'Femme',audience:'Femme',price:295,tag:'LOOK COMPLET',image:'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=88'},
@@ -367,7 +395,7 @@ const products = [
 {id:121,name:'Sac porté épaule',category:'Sacs',audience:'Femme',price:320,tag:'MAROQUINERIE',image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1000&q=88"},
 {id:122,name:'Sneakers minimalistes',category:'Chaussures',audience:'Homme',price:210,tag:'MOUVEMENT',image:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1000&q=88"},
 {id:123,name:'Accessoire de silhouette',category:'Accessoires',audience:'Femme',price:95,tag:'DÉTAIL',image:"https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1000&q=88"},
-{id:124,name:'Mocassins élégants',category:'Chaussures',audience:'Homme',price:245,tag:'CUIR',image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=88"},
+{id:124,name:'Mocassins élégants',category:'Chaussures',audience:'Homme',price:245,tag:'CUIR',image:"https://images.unsplash.com/photo-1760616172899-0681b97a2de3?auto=format&fit=crop&fm=jpg&q=85&w=1200"},
 {id:125,name:"Veste en cuir souple",category:"Vestes",audience:"Femme",price:420,tag:"ATELIER",image:"https://unsplash.com/photos/r5xHI_H44aM/download?force=true"},
 {id:126,name:"Blouson structuré",category:"Blousons",audience:"Homme",price:390,tag:"NOUVEAU",image:'https://images.unsplash.com/photo-1781489747551-10e4240d06c9?auto=format&fit=crop&w=1000&q=88'},
 {id:127,name:"Jupe longue satinée",category:"Jupes",audience:"Femme",price:185,tag:"ÉDITION",image:"https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=88"},

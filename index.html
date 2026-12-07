@@ -153,6 +153,53 @@ footer strong,footer .footer-brand span{color:var(--gold)!important}
 footer a{color:var(--ink)!important}
 .copyright{border-color:var(--line)!important;color:var(--muted)!important}
 
+
+/* SIGNATURE ULTRA-LUXE — animations raffinées */
+:root{--gold:#b5965b;--gold-light:#d8c28e}
+html{scroll-behavior:smooth}
+body{background:var(--paper)}
+.topline{letter-spacing:.28em;position:relative;overflow:hidden}
+.topline:after{content:"";position:absolute;top:0;left:-35%;width:22%;height:100%;background:linear-gradient(90deg,transparent,#d8c28e66,transparent);transform:skewX(-22deg);animation:goldSweep 7s ease-in-out infinite}
+@keyframes goldSweep{0%,62%{left:-35%}100%{left:125%}}
+header{transition:box-shadow .35s ease,background .35s ease}
+header nav a{position:relative;padding:9px 0}
+header nav a:after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--gold);transition:right .35s ease}
+header nav a:hover:after,header nav a:focus-visible:after{right:0}
+.future-hero .hero-copy{animation:heroEnter 1.15s cubic-bezier(.2,.7,.2,1) both}
+.future-hero .eyebrow{animation:heroEnter 1s .12s both}
+.future-hero h1{letter-spacing:-.055em}
+.future-hero h1 em{background:linear-gradient(105deg,#927342 10%,#d4bd87 45%,#a8874b 75%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.future-cta{position:relative;overflow:hidden;transition:background .35s,border-color .35s,transform .35s,letter-spacing .35s}
+.future-cta:after{content:"";position:absolute;top:-40%;left:-70%;width:45%;height:180%;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:skewX(-25deg);transition:left .7s ease}
+.future-cta:hover{transform:translateY(-3px);letter-spacing:.2em}
+.future-cta:hover:after{left:135%}
+.text-link{transition:color .3s,border-color .3s}
+.section-heading{position:relative}
+.section-heading:after{content:"";position:absolute;bottom:-1px;left:0;width:58px;height:2px;background:var(--gold);transform-origin:left;transition:width .5s ease}
+.section-heading:hover:after{width:125px}
+.future-model-grid .model-card,.future-product-grid .product-card,.film-tile{transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s ease}
+.future-model-grid .model-card:hover,.future-product-grid .product-card:hover{transform:translateY(-5px);box-shadow:0 18px 35px #29251b18}
+.future-model-grid .model-card img,.future-product-grid .product-visual img,.split-panel img{will-change:transform}
+.future-product-grid .product-visual{background:linear-gradient(145deg,#eeeae2,#ded8cc)}
+.product-tag{letter-spacing:.16em!important}
+.product-fav{transition:transform .25s,background .25s,color .25s}
+.product-fav:hover{transform:scale(1.12);background:var(--ink);color:white}
+.category{transition:background .35s,color .35s,transform .35s!important}
+.category:hover{transform:translateY(-2px)}
+.maison-story-image img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.maison-story:hover .maison-story-image img{transform:scale(1.035)}
+footer{position:relative}
+footer:before{content:"";position:absolute;top:0;left:7.5%;width:85%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+/* Révélations au scroll */
+.js-motion .motion-reveal{opacity:0;transform:translateY(28px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+.js-motion .motion-reveal.is-visible{opacity:1;transform:translateY(0)}
+.js-motion .product-card.motion-reveal:nth-child(4n+2),.js-motion .model-card.motion-reveal:nth-child(4n+2){transition-delay:.08s}
+.js-motion .product-card.motion-reveal:nth-child(4n+3),.js-motion .model-card.motion-reveal:nth-child(4n+3){transition-delay:.16s}
+.js-motion .product-card.motion-reveal:nth-child(4n+4),.js-motion .model-card.motion-reveal:nth-child(4n+4){transition-delay:.24s}
+#maindor-scroll-progress{position:fixed;z-index:100;top:0;left:0;width:0;height:2px;background:linear-gradient(90deg,#8d7041,#dfc995,#a8874b);box-shadow:0 0 8px #b5965b66;pointer-events:none}
+@keyframes heroEnter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.topline:after{animation:none!important}.js-motion .motion-reveal,.future-hero .hero-copy,.future-hero .eyebrow{opacity:1!important;transform:none!important;animation:none!important}#maindor-scroll-progress{display:none}}
+
 </style>
 
 </head>
@@ -521,6 +568,22 @@ if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-moti
  },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
  motionTargets.forEach(el=>motionObserver.observe(el));
 }else{motionTargets.forEach(el=>el.classList.add('is-visible'));}
+
+
+/* Barre de progression de lecture */
+const maindorProgress=document.createElement('div');
+maindorProgress.id='maindor-scroll-progress';
+maindorProgress.setAttribute('aria-hidden','true');
+document.body.appendChild(maindorProgress);
+let maindorTicking=false;
+function updateMaindorProgress(){
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ const ratio=max>0?window.scrollY/max:0;
+ maindorProgress.style.width=(Math.max(0,Math.min(1,ratio))*100)+'%';
+ maindorTicking=false;
+}
+window.addEventListener('scroll',()=>{if(!maindorTicking){window.requestAnimationFrame(updateMaindorProgress);maindorTicking=true;}},{passive:true});
+updateMaindorProgress();
 
 </script>
 </body>

@@ -5,466 +5,156 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LA MAIN D’OR — Boutique</title>
 <style>
-:root {
-  --site-primary: #C6A15B;
-  --site-secondary: #E8E3D8;
-  --site-background: #0B0B0B;
-  --site-on-primary: #0B0B0B;
-  --site-on-secondary: #171717;
-  --site-on-background: #F4F1EA;
-  --site-font-body: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --site-font-heading: "Arial Black", Inter, ui-sans-serif, system-ui, sans-serif;
-  --site-heading-scale: 1;
-  --site-spacing-scale: 1;
-  --site-radius-scale: 1;
-  --site-decoration-opacity: 1;
-  color-scheme: light dark;
-}
-* { box-sizing: border-box; }
-body { margin: 0; font-family: var(--site-font-body); color: light-dark(#242020,#f7f1ec); background: light-dark(#fff9f4,#171515); }
-#app { min-height: 100vh; width: 100%; background-color: var(--site-background); color: var(--site-on-background); border-radius: 0; overflow: hidden; }
-.topline { background: var(--site-secondary); color: var(--site-on-secondary); text-align: center; padding: calc(9px * var(--site-spacing-scale)) 16px; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-.brand-logo-link { display:flex; align-items:center; flex:0 0 auto; text-decoration:none; }
-.brand-logo { display:block; width:clamp(170px, 22vw, 270px); height:auto; max-height:112px; object-fit:contain; }
-@media (max-width:760px) { header { flex-wrap:wrap; justify-content:center; } .brand-logo { width:210px; max-height:88px; } nav { order:3; flex-wrap:wrap; justify-content:center; gap:14px; } }
-header { max-width: 1240px; margin: auto; padding: calc(22px * var(--site-spacing-scale)) 5.5%; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
-.brand { font-family: var(--site-font-heading); font-size: calc(25px * var(--site-heading-scale)); line-height: .9; letter-spacing: -.08em; white-space: nowrap; }
-.brand span { color: #d66c8d; }
-.brand { color:#956315; font-family:Georgia,serif; font-size:30px; letter-spacing:.025em; font-weight:500; }
-.brand span { color:#956315; }
-.brand small { display:block; margin-top:9px; font-family:var(--site-font-body); font-size:9px; letter-spacing:.28em; text-align:center; font-weight:500; }
-nav { display: flex; gap: 27px; align-items: center; }
-nav a { color: inherit; text-decoration: none; font-size: 12px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
-nav a:hover { color: #bd5879; }
-.header-actions { display: flex; align-items: center; gap: 15px; }
-.icon-btn { border: 0; background: transparent; color: inherit; cursor: pointer; font-size: 19px; padding: 7px; position: relative; }
-.cart-count { position: absolute; right: -2px; top: -1px; background: var(--site-primary); color: var(--site-on-primary); font-size: 10px; font-weight: 900; width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; }
-.hero { max-width: 1240px; margin: 0 auto; padding: 0 5.5% 54px; }
-.hero-panel { position: relative; overflow: hidden; border-radius: calc(28px * var(--site-radius-scale)); min-height: 430px; background: linear-gradient(115deg,#f6c5d2 0%,#f8d8be 52%,#e3eab8 100%); display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; padding: 6.5%; }
-.hero-panel:before,.hero-panel:after { content:""; position:absolute; border-radius:50%; pointer-events:none; opacity:var(--site-decoration-opacity); }
-.hero-panel:before { width:360px;height:360px;background:#fff6e9;right:6%;top:-90px; }
-.hero-panel:after { width:230px;height:230px;background:#df83a1;right:16%;bottom:-120px; }
-.hero-copy { position:relative; z-index:1; max-width:540px; }
-.eyebrow { font-size:11px; font-weight:900; letter-spacing:.2em; text-transform:uppercase; margin:0 0 17px; }
-h1 { font-family:var(--site-font-heading); font-size:clamp(42px,6vw,76px); line-height:.94; letter-spacing:-.075em; margin:0 0 19px; text-transform:uppercase; }
-.hero-copy p { max-width:390px; font-size:15px; line-height:1.7; margin:0 0 26px; }
-.cta { border:0; background:#242020; color:#fff9f4; padding:15px 22px; border-radius:999px; font-size:11px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; }
-.cta:hover { transform:translateY(-2px); }
-.hero-art { position:relative; z-index:1; min-height:310px; display:grid; place-items:center; }
-.art-circle { width:min(280px,80%); aspect-ratio:1; border-radius:50%; background:linear-gradient(145deg,#fff7ed,#e58aa5); display:grid; place-items:center; box-shadow:0 28px 60px #9c526333; transform:rotate(-8deg); }
-.art-mark { font-family:var(--site-font-heading); font-size:clamp(76px,11vw,130px); letter-spacing:-.12em; color:#34232b; transform:rotate(8deg); }
-.art-caption { position:absolute; bottom:12px; right:2%; background:#fff9f0; border-radius:50%; width:90px;height:90px;display:grid;place-items:center;text-align:center;font-size:10px;font-weight:900;letter-spacing:.1em;transform:rotate(10deg); }
-.section { max-width:1240px; margin:auto; padding: 10px 5.5% 56px; }
-.about { max-width:1120px; margin:0 auto; padding:10px 5.5% 58px; }
-.about-panel { background:#f5eee8; color:#30272a; border-radius:calc(22px * var(--site-radius-scale)); padding:clamp(25px,5vw,52px); }
-.about-panel p { max-width:850px; font-size:14px; line-height:1.85; }
-.about-panel .about-lead { font-family:var(--site-font-heading); font-size:clamp(21px,3vw,30px); line-height:1.25; letter-spacing:-.04em; }
-.section-head { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:24px; }
-.kicker { font-size:10px; font-weight:900; letter-spacing:.2em; color:#bd5879; text-transform:uppercase; margin:0 0 9px; }
-h2 { font-family:var(--site-font-heading); font-size:calc(32px * var(--site-heading-scale)); letter-spacing:-.06em; margin:0; text-transform:uppercase; }
-.category-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-.category { border:0; text-align:left; padding:0; cursor:pointer; background:transparent; color:inherit; }
-.category-visual { height:170px; border-radius:calc(18px * var(--site-radius-scale)); display:grid; place-items:center; overflow:hidden; position:relative; }
-.category-visual img { width:100%; height:100%; object-fit:cover; transition:transform .35s; }
-.category:hover .category-visual img { transform:scale(1.06); }
-.category:nth-child(1) .category-visual {background:linear-gradient(145deg,#f5c4d2,#f9e4d2)}
-.category:nth-child(2) .category-visual {background:linear-gradient(145deg,#c6d9d4,#e7e9c6)}
-.category:nth-child(3) .category-visual {background:linear-gradient(145deg,#e5d5f1,#f2c9c9)}
-.category:nth-child(4) .category-visual {background:linear-gradient(145deg,#f4d7a9,#e7c4b2)}
-.category-symbol { font-size:58px; filter:drop-shadow(0 12px 9px #3b293022); transition:transform .25s; }
-.category:hover .category-symbol { transform:scale(1.12) rotate(-5deg); }
-.category-name { display:block; padding:12px 2px 0; font-weight:900; font-size:13px; letter-spacing:.06em; text-transform:uppercase; }
-.shop-toolbar { display:flex; justify-content:space-between; align-items:center; gap:14px; margin:24px 0; flex-wrap:wrap; }
-.filters { display:flex; gap:8px; flex-wrap:wrap; }
-.filter { border:1px solid #e8dcd6; background:transparent; color:inherit; border-radius:999px; padding:9px 14px; font-size:11px; font-weight:800; cursor:pointer; }
-.filter.active { background:#242020; border-color:#242020; color:#fff9f4; }
-.search { border:1px solid #e8dcd6; background:transparent; border-radius:999px; padding:10px 15px; min-width:210px; color:inherit; outline-offset:3px; }
-.product-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-.product-card { min-width:0; }
-.product-visual { aspect-ratio: .82; border-radius:calc(17px * var(--site-radius-scale)); position:relative; display:grid; place-items:center; overflow:hidden; }
-.product-visual:before { content:""; position:absolute; width:75%; aspect-ratio:1; border-radius:50%; background:#ffffff55; }
-.product-visual .emoji { position:relative; font-size:clamp(55px,7vw,86px); filter:drop-shadow(0 16px 12px #34232b2b); }
-.product-visual img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.product-tag { position:absolute; left:12px; top:12px; background:#fff9f4; color:#242020; border-radius:999px; padding:6px 9px; font-size:9px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
-.add { position:absolute; right:12px; bottom:12px; width:38px;height:38px;border:0;border-radius:50%;background:#242020;color:white;font-size:20px;cursor:pointer; }
-.product-info { padding:12px 2px 0; display:flex; justify-content:space-between; gap:10px; align-items:start; }
-.product-name { font-size:12px; font-weight:800; margin:0 0 5px; }
-.product-type { font-size:10px; color:#847a75; margin:0; }
-.price { font-size:12px; font-weight:900; white-space:nowrap; }
-.empty { grid-column:1/-1; padding:35px; text-align:center; color:#847a75; }
-.promo { max-width:1120px; margin:0 auto 60px; padding:32px 5%; border-radius:calc(22px * var(--site-radius-scale)); background:var(--site-primary); color:var(--site-on-primary); display:flex; align-items:center; justify-content:space-between; gap:24px; }
-.promo h2 { max-width:540px; font-size:clamp(25px,4vw,42px); }
-.promo p { margin:9px 0 0; font-size:13px; }
-footer { background:#242020; color:#fff9f4; padding:42px 5.5% 25px; }
-.footer-inner { max-width:1120px; margin:auto; display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; }
-.footer-brand { font-family:var(--site-font-heading); font-size:26px; letter-spacing:-.08em; }
-.footer-brand span { color:#f4b6c8; }
-footer p { font-size:12px; color:#d1c7c2; line-height:1.7; }
-.footer-links { display:flex; gap:20px; flex-wrap:wrap; }
-.footer-links a { color:#fff9f4; font-size:11px; text-decoration:none; }
-.copyright { max-width:1120px; margin:28px auto 0; border-top:1px solid #ffffff24; padding-top:17px; color:#b9afaa; font-size:10px; }
-.cart-panel { position:fixed; inset:0 0 0 auto; width:min(390px,100%); background:#fffaf6; color:#242020; z-index:10; box-shadow:-20px 0 60px #241b1b25; padding:25px; transform:translateX(105%); transition:transform .25s; display:flex; flex-direction:column; }
-.cart-panel.open { transform:translateX(0); }
-.cart-top { display:flex;justify-content:space-between;align-items:center; }
-.cart-top h3 { margin:0;font-family:var(--site-font-heading);letter-spacing:-.05em; }
-.close { border:0;background:transparent;font-size:25px;cursor:pointer; }
-.cart-items { flex:1; overflow:auto; padding:20px 0; }
-.cart-row { display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #eee3dc;font-size:12px; }
-.cart-total { display:flex;justify-content:space-between;font-weight:900;padding:18px 0;border-top:1px solid #ddd; }
-.cart-note { font-size:10px;color:#847a75;line-height:1.5; }
-.overlay { position:fixed;inset:0;background:#17111177;z-index:9;opacity:0;pointer-events:none;transition:opacity .25s; }
-.overlay.show {opacity:1;pointer-events:auto;}
-@media (max-width:800px) { nav {display:none;} .hero-panel {grid-template-columns:1fr; padding:9%;} .hero-art {min-height:220px;} .art-circle {width:200px;} .category-grid,.product-grid {grid-template-columns:repeat(2,1fr);} .category-visual {height:145px;} .promo {margin-left:5%;margin-right:5%;} }
-@media (max-width:460px) { header {padding:18px 5%;} .brand {font-size:21px;} .hero {padding:0 4% 38px;} .hero-panel {min-height:0;} .section {padding-left:5%;padding-right:5%;} .section-head {align-items:start;flex-direction:column;} .search {width:100%;} .promo {align-items:start;flex-direction:column;} }
-@media (prefers-color-scheme: dark) { #app {background:#1b1818;color:#f8f0eb;} .filter {border-color:#554947;} .search {border-color:#554947;} .category-name,.product-name {color:#f8f0eb;} .product-type {color:#b9aaa5;} .cart-panel {background:#211d1d;color:#fff8f3;} .cart-row {border-color:#514542;} .cart-total {border-color:#514542;} .cart-note {color:#c1b3ad;} }
-/* Palette boutique : noir, blanc et or */
-:root { --site-primary:#C6A15B; --site-secondary:#171717; --site-background:#FFFFFF; --site-on-primary:#111111; --site-on-secondary:#FFFFFF; --site-on-background:#171717; }
-body,#app { background:#FFFFFF; color:#171717; }
-.topline { background:#171717; color:#D8B66A; }
-.brand,.brand span { color:#B18A3D; }
-nav a:hover,.kicker { color:#B18A3D; }
-.hero-panel { background:linear-gradient(115deg,#111111 0%,#292929 58%,#B18A3D 100%); color:#FFFFFF; }
-.hero-panel:before { background:#D8B66A; opacity:.16; }
-.hero-panel:after { background:#FFFFFF; opacity:.12; }
-.art-circle { background:linear-gradient(145deg,#F8F8F8,#C6A15B); }
-.art-mark { color:#171717; }
-.art-caption { background:#FFFFFF; color:#171717; }
-.about-panel { background:#F5F5F5; color:#171717; border:1px solid #E5D7B7; }
-.filter { border-color:#D6C49D; }
-.filter.active,.cta,.add { background:#171717; border-color:#171717; color:#D8B66A; }
-.product-tag { background:#171717; color:#E2C47D; }
-.promo { background:#171717; color:#FFFFFF; border:1px solid #C6A15B; }
-.promo .eyebrow { color:#D8B66A; }
-footer { background:#111111; color:#FFFFFF; border-top:3px solid #B18A3D; }
-.footer-brand span { color:#D8B66A; }
-.cart-count { background:#C6A15B; color:#111111; }
-.cart-panel { background:#FFFFFF; color:#171717; border-left:2px solid #C6A15B; }
-.cart-row,.cart-total { border-color:#E7DFC9; }
-.category-grid { grid-template-columns:repeat(5,1fr); }
-@media (max-width:800px) { .category-grid { grid-template-columns:repeat(2,1fr); } }
-
-/* LA MAIN D’OR — palette luxe noir, ivoire et or */
-:root { color-scheme: dark; --site-primary:#C6A15B; --site-secondary:#E8E3D8; --site-background:#0B0B0B; --site-on-primary:#0B0B0B; --site-on-secondary:#171717; --site-on-background:#F4F1EA; }
-body, #app { background:#0B0B0B; color:#F4F1EA; }
-header, footer, .about, .about-panel, .shop-toolbar, .product-card, .category { background-color:#111111; color:#F4F1EA; }
-.brand-logo-link, .brand-logo { max-width:100%; }
-a, .kicker, .eyebrow, .category-name, .price, .filter.active { color:#C6A15B; }
-button, .cta, .filter { border-color:#C6A15B; }
-button:hover, .cta:hover, .filter.active { background:#C6A15B; color:#0B0B0B; }
-input, select { background:#171717; color:#F4F1EA; border-color:#8C713D; }
-
-/* Nouvelle direction artistique et sections enrichies */
-nav{gap:18px;flex-wrap:wrap}
-.hero-panel{border:1px solid #C6A15B;border-radius:4px;min-height:500px}
-.hero-copy h1{letter-spacing:-.045em}
-.category-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
-.category-visual{height:220px;border:1px solid #6f592e;border-radius:2px;background:#171717!important}
-.category-visual img{filter:saturate(.78)}
-.category-name{color:#C6A15B}
-.section{padding-top:30px}
-.section-head{border-bottom:1px solid #6f592e;padding-bottom:18px}
-.filters{gap:9px}
-.filter{border-radius:2px;color:#F4F1EA;background:#171717}
-.filter.active{background:#C6A15B;color:#111}
-.product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}
-.product-visual{border-radius:2px;background:#171717!important}
-.product-visual img{transition:transform .5s;filter:saturate(.8)}
-.product-card:hover .product-visual img{transform:scale(1.045)}
-.product-name{color:#F4F1EA}
-.product-type{color:#C6A15B}
-.model-editorial,.film-section{max-width:1240px;margin:0 auto;padding:55px 5.5%}
-.model-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.model-card{position:relative;min-height:340px;overflow:hidden;background:#171717;border:1px solid #5d4927}
-.model-card img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block;filter:saturate(.75);transition:transform .5s}
-.model-card:hover img{transform:scale(1.04)}
-.model-card span{position:absolute;left:15px;bottom:15px;color:#fff;background:#111c;padding:9px 12px;font-size:11px;letter-spacing:.15em;text-transform:uppercase}
-.film-frame{position:relative;aspect-ratio:16/9;background:#171717;border:1px solid #C6A15B}
-.film-frame iframe{width:100%;height:100%;border:0}
-.film-caption{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:16px;flex-wrap:wrap}
-.film-caption p{color:#c7bfae;font-size:13px;line-height:1.6;max-width:620px}
-.promo{border-radius:2px}
-@media(max-width:850px){.category-grid{grid-template-columns:repeat(3,1fr)}.model-grid{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.category-grid{grid-template-columns:repeat(2,1fr)}.model-card,.model-card img{min-height:260px}.film-section,.model-editorial{padding-left:5%;padding-right:5%}}
- 
-/* CAMPAGNE 2.0 — LA MAIN D’OR */
-.hero-panel{background:linear-gradient(115deg,#050505 0%,#151515 60%,#3b2d16 100%)!important;color:#fff!important;border:1px solid #C6A15B!important}
-.hero-panel:before,.hero-panel:after{background:#C6A15B!important;opacity:.10!important}
-.hero-art img{object-position:center 28%;filter:contrast(1.04) saturate(.78)}
-.model-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
-.model-card{min-height:390px!important;border:1px solid #8a6c35!important}
-.model-card img{min-height:390px!important;filter:grayscale(.08) contrast(1.05)!important}
-.film-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.film-tile{min-width:0;background:#111;border:1px solid #59451f;padding:10px}
-.film-tile .film-frame{aspect-ratio:16/9}
-.film-tile p{color:#eee8dc;font-size:12px;line-height:1.55;min-height:38px}
-.film-tile>a{color:#C6A15B;font-size:11px;text-decoration:none;letter-spacing:.08em;text-transform:uppercase}
-.category-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-.category-visual{height:205px!important}
-.category-visual img{filter:grayscale(.10) contrast(1.04)!important}
-.kicker,.eyebrow,.category-name,.product-type,.price{color:#C6A15B!important}
-.hero-copy h1{color:#fff}
-@media(max-width:850px){.model-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.film-gallery{grid-template-columns:1fr}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media(max-width:520px){.model-card,.model-card img{min-height:270px!important}.hero-art img{height:300px!important}}
-
-/* Panier fonctionnel */
-.product-buy{display:flex;gap:8px;align-items:center;margin-top:10px}
-.size-choice{min-width:0;flex:1;padding:10px 8px;border:1px solid #C6A15B;background:#171717;color:#F4F1EA;font-size:11px;border-radius:2px}
-.product-buy .add{position:static;width:auto;height:auto;min-height:38px;border-radius:2px;padding:9px 11px;font-size:11px;font-weight:800;white-space:nowrap;background:#C6A15B;color:#0B0B0B}
-.cart-row{align-items:flex-start}
-.cart-product{display:flex;flex-direction:column;gap:7px;min-width:0}
-.cart-controls{display:flex;align-items:center;gap:9px}
-.cart-controls button{border:1px solid #C6A15B;background:transparent;color:inherit;padding:4px 9px;cursor:pointer}
-.cart-controls .remove-item{border:0;text-decoration:underline;font-size:10px}
-#checkout-button:disabled{opacity:.45;cursor:not-allowed}
-@media(max-width:460px){.product-buy{align-items:stretch;flex-direction:column}.product-buy .add{width:100%}}
-
-/* FUTURE EDITION — nouvelle direction artistique */
-:root{color-scheme:dark;--site-primary:#c9a65e;--site-background:#080909;--site-on-background:#f3f0e8}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body,#app{background:#080909!important;color:#f3f0e8!important;font-family:Arial,Helvetica,sans-serif}
-header{max-width:none!important;padding:18px 5.5%!important;border-bottom:1px solid #c9a65e35;background:#080909!important;position:sticky;top:0;z-index:8;backdrop-filter:blur(18px)}
-.brand-logo{max-height:76px!important;width:210px!important}
-nav a{font-size:10px!important;letter-spacing:.18em!important;color:#eee9dd!important}
-nav a:hover{color:#c9a65e!important}
-.icon-btn{color:#c9a65e!important;font-size:23px!important}
-.cart-count{background:#c9a65e!important;color:#080909!important}
-.future-hero{position:relative;max-width:1500px;margin:auto;min-height:650px;display:grid;grid-template-columns:1fr .95fr;align-items:center;padding:65px 7%;overflow:hidden;background:radial-gradient(ellipse at 70% 40%,#28251d 0%,#111211 38%,#080909 72%)}
-.hero-gridline{position:absolute;inset:0;opacity:.13;pointer-events:none;background-image:linear-gradient(#c9a65e22 1px,transparent 1px),linear-gradient(90deg,#c9a65e22 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(90deg,black,transparent)}
-.hero-copy{position:relative;z-index:2;padding:35px 0}
-.eyebrow,.kicker{color:#c9a65e!important;letter-spacing:.23em!important;font-size:10px!important;font-weight:700}
-.live-dot{display:inline-block;width:7px;height:7px;background:#c9a65e;border-radius:50%;margin-right:9px;box-shadow:0 0 14px #c9a65e}
-.future-hero h1{font-family:Georgia,serif!important;font-size:clamp(58px,8vw,116px)!important;line-height:.88!important;letter-spacing:-.07em!important;font-weight:400!important;margin:24px 0!important}
-.future-hero h1 em,.section-heading h2 em,.future-brand-note h2 em{color:#c9a65e;font-style:normal}
-.hero-intro{max-width:420px;color:#c4c0b7;font-size:15px;line-height:1.9;letter-spacing:.02em}
-.hero-actions{display:flex;align-items:center;gap:26px;margin-top:34px;flex-wrap:wrap}
-.future-cta{background:#c9a65e;color:#080909;text-decoration:none;padding:16px 21px;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;display:inline-flex;gap:25px;align-items:center;transition:.25s}
-.future-cta:hover{background:#f0dfb8;transform:translateY(-3px)}
-.text-link{color:#c9a65e;text-decoration:none;font-size:10px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #c9a65e;padding-bottom:7px}
-.hero-index{display:flex;gap:35px;margin-top:75px;color:#77766f;font-size:9px;letter-spacing:.18em}
-.hero-visual{position:relative;height:530px;max-width:520px;width:100%;justify-self:end}
-.hero-visual:before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid #c9a65e;z-index:0}
-.hero-visual img{width:100%;height:100%;object-fit:cover;object-position:center 25%;position:relative;z-index:1;filter:grayscale(20%) contrast(1.05)}
-.hero-stamp{position:absolute;z-index:2;right:-30px;top:35px;width:100px;height:100px;border-radius:50%;background:#c9a65e;color:#080909;display:grid;place-content:center;text-align:center;font-family:Georgia,serif;font-size:28px;line-height:.9;transform:rotate(9deg)}
-.hero-stamp small{font:7px Arial;letter-spacing:.2em;line-height:1.5;margin-top:5px}
-.hero-vertical{position:absolute;z-index:2;left:-32px;bottom:40px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:8px;letter-spacing:.25em;color:#e6d5aa}
-.ticker{overflow:hidden;border-block:1px solid #c9a65e55;background:#0e100f;padding:17px 0;white-space:nowrap;color:#c6c1b6;font-size:10px;letter-spacing:.22em}
-.ticker div{min-width:max-content;animation:marquee 35s linear infinite}.ticker b{color:#c9a65e;margin:0 32px}
-@keyframes marquee{to{transform:translateX(-25%)}}
-.section,.model-editorial,.film-section{max-width:1380px!important;padding:100px 6%!important;margin:auto!important}
-.section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:38px}
-.section-heading h2{font-family:Georgia,serif!important;font-size:clamp(38px,5vw,68px)!important;line-height:.96!important;letter-spacing:-.045em!important;font-weight:400!important}
-.section-side{color:#99958c;font-size:12px;line-height:1.8;max-width:280px}
-.future-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
-.future-category-grid .category-visual{height:auto!important;aspect-ratio: .82;border:1px solid #ffffff1a;border-radius:0!important;background:#151615!important}
-.category-visual img{filter:grayscale(18%);transition:transform .6s,filter .6s}
-.category:hover .category-visual img{transform:scale(1.06);filter:grayscale(0)}
-.category-name{color:#e8e2d5!important;font-size:10px!important;letter-spacing:.16em!important;padding:14px 2px!important}
-.future-lookbook{background:#101211;max-width:none!important;padding-left:max(6%,calc((100% - 1220px)/2))!important;padding-right:max(6%,calc((100% - 1220px)/2))!important}
-.future-model-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.future-model-grid .model-card{height:440px;position:relative;overflow:hidden;display:block;text-decoration:none;background:#191a18}
-.future-model-grid .model-card:nth-child(2),.future-model-grid .model-card:nth-child(5){margin-top:48px}
-.future-model-grid .model-card img{width:100%;height:100%;object-fit:cover;filter:grayscale(25%);transition:transform .7s,filter .7s}
-.future-model-grid .model-card:hover img{transform:scale(1.05);filter:grayscale(0)}
-.future-model-grid .model-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#050606df)}
-.future-model-grid .model-card span{position:absolute;z-index:1;bottom:22px;left:22px;color:white;font-family:Georgia,serif;font-size:22px}
-.future-model-grid .model-card small{display:block;color:#d2b979;font:9px Arial;letter-spacing:.2em;margin-bottom:10px}
-.future-film{padding-top:100px!important}
-.future-film .film-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.future-film .film-tile{background:#101211;border:1px solid #c9a65e35;padding:10px}
-.future-film .film-frame{aspect-ratio:16/10;overflow:hidden;background:#171817}
-.future-film iframe{width:100%;height:100%;border:0}
-.future-film .film-tile p{color:#e5dfd2;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:8px 4px 2px}
-.future-shop{background:#0b0d0c;max-width:none!important;padding-left:max(6%,calc((100% - 1220px)/2))!important;padding-right:max(6%,calc((100% - 1220px)/2))!important}
-.future-toolbar{display:grid!important;grid-template-columns:minmax(200px,1.5fr) repeat(2,minmax(170px,1fr)) auto;gap:10px!important;margin:28px 0 18px!important}
-.future-toolbar .search,.future-toolbar select,.favorites-filter{border:1px solid #4d493d!important;border-radius:0!important;background:#111412!important;color:#eee9df!important;padding:14px!important;font-size:10px!important;letter-spacing:.08em}
-.future-toolbar .search{min-width:0!important}
-.future-toolbar select{color:#d8c99e!important}
-.favorites-filter{white-space:nowrap;cursor:pointer}
-.favorites-filter.active{background:#c9a65e!important;color:#080909!important}
-.collection-meta{display:flex;justify-content:space-between;color:#827e73;font-size:9px;letter-spacing:.16em;padding:8px 0 18px;border-bottom:1px solid #ffffff1c}
-.future-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:30px 16px!important;margin-top:20px}
-.future-product-grid .product-card{background:transparent!important;min-width:0}
-.future-product-grid .product-visual{aspect-ratio:.76!important;border-radius:0!important;background:#171917!important;border:1px solid #ffffff16}
-.future-product-grid .product-visual:before{display:none}
-.future-product-grid .product-visual img{object-fit:cover;object-position:center 25%;transition:transform .6s,filter .6s;filter:grayscale(12%)}
-.future-product-grid .product-card:hover .product-visual img{transform:scale(1.035);filter:grayscale(0)}
-.future-product-grid .product-tag{left:10px;top:10px;border-radius:0!important;background:#c9a65e!important;color:#0a0b0a!important;font-size:8px!important;letter-spacing:.13em}
-.product-fav{position:absolute;right:10px;top:10px;z-index:2;border:1px solid #c9a65e;background:#090a09dd;color:#e3c77e;width:34px;height:34px;cursor:pointer;font-size:18px}
-.product-fav.active{background:#c9a65e;color:#090a09}
-.future-product-grid .product-info{padding:14px 2px 6px!important}
-.future-product-grid .product-name{color:#f0ece3!important;font-size:12px!important;letter-spacing:.04em}
-.future-product-grid .product-type{color:#8e8b82!important;font-size:9px!important;letter-spacing:.14em;text-transform:uppercase}
-.future-product-grid .price{color:#d7bd7a!important;font-size:12px!important}
-.product-buy{display:grid!important;grid-template-columns:1fr auto;gap:7px!important;margin-top:7px!important}
-.size-choice{border:1px solid #4c493f!important;background:#111412!important;color:#e9e3d7!important;border-radius:0!important;padding:10px!important;font-size:10px!important;min-width:0}
-.product-buy .add{position:static!important;width:auto!important;height:auto!important;min-height:38px;border-radius:0!important;padding:9px 12px!important;background:#c9a65e!important;color:#090a09!important;font-size:9px!important;letter-spacing:.08em;text-transform:uppercase}
-.future-brand-note{display:grid;grid-template-columns:1fr 2fr 1fr;gap:30px;align-items:center;padding:100px 8%;border-top:1px solid #c9a65e4d;border-bottom:1px solid #c9a65e4d;background:radial-gradient(ellipse at 50% 50%,#242118,#0b0d0c 70%)}
-.note-number{font-size:10px;color:#c9a65e;letter-spacing:.2em;align-self:start}
-.future-brand-note h2{font:400 clamp(38px,5vw,65px)/.98 Georgia,serif;letter-spacing:-.04em}
-.future-brand-note p:not(.kicker){max-width:550px;color:#aaa69b;font-size:13px;line-height:1.9;margin:25px 0}
-.note-mark{font:italic 30px Georgia,serif;color:#c9a65e;line-height:1.2;text-align:right;letter-spacing:.06em}
-footer{background:#070808!important;border-top:1px solid #c9a65e55!important;color:#eee9df!important}
-footer p{color:#99958c!important}
-.footer-brand{font-family:Georgia,serif!important;letter-spacing:.04em!important}
-.footer-brand span{color:#c9a65e!important}
-.cart-panel{background:#111412!important;color:#f3f0e8!important;border-left:1px solid #c9a65e!important}
-.cart-row,.cart-total{border-color:#4b473a!important}
-.cart-note{color:#aaa69b!important}
-.cart-controls button{border-color:#c9a65e!important;color:inherit!important}
-@media(max-width:900px){.future-hero{grid-template-columns:1fr 1fr;padding:45px 5%;min-height:540px}.hero-visual{height:420px}.future-toolbar{grid-template-columns:1fr 1fr!important}.future-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.future-category-grid{grid-template-columns:repeat(4,1fr)!important}.future-model-grid .model-card{height:350px}.future-brand-note{grid-template-columns:1fr 2fr}.note-mark{display:none}}
-@media(max-width:650px){header{position:relative;justify-content:center!important}.future-hero{grid-template-columns:1fr;padding:42px 6% 55px}.future-hero h1{font-size:68px!important}.hero-visual{justify-self:center;height:420px;margin:10px 12px 0 0;max-width:100%}.hero-index{margin-top:40px}.section,.model-editorial,.film-section{padding:65px 5%!important}.section-heading{align-items:start;flex-direction:column}.section-side{max-width:none}.future-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.future-model-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.future-model-grid .model-card{height:300px}.future-model-grid .model-card:nth-child(2),.future-model-grid .model-card:nth-child(5){margin-top:0}.future-film .film-gallery{grid-template-columns:1fr}.future-toolbar{grid-template-columns:1fr 1fr!important}.future-toolbar .search{grid-column:1/-1}.future-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 10px!important}.product-buy{grid-template-columns:1fr!important}.product-buy .add{width:100%!important}.future-brand-note{grid-template-columns:1fr;padding:65px 7%}.note-mark{display:block;text-align:left;font-size:22px}.brand-logo{width:175px!important}nav{display:none!important}}
-
-/* Extensions de l'univers LA MAIN D'OR */
-.extra-univers,.services-section,.faq-section{max-width:none!important;padding-left:max(6%,calc((100% - 1220px)/2))!important;padding-right:max(6%,calc((100% - 1220px)/2))!important}
-.occasion-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.occasion-grid a{min-height:170px;padding:24px;border:1px solid #ffffff24;background:linear-gradient(135deg,#191a18,#0b0c0b);color:#f4f1ea;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;transition:.25s}
-.occasion-grid a:hover{border-color:#c6a15b;transform:translateY(-4px)}
-.occasion-grid span,.service-grid article>span{font-size:10px;letter-spacing:.2em;color:#c6a15b}
-.occasion-grid strong{font:24px Georgia,serif;font-weight:400}
-.occasion-grid small{font-size:11px;letter-spacing:.08em;color:#c8c2b6}
-.service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.service-grid article{padding:25px 20px;border:1px solid #ffffff24;min-height:250px;display:flex;flex-direction:column;background:#111210}
-.service-grid h3{font:25px Georgia,serif;font-weight:400;margin:24px 0 10px}
-.service-grid p,.faq-list p{font-size:13px;line-height:1.8;color:#bcb8ae}
-.service-grid a{margin-top:auto;color:#d7bd80;font-size:11px;text-decoration:none;letter-spacing:.08em}
-.faq-list{max-width:900px;border-top:1px solid #ffffff30}
-.faq-list details{border-bottom:1px solid #ffffff30;padding:20px 4px}
-.faq-list summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font:21px Georgia,serif}
-.faq-list summary::-webkit-details-marker{display:none}
-.faq-list summary span{color:#c6a15b;font:20px Arial}
-.faq-list details[open] summary span{transform:rotate(45deg)}
-.faq-list p{max-width:720px;margin:16px 0 2px}
-@media(max-width:800px){.occasion-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.occasion-grid,.service-grid{grid-template-columns:1fr}.occasion-grid a{min-height:140px}.service-grid article{min-height:210px}.faq-list summary{font-size:18px}}
-
-/* Grand lookbook : 30 silhouettes et filtres dédiés */
-.future-model-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:14px!important}
-.future-model-grid .model-card{height:360px!important;margin-top:0!important}
-.future-model-grid .model-card:nth-child(5n+2),.future-model-grid .model-card:nth-child(5n+4){margin-top:34px!important}
-.future-model-grid .model-card[hidden]{display:none!important}
-.model-filter-bar{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 28px}
-.model-filter{border:1px solid #ffffff3b;background:transparent;color:#e8e2d5;padding:11px 18px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}
-.model-filter.active,.model-filter:hover{background:#c6a15b;color:#10100f;border-color:#c6a15b}
-@media(max-width:1050px){.future-model-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.future-model-grid .model-card:nth-child(n){margin-top:0!important}.future-model-grid .model-card:nth-child(3n+2){margin-top:28px!important}}
-@media(max-width:620px){.future-model-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.future-model-grid .model-card{height:270px!important}.future-model-grid .model-card:nth-child(n){margin-top:0!important}.model-filter{padding:10px 12px;font-size:9px}}
-
-/* ANIMATIONS SIGNATURE — LA MAIN D'OR */
-@keyframes maindorFadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
-@keyframes maindorGoldPulse{0%,100%{box-shadow:0 0 0 rgba(198,166,100,0)}50%{box-shadow:0 0 28px rgba(198,166,100,.22)}}
-@keyframes maindorFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@keyframes maindorShine{0%{background-position:200% center}100%{background-position:-200% center}}
-.js-motion .motion-reveal{opacity:0;transform:translateY(26px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}
-.js-motion .motion-reveal.is-visible{opacity:1;transform:translateY(0)}
-.js-motion .motion-reveal:nth-child(3n+2){transition-delay:.10s}
-.js-motion .motion-reveal:nth-child(3n){transition-delay:.18s}
-.future-hero .hero-copy{animation:maindorFadeUp .9s ease both}
-.future-hero .hero-visual{animation:maindorFadeUp 1.15s .15s ease both}
-.future-hero .hero-stamp{animation:maindorFloat 5s ease-in-out infinite}
-.category,.model-card,.product-card,.film-tile,.service-grid>*{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease,border-color .45s ease}
-.category:hover,.model-card:hover,.product-card:hover,.film-tile:hover{transform:translateY(-7px)}
-.category img,.model-card img,.product-card img,.film-tile img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease}
-.category:hover img,.model-card:hover img,.product-card:hover img,.film-tile:hover img{transform:scale(1.055);filter:contrast(1.04)}
-.future-cta,.add,.icon-btn{transition:transform .25s ease,box-shadow .3s ease,background .3s ease}
-.future-cta:hover,.add:hover,.icon-btn:hover{transform:translateY(-3px);animation:maindorGoldPulse 1.5s ease-in-out infinite}
-.ticker{background-size:200% auto;animation:maindorShine 18s linear infinite}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.js-motion .motion-reveal{opacity:1;transform:none}}
-
-
-/* IDENTITÉ FINALE — LA MAIN D’OR */
-:root{color-scheme:dark;--or:#c6a15b;--or-clair:#e4cf9c;--ivoire:#f4f0e7;--noir:#080909;--noir-doux:#111312}
-html{scroll-behavior:smooth;scroll-padding-top:95px}
-body,#app{background:var(--noir)!important;color:var(--ivoire)!important}
-.topline{background:var(--or)!important;color:#090909!important;font-size:9px!important;letter-spacing:.22em!important}
-header{position:relative;max-width:1440px!important;background:#080909!important;border-bottom:1px solid #c6a15b35!important;padding:17px 5%!important;gap:24px!important}
-.brand-logo{width:clamp(150px,17vw,220px)!important;max-height:80px!important}
-header nav:not(.mobile-nav){display:flex!important;gap:clamp(10px,1.6vw,24px)!important}
-header nav a{font-size:9px!important;letter-spacing:.16em!important;color:#eee9df!important;white-space:nowrap}
-header nav a:hover,header nav a:focus-visible{color:var(--or)!important}
-.header-actions{gap:8px!important}
-.icon-btn{color:var(--or)!important}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+:root{--ink:#11110f;--paper:#f4f1e9;--white:#fffefa;--gold:#a8874b;--muted:#77736a;--line:#d8d2c5;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;-webkit-font-smoothing:antialiased}
+#app{min-height:100vh;background:var(--paper);color:var(--ink);overflow:hidden}
+.topline{height:28px;display:grid;place-items:center;background:var(--ink);color:#e9e3d6;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
+header{height:94px;max-width:none;padding:12px 5.2%;margin:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px;background:var(--paper);border-bottom:1px solid var(--line);position:relative;z-index:20}
+.brand-logo-link{display:flex;align-items:center;justify-self:start}
+.brand-logo{width:156px;height:auto;max-height:68px;object-fit:contain;mix-blend-mode:multiply}
+header nav:not(.mobile-nav){display:flex;align-items:center;justify-content:center;gap:clamp(15px,2.1vw,32px)}
+header nav a{color:var(--ink);text-decoration:none;font:500 9px var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:color .2s}
+header nav a:hover,header nav a:focus-visible{color:var(--gold)}
+.header-actions{justify-self:end;display:flex;align-items:center;gap:12px}
+.icon-btn{position:relative;border:0;background:transparent;color:var(--ink);font:500 9px var(--sans);letter-spacing:.14em;cursor:pointer;padding:9px 0}
+.cart-link{padding-right:25px}
+.cart-count{position:absolute;right:0;top:0;width:17px;height:17px;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:white;font:600 9px var(--sans)}
 .mobile-menu-toggle{display:none!important}
-.future-hero{max-width:none!important;min-height:min(760px,78vw)!important;padding:70px max(6%,calc((100% - 1220px)/2))!important;background:linear-gradient(110deg,#080909 0%,#10110f 62%,#211b10 100%)!important;grid-template-columns:1fr .9fr!important;gap:5vw!important;align-items:center!important}
-.future-hero h1{font:400 clamp(52px,7vw,100px)/.93 Georgia,serif!important;letter-spacing:-.055em!important;color:#f5f1e8!important}
-.future-hero h1 em,.section-heading h2 em,.future-brand-note h2 em{color:var(--or)!important;font-style:italic}
-.hero-intro{max-width:480px!important;color:#c9c4b8!important;font-size:14px!important;line-height:1.9!important}
-.future-cta{background:var(--or)!important;color:#090909!important;border:1px solid var(--or)!important;border-radius:0!important;padding:16px 22px!important;font-size:9px!important;letter-spacing:.16em!important;text-transform:uppercase!important}
-.text-link{color:var(--or-clair)!important}
-.hero-visual{border:1px solid #c6a15b80!important;box-shadow:22px 22px 0 #c6a15b12!important}
-.hero-visual img{filter:grayscale(18%) contrast(1.05)!important}
-.hero-stamp{background:var(--or)!important;color:#080909!important}
-.ticker{background:var(--or)!important;color:#090909!important;border:0!important}
-.ticker b{color:#fff!important}
-.section,.model-editorial,.film-section{background:#0b0d0c!important}
-.section-heading{align-items:end!important;border-bottom:1px solid #c6a15b50!important;padding-bottom:22px!important;margin-bottom:32px!important}
-.section-heading h2{font:400 clamp(34px,4.5vw,62px)/1.02 Georgia,serif!important;letter-spacing:-.035em!important;color:#f5f1e8!important}
-.section-side{color:#aaa69b!important;font-size:12px!important;line-height:1.8!important}
-.kicker,.eyebrow{color:var(--or)!important;letter-spacing:.22em!important}
-.category-grid.future-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important}
-.category{background:transparent!important;text-align:left!important}
-.category-visual{height:clamp(180px,22vw,280px)!important;border:1px solid #c6a15b50!important;border-radius:0!important;background:#151715!important}
-.category-visual img{filter:grayscale(15%) contrast(1.04)!important;transition:transform .65s,filter .65s!important}
-.category:hover .category-visual img{filter:grayscale(0)!important;transform:scale(1.045)!important}
-.category-name{color:var(--or-clair)!important;font-size:10px!important;letter-spacing:.15em!important;padding-top:14px!important}
-.future-lookbook{background:#101211!important}
-.future-model-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:13px!important}
-.future-model-grid .model-card{height:360px!important;border:1px solid #c6a15b50!important;background:#171917!important}
-.future-model-grid .model-card img{filter:grayscale(16%) contrast(1.04)!important;transition:transform .7s,filter .7s!important}
-.future-model-grid .model-card:hover img{filter:grayscale(0)!important}
-.model-filter{border-radius:0!important;border-color:#c6a15b70!important;color:#e9e3d8!important}
-.model-filter.active,.model-filter:hover{background:var(--or)!important;color:#080909!important}
-.future-film .film-tile{border:1px solid #c6a15b50!important;background:#111312!important}
-.future-shop{background:#080909!important}
-.future-toolbar .search,.future-toolbar select,.favorites-filter{border-color:#71603d!important;background:#111312!important;color:#f3efe6!important}
-.future-product-grid .product-visual{background:#171917!important;border:1px solid #ffffff20!important}
-.future-product-grid .product-tag{background:var(--or)!important;color:#080909!important}
-.product-fav{border-color:var(--or)!important;color:var(--or-clair)!important}
-.product-name{color:#f4f0e7!important}
-.product-type{color:#aaa69b!important}
-.price{color:var(--or-clair)!important}
-.size-choice{border-color:#71603d!important}
-.product-buy .add{background:var(--or)!important;color:#080909!important}
-.extra-univers,.services-section,.faq-section{background:#0d0f0e!important}
-.occasion-grid a,.service-grid article{background:#141614!important;border-color:#c6a15b45!important}
-.occasion-grid a:hover,.service-grid article:hover{border-color:var(--or)!important}
-.occasion-grid strong,.service-grid h3,.faq-list summary{color:#f4f0e7!important}
-.future-brand-note{background:radial-gradient(ellipse at 50% 50%,#272116,#090a09 72%)!important}
-footer{background:#050606!important;border-top:1px solid var(--or)!important}
-footer a{color:var(--or-clair)!important}
-.cart-panel{background:#111312!important;color:#f4f0e7!important;border-left:1px solid var(--or)!important}
-.cart-controls button{border-color:var(--or)!important}
-/* Mobile navigation accessible */
-.mobile-nav{display:none!important}
-@media(max-width:900px){header nav:not(.mobile-nav){display:none!important}.mobile-menu-toggle{display:inline-block!important}.mobile-nav.open{display:grid!important;position:absolute!important;z-index:20!important;top:100%!important;left:0!important;right:0!important;padding:18px 6%!important;gap:0!important;background:#101211!important;border-top:1px solid var(--or)!important;border-bottom:1px solid var(--or)!important;box-shadow:0 20px 35px #0009!important}.mobile-nav.open a{display:block!important;padding:13px 0!important;border-bottom:1px solid #ffffff18!important;color:#f4f0e7!important;font-size:10px!important;letter-spacing:.18em!important}.mobile-nav.open a:last-child{border:0!important}.future-hero{min-height:0!important;grid-template-columns:1fr 1fr!important}.future-model-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.future-model-grid .model-card{height:330px!important}}
-@media(max-width:650px){.future-hero{grid-template-columns:1fr!important;padding:48px 6% 55px!important}.future-hero h1{font-size:clamp(52px,14vw,76px)!important}.hero-visual{height:390px!important;width:100%!important}.category-grid.future-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}.category-visual{height:190px!important}.future-model-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.future-model-grid .model-card{height:280px!important}.future-model-grid .model-card:nth-child(n){margin-top:0!important}.section-heading{align-items:start!important}.future-toolbar{grid-template-columns:1fr 1fr!important}.future-toolbar .search{grid-column:1/-1}.future-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.future-brand-note{padding:65px 7%!important}}
-@media(max-width:390px){.category-visual{height:155px!important}.future-model-grid .model-card{height:235px!important}.future-toolbar{grid-template-columns:1fr!important}.future-toolbar .search{grid-column:auto}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
-
-/* Images externes : ne jamais laisser une icône cassée dans la mise en page */
-img{background:#171917}
-.category-visual,.model-card,.product-visual,.hero-visual{background:#171917}
+.mobile-nav{display:none}
+.future-hero{position:relative;max-width:none;min-height:min(700px,66vw);padding:72px 7.5%;display:grid;grid-template-columns:.86fr 1.14fr;gap:7%;align-items:center;background:var(--paper);overflow:hidden}
+.hero-copy{position:relative;z-index:2;max-width:510px}
+.eyebrow,.kicker{margin:0 0 22px;color:var(--gold);font:600 9px var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.future-hero h1{margin:0 0 25px;color:var(--ink);font:400 clamp(46px,6.1vw,84px)/.99 var(--serif);letter-spacing:-.045em;text-transform:none}
+.future-hero h1 em,.section-heading h2 em,.maison-story h2 em{color:var(--gold);font-style:italic}
+.hero-intro{max-width:370px;margin:0 0 30px;color:#625f58;font:400 14px/1.9 var(--sans)}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:25px}
+.future-cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 23px;background:var(--ink);color:var(--white);border:1px solid var(--ink);text-decoration:none;font:500 9px var(--sans);letter-spacing:.16em;text-transform:uppercase;transition:background .25s,color .25s}
+.future-cta:hover{background:var(--gold);border-color:var(--gold)}
+.text-link{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:5px;font:500 9px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.text-link:hover{color:var(--gold)}
+.hero-index{display:flex;justify-content:space-between;gap:15px;max-width:430px;margin-top:55px;padding-top:13px;border-top:1px solid var(--line);color:#77736a;font:500 8px var(--sans);letter-spacing:.14em}
+.hero-visual{position:relative;width:100%;height:min(570px,55vw);min-height:400px;border:0;box-shadow:none;background:#ded9cf;overflow:hidden}
+.hero-visual img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:none;display:block}
+.hero-stamp,.hero-vertical,.hero-gridline{display:none}
+.section,.model-editorial,.film-section{max-width:none;margin:0;padding:92px 7.5%;background:var(--white)}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin:0 0 35px;padding:0 0 19px;border-bottom:1px solid var(--line)}
+.section-heading .kicker{margin-bottom:13px}
+.section-heading h2{margin:0;color:var(--ink);font:400 clamp(34px,4.2vw,57px)/1.02 var(--serif);letter-spacing:-.035em;text-transform:none}
+.section-side{margin:0;color:var(--muted);font:400 11px/1.8 var(--sans);text-align:right}
+.future-categories{background:var(--paper)}
+.maison-category-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.maison-category-list .category{display:grid;grid-template-columns:34px 1fr 22px;align-items:center;gap:12px;min-height:70px;padding:0 15px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.maison-category-list .category:nth-child(3n+1){border-right:1px solid var(--line)}
+.maison-category-list .category:nth-child(3n+2){border-right:1px solid var(--line)}
+.category-number{color:var(--gold);font:italic 12px var(--serif)}
+.category-name{color:var(--ink);font:400 17px var(--serif);letter-spacing:0;text-transform:none}
+.category-arrow{color:var(--gold);font-size:16px;text-align:right}
+.maison-category-list .category:hover{background:var(--ink)}
+.maison-category-list .category:hover .category-name,.maison-category-list .category:hover .category-arrow{color:var(--paper)}
+.future-lookbook{background:var(--ink);color:var(--paper)}
+.future-lookbook .section-heading{border-color:#ffffff30}
+.future-lookbook .section-heading h2{color:var(--paper)}
+.future-lookbook .section-side{color:#c3bdb1}
+.model-filter-bar{display:flex;gap:22px;margin:0 0 25px}
+.model-filter{padding:0 0 7px;border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;color:#c7c1b6;font:500 9px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.model-filter.active,.model-filter:hover{color:var(--paper);border-color:var(--gold);background:transparent}
+.future-model-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
+.future-model-grid .model-card{position:relative;height:clamp(220px,29vw,390px);background:#292824;overflow:hidden;border:0;text-decoration:none}
+.future-model-grid .model-card img{width:100%;height:100%;display:block;object-fit:cover;filter:none;transition:transform .65s ease}
+.future-model-grid .model-card:hover img{transform:scale(1.045)}
+.future-model-grid .model-card span{position:absolute;inset:auto 0 0;padding:35px 13px 13px;background:linear-gradient(transparent,#000a);color:white;font:400 14px var(--serif)}
+.future-model-grid .model-card small{display:block;margin-bottom:5px;color:#e0c58e;font:500 8px var(--sans);letter-spacing:.15em}
+.future-film{background:#e9e5dc}
+.future-film .film-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.future-film .film-tile{background:transparent;border:0}
+.future-film .film-frame{position:relative;aspect-ratio:16/10;background:#171715;overflow:hidden}
+.future-film iframe{width:100%;height:100%;border:0}
+.future-film .film-tile p{margin:12px 0 0;color:var(--ink);font:400 16px var(--serif)}
+.future-shop{background:var(--white)}
+.future-toolbar{display:grid;grid-template-columns:minmax(200px,1.5fr) minmax(140px,1fr) minmax(140px,1fr) auto;gap:10px;margin-bottom:19px}
+.future-toolbar input,.future-toolbar select,.favorites-filter{height:43px;min-width:0;padding:0 13px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font:400 10px var(--sans);letter-spacing:.04em}
+.future-toolbar input:focus,.future-toolbar select:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.favorites-filter{white-space:nowrap;cursor:pointer}
+.collection-meta{display:flex;justify-content:space-between;gap:20px;margin:0 0 17px;color:var(--muted);font:500 8px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.future-product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:35px 17px}
+.future-product-grid .product-card{min-width:0;background:transparent;border:0}
+.future-product-grid .product-visual{position:relative;aspect-ratio:3/4;background:#e8e4dc;border:0;overflow:hidden}
+.future-product-grid .product-visual img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .6s}
+.future-product-grid .product-card:hover .product-visual img{transform:scale(1.035)}
+.future-product-grid .product-tag{position:absolute;left:11px;top:11px;background:var(--paper);color:var(--ink);padding:6px 8px;font:500 8px var(--sans);letter-spacing:.12em}
+.product-fav{position:absolute;right:10px;top:10px;width:32px;height:32px;border:1px solid #fff;background:#fffE;color:var(--ink);border-radius:50%;font-size:17px;cursor:pointer}
+.product-info{display:flex;justify-content:space-between;align-items:start;gap:8px;padding:13px 0 10px}
+.product-name{margin:0;color:var(--ink);font:400 16px var(--serif)}
+.product-type{margin:5px 0 0;color:var(--muted);font:500 8px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.price{color:var(--ink);font:500 11px var(--sans);white-space:nowrap}
+.product-buy{display:flex;gap:7px}
+.size-choice{height:36px;flex:1;min-width:0;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font:400 10px var(--sans);padding:0 8px}
+.product-buy .add{height:36px;padding:0 13px;border:1px solid var(--ink);border-radius:0;background:var(--ink);color:white;font:500 8px var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.product-buy .add:hover{background:var(--gold);border-color:var(--gold)}
+.maison-story{display:grid;grid-template-columns:1fr 1fr;min-height:520px;background:var(--paper)}
+.maison-story-image{min-height:520px;overflow:hidden;background:#d9d4ca}
+.maison-story-image img{width:100%;height:100%;display:block;object-fit:cover}
+.maison-story-copy{align-self:center;max-width:610px;padding:70px 12%}
+.maison-story h2{margin:0 0 27px;color:var(--ink);font:400 clamp(37px,4.4vw,60px)/1.03 var(--serif);letter-spacing:-.035em}
+.maison-story-copy p:not(.kicker){color:#625f58;font:400 13px/1.95 var(--sans)}
+.maison-story-copy .text-link{display:inline-block;margin-top:18px}
+footer{padding:55px 7.5% 22px;background:var(--ink);color:var(--paper);border:0}
+.footer-inner{max-width:none;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+.footer-brand{font:400 27px var(--serif);letter-spacing:.04em}
+.footer-brand span{color:#c3a36a}
+footer p{color:#c4beb2;font:400 11px/2 var(--sans)}
+footer strong{color:#c3a36a;font:500 9px var(--sans);letter-spacing:.18em}
+footer a{color:var(--paper);text-decoration:none}
+footer a:hover{color:#c3a36a}
+.copyright{margin-top:42px;padding-top:15px;border-top:1px solid #ffffff30;color:#aaa397;font:400 8px var(--sans);letter-spacing:.16em}
+.cart-panel{position:fixed;z-index:40;top:0;right:0;width:min(430px,100%);height:100dvh;padding:25px;background:var(--paper);color:var(--ink);box-shadow:-20px 0 50px #0002;transform:translateX(105%);transition:transform .3s ease;overflow:auto}
+.cart-panel.open{transform:translateX(0)}
+.cart-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}
+.cart-top h3{font:400 23px var(--serif)}
+.close{border:0;background:transparent;font-size:25px;cursor:pointer;color:var(--ink)}
+.cart-items{padding:18px 0}
+.cart-row{display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cart-product strong{font:400 15px var(--serif)}
+.cart-controls{display:flex;align-items:center;gap:10px;margin-top:10px}
+.cart-controls button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:5px 9px;cursor:pointer}
+.remove-item{font-size:9px!important;text-transform:uppercase}
+.cart-total{display:flex;justify-content:space-between;padding:18px 0;border-top:1px solid var(--line);font-weight:600}
+.cart-note{font-size:10px;color:var(--muted);line-height:1.6}
+.cart-panel .cta{width:100%;padding:15px;border:0;border-radius:0;background:var(--ink);color:white;font:500 9px var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.cart-panel .cta:disabled{opacity:.35;cursor:not-allowed}
+.overlay{position:fixed;inset:0;background:#0008;z-index:30;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.show{opacity:1;pointer-events:auto}
+.empty{grid-column:1/-1;padding:50px 0;color:var(--muted);font:400 18px var(--serif)}
+@media(max-width:1000px){header{grid-template-columns:auto 1fr auto;padding-inline:4%}header nav:not(.mobile-nav){gap:13px}header nav a{font-size:8px}.future-model-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.future-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.future-hero{padding-inline:5%}}
+@media(max-width:760px){header{height:82px;grid-template-columns:1fr auto auto;gap:15px}.brand-logo{width:135px}.mobile-menu-toggle{display:inline-block!important}.mobile-nav.open{display:grid;position:absolute;z-index:30;top:100%;left:0;right:0;padding:15px 6%;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 15px 25px #0001}.mobile-nav.open a{padding:13px 0;border-bottom:1px solid var(--line);color:var(--ink);font:500 10px var(--sans);letter-spacing:.14em;text-transform:uppercase}.mobile-nav.open a:last-child{border:0}.future-hero{grid-template-columns:1fr;gap:35px;padding:48px 6% 55px}.future-hero h1{font-size:clamp(48px,11vw,72px)}.hero-visual{height:105vw;min-height:350px;max-height:560px}.hero-index{margin-top:35px}.section,.model-editorial,.film-section{padding:65px 6%}.section-heading{align-items:start;flex-direction:column;gap:12px}.section-side{text-align:left}.maison-category-list{grid-template-columns:repeat(2,minmax(0,1fr))}.maison-category-list .category:nth-child(3n+1),.maison-category-list .category:nth-child(3n+2){border-right:0}.maison-category-list .category:nth-child(odd){border-right:1px solid var(--line)}.future-model-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.future-model-grid .model-card{height:48vw}.future-film .film-gallery{grid-template-columns:1fr;gap:28px}.future-film .film-frame{aspect-ratio:16/9}.future-toolbar{grid-template-columns:1fr 1fr}.future-toolbar .search{grid-column:1/-1}.future-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 12px}.maison-story{grid-template-columns:1fr}.maison-story-image{min-height:400px;height:110vw;max-height:520px}.maison-story-copy{padding:55px 7%}.footer-inner{grid-template-columns:1fr 1fr}.footer-inner>div:first-child{grid-column:1/-1}}
+@media(max-width:430px){.topline{font-size:8px}.future-model-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.future-model-grid .model-card{height:72vw}.maison-category-list .category{min-height:62px;padding:0 8px;grid-template-columns:25px 1fr 15px}.category-name{font-size:15px}.future-toolbar{grid-template-columns:1fr}.future-toolbar .search{grid-column:auto}.product-buy{gap:5px}.product-buy .add{padding:0 8px;font-size:7px}.footer-inner{grid-template-columns:1fr}.footer-inner>div:first-child{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 
 </head>
 <body>
 <div id="app">
-  <div class="topline">LA MAIN D’OR · PARIS 14e · L’ÉLÉGANCE ENTRE VOS MAINS</div>
+  <div class="topline">MAISON DE MODE · PARIS 14e</div>
   <header>
     <a class="brand-logo-link" href="#accueil" aria-label="LA MAIN D’OR - Accueil"><img class="brand-logo" src="data:image/webp;base64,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" alt="LA MAIN D’OR — L’élégance entre vos mains"></a>
     <nav aria-label="Navigation principale">
       <a href="#accueil">Accueil</a><a href="#boutique" data-nav-filter="Nouveautés">Nouveautés</a><a href="#boutique" data-nav-filter="Femme">Femme</a><a href="#boutique" data-nav-filter="Homme">Homme</a><a href="#categories">Univers</a><a href="#modeles">Lookbook</a><a href="#histoire">La maison</a>
     </nav>
-    <div class="header-actions"><button class="icon-btn mobile-menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" id="mobile-menu-toggle">☰</button><button class="icon-btn" aria-label="Ouvrir le panier" id="open-cart" title="Mon panier">🛍️<span class="cart-count" id="cart-count">0</span></button></div>
+    <div class="header-actions"><button class="icon-btn mobile-menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" id="mobile-menu-toggle">☰</button><button class="icon-btn cart-link" aria-label="Ouvrir le panier" id="open-cart" title="Mon panier">PANIER <span class="cart-count" id="cart-count">0</span></button></div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Navigation mobile"><a href="#accueil">Accueil</a><a href="#boutique" data-nav-filter="Nouveautés">Nouveautés</a><a href="#boutique" data-nav-filter="Femme">Femme</a><a href="#boutique" data-nav-filter="Homme">Homme</a><a href="#categories">Univers</a><a href="#modeles">Lookbook</a><a href="#histoire">La maison</a><a href="#contact">Contact</a></nav>
   </header>
   <main>
     <section class="future-hero" id="accueil">
       <div class="hero-gridline"></div>
       <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> PARIS · COLLECTION 2026</p>
-        <h1>L’ART DE<br><em>SE DISTINGUER.</em></h1>
-        <p class="hero-intro">Une maison de mode parisienne où le prêt-à-porter, les créateurs indépendants et les belles pièces se rencontrent. Une allure singulière, pour elle et pour lui.</p>
-        <div class="hero-actions"><a class="future-cta" href="#boutique">Explorer la collection <span>↗</span></a><a class="text-link" href="#modeles">Voir le lookbook</a></div>
-        <div class="hero-index"><span>01 / 04</span><span>LA MAIN D’OR — PARIS</span></div>
+        <p class="eyebrow">LA MAIN D’OR — PARIS</p>
+        <h1>UNE ALLURE.<br><em>VOTRE SIGNATURE.</em></h1>
+        <p class="hero-intro">Une sélection de prêt-à-porter, de créateurs indépendants et de pièces choisies. Pour elle. Pour lui. Pour votre propre allure.</p>
+        <div class="hero-actions"><a class="future-cta" href="#boutique">Découvrir la collection</a><a class="text-link" href="#histoire">Découvrir la maison</a></div>
+        <div class="hero-index"><span>PRÊT-À-PORTER · CRÉATEURS · DÉPÔT-VENTE</span><span>PARIS 14e</span></div>
       </div>
       <div class="hero-visual">
         <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=90" alt="Mannequin portant une silhouette de mode contemporaine">
@@ -473,28 +163,26 @@ img{background:#171917}
       </div>
     </section>
 
-    <section class="ticker" aria-label="Signature de la marque"><div>COUPES PRÉCISES <b>✳</b> ESPRIT COUTURE <b>✳</b> ALLURE CONTEMPORAINE <b>✳</b> LA MAIN D’OR <b>✳</b> COUPES PRÉCISES <b>✳</b> ESPRIT COUTURE <b>✳</b></div></section>
+
 
     <section class="section future-categories" id="categories">
-      <div class="section-heading"><div><p class="kicker">01 — EXPLORER</p><h2>UN UNIVERS.<br><em>PLUSIEURS ALLURES.</em></h2></div><p class="section-side">Du vestiaire féminin au vestiaire masculin,<br>des pièces fortes aux accessoires de finition.</p></div>
-      <div class="category-grid future-category-grid">
-        <button class="category" data-category="Femme"><span class="category-visual"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=90" alt="Mannequin portant une tenue féminine"></span><span class="category-name">01 / Femme ↗</span></button>
-        <button class="category" data-category="Homme"><span class="category-visual"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=700&q=90" alt="Mannequin portant une tenue masculine"></span><span class="category-name">02 / Homme ↗</span></button>
-        <button class="category" data-category="Vestes"><span class="category-visual"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=90" alt="Silhouette en veste de créateur"></span><span class="category-name">03 / Vestes ↗</span></button>
-        <button class="category" data-category="Robes"><span class="category-visual"><img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=700&q=90" alt="Mannequin portant une robe"></span><span class="category-name">04 / Robes ↗</span></button>
-        <button class="category" data-category="Costumes"><span class="category-visual"><img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=700&q=90" alt="Mannequin en tenue habillée"></span><span class="category-name">05 / Costumes ↗</span></button>
-        <button class="category" data-category="Chaussures"><span class="category-visual"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=90" alt="Chaussures de mode"></span><span class="category-name">06 / Chaussures ↗</span></button>
-        <button class="category" data-category="Sacs"><span class="category-visual"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=90" alt="Sac de créateur"></span><span class="category-name">07 / Sacs ↗</span></button>
-        <button class="category" data-category="Accessoires"><span class="category-visual"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=90" alt="Look accessoirisé porté par un mannequin"></span><span class="category-name">08 / Accessoires ↗</span></button>
-        <button class="category" data-category="Manteaux"><span class="category-visual"><img loading="lazy" src="https://images.unsplash.com/photo-1539533018447-63fc848c9f8c?auto=format&fit=crop&w=700&q=85" alt="Manteau de silhouette"></span><span class="category-name">09 / Manteaux ↗</span></button>
-        <button class="category" data-category="Chemises"><span class="category-visual"><img loading="lazy" src="https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=85" alt="Chemise élégante"></span><span class="category-name">10 / Chemises ↗</span></button>
-        <button class="category" data-category="Maille"><span class="category-visual"><img loading="lazy" src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=85" alt="Pièce en maille"></span><span class="category-name">11 / Maille ↗</span></button>
-        <button class="category" data-category="Jupes"><span class="category-visual"><img loading="lazy" src="https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=85" alt="Jupe de collection"></span><span class="category-name">12 / Jupes ↗</span></button>
-      </div>
+      <div class="section-heading"><div><p class="kicker">LES COLLECTIONS</p><h2>LE VESTIAIRE<br><em>DE LA MAISON.</em></h2></div><p class="section-side">Explorez les pièces par catégorie.<br>Une sélection pour elle et pour lui.</p></div>
+      <div class="category-grid maison-category-list"><button class="category" type="button" data-category="Femme"><span class="category-number">01</span><span class="category-name">Le vestiaire féminin</span><span class="category-arrow">↗</span></button>
+<button class="category" type="button" data-category="Homme"><span class="category-number">02</span><span class="category-name">Le vestiaire masculin</span><span class="category-arrow">↗</span></button>
+<button class="category" type="button" data-category="Vestes"><span class="category-number">03</span><span class="category-name">Vestes & blousons</span><span class="category-arrow">↗</span></button>
+<button class="category" type="button" data-category="Robes"><span class="category-number">04</span><span class="category-name">Robes</span><span class="category-arrow">↗</span></button>
+<button class="category" type="button" data-category="Manteaux"><span class="category-number">05</span><span class="category-name">Manteaux</span><span class="category-arrow">↗</span></button>
+<button class="category" type="button" data-category="Costumes"><span class="category-number">06</span><span class="category-name">Costumes</span><span class="category-arrow">↗</span></button>
+<button class="category" type="button" data-category="Chemises"><span class="category-number">07</span><span class="category-name">Chemises</span><span class="category-arrow">↗</span></button>
+<button class="category" type="button" data-category="Maille"><span class="category-number">08</span><span class="category-name">Maille</span><span class="category-arrow">↗</span></button>
+<button class="category" type="button" data-category="Pantalons"><span class="category-number">09</span><span class="category-name">Pantalons</span><span class="category-arrow">↗</span></button>
+<button class="category" type="button" data-category="Chaussures"><span class="category-number">10</span><span class="category-name">Chaussures</span><span class="category-arrow">↗</span></button>
+<button class="category" type="button" data-category="Sacs"><span class="category-number">11</span><span class="category-name">Sacs</span><span class="category-arrow">↗</span></button>
+<button class="category" type="button" data-category="Accessoires"><span class="category-number">12</span><span class="category-name">Accessoires</span><span class="category-arrow">↗</span></button></div>
     </section>
 
     <section class="model-editorial future-lookbook" id="modeles">
-      <div class="section-heading"><div><p class="kicker">02 — LE GRAND LOOKBOOK</p><h2>30 VISAGES.<br><em>30 ALLURES.</em></h2></div><p class="section-side">Trente silhouettes éditoriales, femme et homme.<br>Choisis une allure pour découvrir les pièces associées.</p></div>
+      <div class="section-heading"><div><p class="kicker">ÉDITORIAL</p><h2>LES VISAGES<br><em>DE LA MAISON.</em></h2></div><p class="section-side">Une galerie de silhouettes féminines<br>et masculines, réunies dans notre lookbook.</p></div>
       <div class="model-filter-bar" aria-label="Filtrer les modèles">
         <button type="button" class="model-filter active" data-model-filter="Tous">Tous les modèles · 30</button>
         <button type="button" class="model-filter" data-model-filter="Femme">Femme</button>
@@ -535,7 +223,7 @@ img{background:#171917}
     </section>
 
     <section class="film-section future-film" id="film">
-      <div class="section-heading"><div><p class="kicker">03 — L’IMAGE EN MOUVEMENT</p><h2>REGARDER.<br><em>RESSENTIR.</em></h2></div><p class="section-side">Films et inspirations de défilés<br>pour entrer dans l’univers de la mode.</p></div>
+      <div class="section-heading"><div><p class="kicker">EN IMAGES</p><h2>LA MODE<br><em>EN MOUVEMENT.</em></h2></div><p class="section-side">Films et inspirations de défilés<br>pour entrer dans l’univers de la mode.</p></div>
       <div class="film-gallery">
         <article class="film-tile"><div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/xQW6CcZgVBc?rel=0" title="Film de défilé mode femme" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p>01 / Silhouettes & mouvement</p></article>
         <article class="film-tile"><div class="film-frame"><iframe src="https://www.youtube-nocookie.com/embed/guedmbnJAZM?rel=0" title="Film de défilé mode luxe" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p>02 / L’esprit couture</p></article>
@@ -544,47 +232,27 @@ img{background:#171917}
     </section>
 
     <section class="section future-shop" id="boutique">
-      <div class="section-heading"><div><p class="kicker">04 — LE VESTIAIRE</p><h2>LA COLLECTION<br><em>À DÉCOUVRIR.</em></h2></div><p class="section-side">Chaque pièce est présentée sur une silhouette.<br>Choisis ta taille, ajoute au panier, compose ton look.</p></div>
+      <div class="section-heading"><div><p class="kicker">LA SÉLECTION</p><h2>LES PIÈCES<br><em>À DÉCOUVRIR.</em></h2></div><p class="section-side">Parcourez la sélection et composez<br>une silhouette qui vous ressemble.</p></div>
       <div class="shop-toolbar future-toolbar">
         <input class="search" id="search" type="search" placeholder="Rechercher une pièce, un style…" aria-label="Rechercher dans la collection">
         <select id="category-select" aria-label="Filtrer par catégorie"><option value="Tous">Toutes les catégories</option><option>Femme</option><option>Homme</option><option>Vestes</option><option>Robes</option><option>Manteaux</option><option>Costumes</option><option>Chemises</option><option>Maille</option><option>Pantalons</option><option>Chaussures</option><option>Sacs</option><option>Accessoires</option><option>Jupes</option><option>Tops</option><option>Jeans</option><option>Polos</option><option>Blousons</option><option>Combinaisons</option><option>Shorts</option><option>Gilets</option><option>Sweats</option><option>Sport chic</option><option>Blousons</option><option>Combinaisons</option><option>Shorts</option><option>Gilets</option><option>Sweats</option></select>
         <select id="sort-select" aria-label="Trier les articles"><option value="featured">Sélection de la maison</option><option value="low">Prix croissant</option><option value="high">Prix décroissant</option><option value="az">Nom A à Z</option></select>
         <button class="filter favorites-filter" id="favorites-filter" type="button">♡ Mes favoris <span id="favorite-count">0</span></button>
       </div>
-      <div class="collection-meta"><span id="result-count">48 pièces</span><span>IMAGES ÉDITORIALES · LA MAIN D’OR</span></div>
+      <div class="collection-meta"><span id="result-count">58 pièces</span><span>LA MAIN D’OR · PARIS</span></div>
       <div class="product-grid future-product-grid" id="product-grid" aria-live="polite"></div>
     </section>
 
-    <section class="extra-univers section" id="univers">
-      <div class="section-heading"><div><p class="kicker">06 — TROUVER SON STYLE</p><h2>UNE ALLURE<br><em>POUR CHAQUE MOMENT.</em></h2></div><p class="section-side">Du quotidien aux grandes occasions,<br>compose ton vestiaire à ta façon.</p></div>
-      <div class="occasion-grid">
-        <a href="#boutique" data-category="Costumes"><span>01</span><strong>Le bureau, autrement</strong><small>Tailoring & silhouettes affirmées ↗</small></a>
-        <a href="#boutique" data-category="Robes"><span>02</span><strong>Les grandes occasions</strong><small>Robes & pièces du soir ↗</small></a>
-        <a href="#boutique" data-category="Jeans"><span>03</span><strong>Le quotidien premium</strong><small>Denim & essentiels ↗</small></a>
-        <a href="#boutique" data-category="Manteaux"><span>04</span><strong>Les pièces fortes</strong><small>Manteaux & vestes ↗</small></a>
-        <a href="#boutique" data-category="Maille"><span>05</span><strong>La douceur des matières</strong><small>Maille & superpositions ↗</small></a>
-        <a href="#boutique" data-category="Accessoires"><span>06</span><strong>Le détail qui change tout</strong><small>Sacs & accessoires ↗</small></a>
-      </div>
-    </section>
-    <section class="services-section section" id="services">
-      <div class="section-heading"><div><p class="kicker">07 — LES SERVICES DE LA MAISON</p><h2>BIEN PLUS<br><em>QU’UNE BOUTIQUE.</em></h2></div><p class="section-side">Une attention particulière à chaque étape,<br>du choix de la pièce à sa découverte.</p></div>
-      <div class="service-grid">
-        <article><span>01 / CONSEIL</span><h3>Rendez-vous style</h3><p>Échange avec la maison pour trouver les coupes, associations et pièces qui correspondent à ton allure.</p><a href="mailto:MAINDOR@GMAIL.COM?subject=Rendez-vous%20style">Demander un rendez-vous ↗</a></article>
-        <article><span>02 / SÉLECTION</span><h3>Personal shopping</h3><p>Une sélection de pièces et de silhouettes préparée selon tes envies et ton budget.</p><a href="mailto:MAINDOR@GMAIL.COM?subject=Personal%20shopping">Parler à la maison ↗</a></article>
-        <article><span>03 / SECONDE VIE</span><h3>Dépôt-vente premium</h3><p>Tu souhaites proposer une belle pièce ? Contacte-nous pour présenter ton article à notre équipe.</p><a href="mailto:MAINDOR@GMAIL.COM?subject=Depot-vente">Proposer une pièce ↗</a></article>
-        <article><span>04 / ACCOMPAGNEMENT</span><h3>Commande & livraison</h3><p>Contacte-nous pour confirmer les disponibilités, les tailles et les modalités de livraison avant commande.</p><a href="mailto:MAINDOR@GMAIL.COM?subject=Question%20commande">Nous contacter ↗</a></article>
-      </div>
-    </section>
-    <section class="faq-section section" id="questions">
-      <div class="section-heading"><div><p class="kicker">08 — BESOIN D’AIDE ?</p><h2>LES RÉPONSES<br><em>À TES QUESTIONS.</em></h2></div><p class="section-side">Les informations essentielles<br>pour découvrir la maison.</p></div>
-      <div class="faq-list">
-        <details><summary>Comment choisir ma taille ? <span>＋</span></summary><p>Les tailles peuvent varier selon les coupes et les créateurs. Écris-nous avec la pièce qui t’intéresse pour obtenir un conseil avant commande.</p></details>
-        <details><summary>Les articles sont-ils tous disponibles ? <span>＋</span></summary><p>Les visuels présentés sont une sélection éditoriale de démonstration. La disponibilité réelle et les caractéristiques de chaque article doivent être confirmées auprès de la boutique.</p></details>
-        <details><summary>Comment passer commande ? <span>＋</span></summary><p>Ajoute tes articles au panier puis envoie ta demande par e-mail. La boutique te confirmera les disponibilités et les modalités de paiement.</p></details>
-        <details><summary>Comment proposer un article en dépôt-vente ? <span>＋</span></summary><p>Envoie-nous une description et des photos de ton article à MAINDOR@GMAIL.COM. L’équipe pourra étudier ta proposition.</p></details>
-      </div>
-    </section>
-    <section class="future-brand-note" id="histoire"><div class="note-number">LMD / 2026</div><div><p class="kicker">09 — L’ESPRIT DE LA MAISON</p><h2>LE LUXE EST<br><em>UN SAVOIR-FAIRE.</em></h2><p>Au début des années 2020, Éléonore imagine une adresse différente après dix années comme acheteuse de mode auprès de grandes maisons de Haute Couture parisiennes. LA MAIN D’OR n’est pas une boutique classique : la maison réunit le luxe du prêt-à-porter, des pièces de créateurs indépendants et un service de dépôt-vente premium, sélectionné avec exigence.</p><p>Installée dans le 14e arrondissement de Paris, face au lycée Erik Satie, la maison rend hommage aux « petites mains » de la mode : ces artisans dont le savoir-faire donne vie aux plus belles créations. Une sélection pour celles et ceux qui recherchent une allure personnelle, durable et singulière.</p><a href="mailto:MAINDOR@GMAIL.COM" class="text-link">Entrer en contact ↗</a></div><div class="note-mark">L’OR<br>EST<br>EN VOUS.</div></section>
+    
+    
+    
+    <section class="maison-story" id="histoire">
+  <div class="maison-story-image"><img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=1200&q=85" alt="Silhouette éditoriale de mode"></div>
+  <div class="maison-story-copy"><p class="kicker">LA MAISON · PARIS 14e</p><h2>UNE HISTOIRE<br><em>DE SÉLECTION.</em></h2>
+  <p>Au début des années 2020, Éléonore imagine une adresse différente après dix années comme acheteuse de mode auprès de grandes maisons de Haute Couture parisiennes.</p>
+  <p>LA MAIN D’OR réunit le prêt-à-porter, les créateurs indépendants et un service de dépôt-vente premium. La maison rend hommage aux « petites mains » de la mode : ces artisans dont le savoir-faire donne vie aux plus belles créations.</p>
+  <a class="text-link" href="mailto:MAINDOR@GMAIL.COM">Écrire à la maison ↗</a></div>
+</section>
   </main>  <footer id="contact"><div class="footer-inner"><div><div class="footer-brand">LA MAIN <span>D’OR</span></div><p>L’élégance entre vos mains.<br>Paris 14e · France</p><p><a href="tel:+33156535232">01 56 53 52 32</a><br><a href="mailto:MAINDOR@GMAIL.COM">MAINDOR@GMAIL.COM</a></p></div><div><strong>LA MAISON</strong><p><a href="#categories">Univers</a><br><a href="#modeles">Lookbook</a><br><a href="#boutique">Collection</a><br><a href="#histoire">Notre histoire</a></p></div><div><strong>CONTACT</strong><p>Une question sur une pièce ou une commande ?<br><a href="mailto:MAINDOR@GMAIL.COM">Écris-nous ↗</a></p></div></div><div class="copyright">© 2026 LA MAIN D’OR — TOUS DROITS RÉSERVÉS</div></footer>
 </div>
 <div class="overlay" id="overlay"></div>

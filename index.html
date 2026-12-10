@@ -295,6 +295,7 @@ header nav a:hover{letter-spacing:.2em}
 
 
 /* Espace équipe — accès salariés et direction */
+.team-access[hidden]{display:none!important}
 .team-access{padding:76px 7.5%;background:#eee9df;color:var(--ink);border-top:1px solid var(--line)}
 .team-access-inner{max-width:1120px;margin:0 auto}
 .team-access-kicker{margin:0 0 12px;color:var(--gold);font:600 9px var(--sans);letter-spacing:.24em}
@@ -459,7 +460,7 @@ body[data-audience="homme"] .future-toolbar input,body[data-audience="homme"] .f
   <p class="manifesto-signature">LA MAIN D’OR — <em>Ce qu’elle touche devient légende.</em></p>
 </section>
   </main>
-<section class="team-access" id="espace-equipe" aria-labelledby="team-access-title">
+<section class="team-access" id="espace-equipe" aria-labelledby="team-access-title" hidden>
   <div class="team-access-inner">
     <p class="team-access-kicker">ACCÈS PRIVÉ · LA MAIN D’OR</p>
     <h2 id="team-access-title">ESPACE <em>ÉQUIPE</em></h2>
@@ -492,7 +493,7 @@ body[data-audience="homme"] .future-toolbar input,body[data-audience="homme"] .f
     <p class="team-access-footnote" id="team-setup-status" role="status">Connexion en attente de la configuration du projet privé LA MAIN D’OR.</p>
   </div>
 </section>
-  <footer id="contact"><div class="footer-inner"><div><div class="footer-brand">LA MAIN <span>D’OR</span></div><p>CE QU’ELLE TOUCHE DEVIENT LÉGENDE.<br>Paris 14e · France</p><p><a href="tel:+33156535232">01 56 53 52 32</a><br><a href="mailto:MAINDOR@GMAIL.COM">MAINDOR@GMAIL.COM</a></p></div><div><strong>LA MAISON</strong><p><a href="#categories">Univers</a><br><br><a href="#boutique">Collection</a><br><a href="#histoire">Notre histoire</a><br><a href="#manifeste">Notre manifeste</a></p></div><div><strong>CONTACT</strong><p>Une question sur une pièce ou une commande ?<br><a href="mailto:MAINDOR@GMAIL.COM">Écris-nous ↗</a></p></div><div><strong>ESPACE ÉQUIPE</strong><p><a href="#espace-equipe">Salariés &amp; direction<br>Connexion ↗</a></p></div></div><div class="copyright">© 2026 LA MAIN D’OR — TOUS DROITS RÉSERVÉS</div></footer>
+  <footer id="contact"><div class="footer-inner"><div><div class="footer-brand">LA MAIN <span>D’OR</span></div><p>CE QU’ELLE TOUCHE DEVIENT LÉGENDE.<br>Paris 14e · France</p><p><a href="tel:+33156535232">01 56 53 52 32</a><br><a href="mailto:MAINDOR@GMAIL.COM">MAINDOR@GMAIL.COM</a></p></div><div><strong>LA MAISON</strong><p><a href="#categories">Univers</a><br><br><a href="#boutique">Collection</a><br><a href="#histoire">Notre histoire</a><br><a href="#manifeste">Notre manifeste</a></p></div><div><strong>CONTACT</strong><p>Une question sur une pièce ou une commande ?<br><a href="mailto:MAINDOR@GMAIL.COM">Écris-nous ↗</a></p></div></div><div class="copyright">© 2026 LA MAIN D’OR — TOUS DROITS RÉSERVÉS</div></footer>
 </div>
 <div class="overlay" id="overlay"></div>
 <aside class="cart-panel" id="cart-panel" aria-label="Panier">
@@ -802,6 +803,15 @@ if (supabase) {
   const { data: { session } } = await supabase.auth.getSession();
   if (session?.user) await showTeamSession(session.user);
 }
+</script>
+<script>
+(function(){
+ const section=document.getElementById('espace-equipe');
+ document.querySelectorAll('a[href="#espace-equipe"]').forEach(link=>link.addEventListener('click',function(event){
+  event.preventDefault();
+  if(section){section.hidden=false;section.scrollIntoView({behavior:'smooth',block:'start'});}
+ }));
+})();
 </script>
 </body>
 </html>

@@ -405,6 +405,7 @@ body[data-audience="homme"] .future-toolbar input,body[data-audience="homme"] .f
       <div class="section-heading"><div><p class="kicker">LES COLLECTIONS</p><h2>LE VESTIAIRE<br><em>DE LA MAISON.</em></h2></div><p class="section-side">Explorez les pièces par catégorie.<br>Une sélection pour elle et pour lui.</p></div>
       <div class="category-grid maison-category-list"><button class="category" type="button" data-category="Femme"><span class="category-number">01</span><span class="category-name">Le vestiaire féminin</span><span class="category-arrow">↗</span></button>
 <button class="category" type="button" data-category="Homme"><span class="category-number">02</span><span class="category-name">Le vestiaire masculin</span><span class="category-arrow">↗</span></button>
+ <button class="category" type="button" data-category="Enfant"><span class="category-number">03</span><span class="category-name">Le vestiaire enfant</span><span class="category-arrow">↗</span></button>
 <button class="category" type="button" data-category="Vestes"><span class="category-number">03</span><span class="category-name">Vestes & blousons</span><span class="category-arrow">↗</span></button>
 <button class="category" type="button" data-category="Robes"><span class="category-number">04</span><span class="category-name">Robes</span><span class="category-arrow">↗</span></button>
 <button class="category" type="button" data-category="Manteaux"><span class="category-number">05</span><span class="category-name">Manteaux</span><span class="category-arrow">↗</span></button>
@@ -510,9 +511,7 @@ body[data-audience="homme"] .future-toolbar input,body[data-audience="homme"] .f
   if(gate)gate.hidden=true;
   window.dispatchEvent(new CustomEvent('maindor-audience-change',{detail:{key:key,label:labels[key]}}));
  }
- try{localStorage.removeItem('maindor-audience')}catch(e){}
- if(gate)gate.hidden=false;
- document.querySelectorAll('[data-audience-choice]').forEach(button=>button.addEventListener('click',()=>applyAudience(button.dataset.audienceChoice)));
+  document.querySelectorAll('[data-audience-choice]').forEach(button=>button.addEventListener('click',()=>applyAudience(button.dataset.audienceChoice)));
  document.getElementById('change-audience')?.addEventListener('click',()=>{if(gate)gate.hidden=false});
 })();
 </script>
@@ -630,7 +629,7 @@ document.getElementById('cart-items').addEventListener('click',e=>{
  const change=e.target.closest('[data-qty]');if(change){const item=cart[Number(change.dataset.index)];if(!item)return;item.qty+=Number(change.dataset.qty);if(item.qty<=0)cart.splice(Number(change.dataset.index),1);renderCart();}
 });
 
-document.querySelectorAll('.category').forEach(btn=>btn.addEventListener('click',()=>{activeFilter=btn.dataset.category;document.getElementById('category-select').value='Tous';renderProducts();document.getElementById('boutique').scrollIntoView({behavior:'smooth'});}));
+document.querySelectorAll('.category').forEach(btn=>btn.addEventListener('click',()=>{const category=btn.dataset.category;const audienceKey={Homme:'homme',Femme:'femme',Enfant:'enfant'}[category];if(audienceKey){applyAudience(audienceKey);activeFilter=category;}else{activeFilter=category;}document.getElementById('category-select').value='Tous';renderProducts();document.getElementById('boutique').scrollIntoView({behavior:'smooth'});}));
 document.querySelectorAll('[data-look]').forEach(btn=>btn.addEventListener('click',()=>{activeFilter=btn.dataset.look;document.getElementById('category-select').value='Tous';renderProducts();}));
 document.getElementById('search').addEventListener('input',renderProducts);
 document.getElementById('category-select').addEventListener('change',()=>{activeFilter='Tous';renderProducts();});

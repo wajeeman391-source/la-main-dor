@@ -338,12 +338,12 @@ header nav a:hover{letter-spacing:.2em}
 .audience-option.girl{background:#fff0f3;border-color:#d7a1ad}.audience-option.girl .audience-small,.audience-option.girl .audience-enter{color:#a8874b}
 .audience-option.boy{background:#edf4fb;border-color:#9bb9d6}.audience-option.boy .audience-small,.audience-option.boy .audience-enter{color:#a8874b}
 .audience-option.man{background:#f7f3e8;border-color:#c5ad78}.audience-option.man .audience-small,.audience-option.man .audience-enter{color:#a8874b}
-.audience-option.woman{background:#edf7fb;border-color:#a6c8d8}.audience-option.woman .audience-small,.audience-option.woman .audience-enter{color:#a8874b}
+.audience-option.woman{background:#fff0f3;border-color:#e6cbd1}.audience-option.woman .audience-small,.audience-option.woman .audience-enter{color:#a8874b}
  .audience-option.child{background:#f7f1e7;border-color:#c5ad78}.audience-option.child .audience-small,.audience-option.child .audience-enter{color:#a8874b}
 body[data-audience="fille"]{--paper:#fff0f3;--white:#fffdfd;--gold:#a8874b;--line:#e6cbd1}
 body[data-audience="garcon"]{--paper:#edf4fb;--white:#ffffff;--gold:#a8874b;--line:#c8d8e8}
 body[data-audience="homme"]{--paper:#f7f3e8;--white:#fffefa;--gold:#a8874b;--line:#ddd2b8}
-body[data-audience="femme"]{--paper:#edf7fb;--white:#ffffff;--gold:#a8874b;--line:#c9dfe8}
+body[data-audience="femme"]{--paper:#fff0f3;--white:#fffdfd;--gold:#a8874b;--line:#e6cbd1}
  body[data-audience="enfant"]{--paper:#f7f1e7;--white:#fffefa;--gold:#a8874b;--line:#ddd2b8}
 body[data-audience="homme"] .topline,body[data-audience="femme"] .topline,body[data-audience="enfant"] .topline{background:#fffefa;color:#a8874b;border-bottom:1px solid var(--line)}
 .audience-change{font:600 8px var(--sans);letter-spacing:.12em;color:var(--gold);border:0;background:transparent;cursor:pointer;padding:8px 0}
@@ -506,9 +506,8 @@ body[data-audience="homme"] .topline,body[data-audience="femme"] .topline,body[d
   if(gate)gate.hidden=true;
   window.dispatchEvent(new CustomEvent('maindor-audience-change',{detail:{key:key,label:labels[key]}}));
  }
- let saved='';
- try{saved=localStorage.getItem('maindor-audience')||''}catch(e){}
- if(saved&&labels[saved]){applyAudience(saved)}else if(gate){gate.hidden=false}
+ try{localStorage.removeItem('maindor-audience')}catch(e){}
+ if(gate)gate.hidden=false;
  document.querySelectorAll('[data-audience-choice]').forEach(button=>button.addEventListener('click',()=>applyAudience(button.dataset.audienceChoice)));
  document.getElementById('change-audience')?.addEventListener('click',()=>{if(gate)gate.hidden=false});
 })();

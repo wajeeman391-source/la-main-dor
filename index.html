@@ -19,6 +19,9 @@ header nav:not(.mobile-nav){display:flex;align-items:center;justify-content:cent
 header nav a{color:var(--ink);text-decoration:none;font:500 9px var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:color .2s}
 header nav a:hover,header nav a:focus-visible{color:var(--gold)}
 .header-actions{justify-self:end;display:flex;align-items:center;gap:12px}
+.staff-access-link{display:inline-flex;align-items:center;gap:6px;padding:8px 0;color:var(--muted);text-decoration:none;font:600 8px var(--sans);letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;transition:color .2s}
+.staff-access-link:hover,.staff-access-link:focus-visible{color:var(--gold)}
+.staff-access-link .staff-lock{font-size:11px;color:var(--gold)}
 .icon-btn{position:relative;border:0;background:transparent;color:var(--ink);font:500 9px var(--sans);letter-spacing:.14em;cursor:pointer;padding:9px 0}
 .cart-link{padding-right:25px}
 .cart-count{position:absolute;right:0;top:0;width:17px;height:17px;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:white;font:600 9px var(--sans)}
@@ -379,8 +382,8 @@ body[data-audience="homme"] .future-toolbar input,body[data-audience="homme"] .f
     <nav aria-label="Navigation principale">
       <a href="#accueil">Accueil</a><a href="#boutique" data-nav-filter="Nouveautés">Nouveautés</a><a href="#boutique" data-nav-filter="Femme">Femme</a><a href="#boutique" data-nav-filter="Homme">Homme</a><a href="#categories">Univers</a><a href="#histoire">La maison</a>
     </nav>
-    <div class="header-actions"><button class="audience-change" id="change-audience" type="button">COLLECTION</button><button class="icon-btn mobile-menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" id="mobile-menu-toggle">☰</button><button class="icon-btn cart-link" aria-label="Ouvrir le panier" id="open-cart" title="Mon panier">PANIER <span class="cart-count" id="cart-count">0</span></button></div>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Navigation mobile"><a href="#accueil">Accueil</a><a href="#boutique" data-nav-filter="Nouveautés">Nouveautés</a><a href="#boutique" data-nav-filter="Femme">Femme</a><a href="#boutique" data-nav-filter="Homme">Homme</a><a href="#categories">Univers</a><a href="#histoire">La maison</a><a href="#contact">Contact</a></nav>
+    <div class="header-actions"><a class="staff-access-link" href="#espace-equipe" aria-label="Connexion salariés et direction"><span class="staff-lock">♙</span> CONNEXION</a><button class="audience-change" id="change-audience" type="button">COLLECTION</button><button class="icon-btn mobile-menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" id="mobile-menu-toggle">☰</button><button class="icon-btn cart-link" aria-label="Ouvrir le panier" id="open-cart" title="Mon panier">PANIER <span class="cart-count" id="cart-count">0</span></button></div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Navigation mobile"><a href="#accueil">Accueil</a><a href="#boutique" data-nav-filter="Nouveautés">Nouveautés</a><a href="#boutique" data-nav-filter="Femme">Femme</a><a href="#boutique" data-nav-filter="Homme">Homme</a><a href="#categories">Univers</a><a href="#histoire">La maison</a><a href="#contact">Contact</a><a href="#espace-equipe">Connexion équipe</a></nav>
   </header>
   <main>
     <section class="future-hero" id="accueil">

@@ -305,6 +305,24 @@ header nav a:hover{letter-spacing:.2em}
 @media(max-width:760px){.future-hero:before{width:85vw;height:85vw;right:-30%;top:-15%}.future-model-grid .model-card:after{display:none}}
 @media(prefers-reduced-motion:reduce){.future-hero:before,.future-hero:after{animation:none!important}.future-hero .hero-copy,.future-hero .eyebrow,.future-hero h1,.future-hero .hero-intro,.future-hero .hero-actions,.future-hero .hero-index,header{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}.js-motion .motion-reveal.is-visible{animation:none!important}}
 
+
+/* Espace équipe — accès salariés et direction */
+.team-access{padding:76px 7.5%;background:#eee9df;color:var(--ink);border-top:1px solid var(--line)}
+.team-access-inner{max-width:1120px;margin:0 auto}
+.team-access-kicker{margin:0 0 12px;color:var(--gold);font:600 9px var(--sans);letter-spacing:.24em}
+.team-access h2{margin:0;font:400 clamp(32px,5vw,54px) var(--serif);letter-spacing:.04em}
+.team-access h2 em{color:var(--gold);font-weight:400}
+.team-access-intro{margin:13px 0 30px;color:var(--muted);font:400 13px/1.8 var(--sans)}
+.team-access-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.team-access-card{padding:27px;background:var(--white);border:1px solid #d8d0c1}
+.team-access-number{color:var(--gold);font:400 11px var(--sans);letter-spacing:.18em}
+.team-access-card h3{margin:17px 0 8px;font:400 19px var(--serif);letter-spacing:.06em}
+.team-access-card>p{color:var(--muted);font:400 12px/1.7 var(--sans)}
+.team-access-card details{margin-top:20px;border-top:1px solid var(--line);padding-top:15px}
+.team-access-card summary{cursor:pointer;color:var(--ink);font:600 10px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.team-access-notice{margin:13px 0 0;padding:13px;background:#f4f1e9;color:#625b50;font:400 11px/1.7 var(--sans)}
+.team-access-footnote{max-width:780px;margin:22px 0 0;color:var(--muted);font:400 10px/1.8 var(--sans)}
+@media(max-width:680px){.team-access{padding:58px 6%}.team-access-grid{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr 1fr;gap:25px}}
 </style>
 
 </head>
@@ -451,7 +469,30 @@ header nav a:hover{letter-spacing:.2em}
   </div>
   <p class="manifesto-signature">LA MAIN D’OR — <em>Ce qu’elle touche devient légende.</em></p>
 </section>
-  </main>  <footer id="contact"><div class="footer-inner"><div><div class="footer-brand">LA MAIN <span>D’OR</span></div><p>CE QU’ELLE TOUCHE DEVIENT LÉGENDE.<br>Paris 14e · France</p><p><a href="tel:+33156535232">01 56 53 52 32</a><br><a href="mailto:MAINDOR@GMAIL.COM">MAINDOR@GMAIL.COM</a></p></div><div><strong>LA MAISON</strong><p><a href="#categories">Univers</a><br><a href="#modeles">Lookbook</a><br><a href="#boutique">Collection</a><br><a href="#histoire">Notre histoire</a><br><a href="#manifeste">Notre manifeste</a></p></div><div><strong>CONTACT</strong><p>Une question sur une pièce ou une commande ?<br><a href="mailto:MAINDOR@GMAIL.COM">Écris-nous ↗</a></p></div></div><div class="copyright">© 2026 LA MAIN D’OR — TOUS DROITS RÉSERVÉS</div></footer>
+  </main>
+<section class="team-access" id="espace-equipe" aria-labelledby="team-access-title">
+  <div class="team-access-inner">
+    <p class="team-access-kicker">ACCÈS PRIVÉ · LA MAIN D’OR</p>
+    <h2 id="team-access-title">ESPACE <em>ÉQUIPE</em></h2>
+    <p class="team-access-intro">Un espace dédié aux membres de LA MAIN D’OR et à la direction.</p>
+    <div class="team-access-grid">
+      <article class="team-access-card">
+        <span class="team-access-number">01</span>
+        <h3>ESPACE SALARIÉS</h3>
+        <p>Accès individuel réservé aux membres de l’équipe.</p>
+        <details><summary>Ouvrir l’accès salariés</summary><p class="team-access-notice">La connexion sécurisée des comptes salariés n’est pas encore activée. N’entre pas ton mot de passe ici : aucun identifiant n’est demandé ni enregistré sur cette page.</p></details>
+      </article>
+      <article class="team-access-card">
+        <span class="team-access-number">02</span>
+        <h3>ESPACE DIRECTION</h3>
+        <p>Espace réservé à M. Fellah, direction de LA MAIN D’OR.</p>
+        <details><summary>Ouvrir l’accès direction</summary><p class="team-access-notice">La connexion sécurisée de la direction n’est pas encore activée. N’entre pas ton mot de passe ici : aucun identifiant n’est demandé ni enregistré sur cette page.</p></details>
+      </article>
+    </div>
+    <p class="team-access-footnote">La protection des comptes nécessite une authentification privée côté serveur. Les mots de passe personnels ne doivent jamais être publiés dans le code du site.</p>
+  </div>
+</section>
+  <footer id="contact"><div class="footer-inner"><div><div class="footer-brand">LA MAIN <span>D’OR</span></div><p>CE QU’ELLE TOUCHE DEVIENT LÉGENDE.<br>Paris 14e · France</p><p><a href="tel:+33156535232">01 56 53 52 32</a><br><a href="mailto:MAINDOR@GMAIL.COM">MAINDOR@GMAIL.COM</a></p></div><div><strong>LA MAISON</strong><p><a href="#categories">Univers</a><br><a href="#modeles">Lookbook</a><br><a href="#boutique">Collection</a><br><a href="#histoire">Notre histoire</a><br><a href="#manifeste">Notre manifeste</a></p></div><div><strong>CONTACT</strong><p>Une question sur une pièce ou une commande ?<br><a href="mailto:MAINDOR@GMAIL.COM">Écris-nous ↗</a></p></div><div><strong>ESPACE ÉQUIPE</strong><p><a href="#espace-equipe">Salariés &amp; direction<br>Connexion ↗</a></p></div></div><div class="copyright">© 2026 LA MAIN D’OR — TOUS DROITS RÉSERVÉS</div></footer>
 </div>
 <div class="overlay" id="overlay"></div>
 <aside class="cart-panel" id="cart-panel" aria-label="Panier">

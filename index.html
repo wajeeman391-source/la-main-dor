@@ -511,6 +511,7 @@ body[data-audience="homme"] .future-toolbar input,body[data-audience="homme"] .f
   if(gate)gate.hidden=true;
   window.dispatchEvent(new CustomEvent('maindor-audience-change',{detail:{key:key,label:labels[key]}}));
  }
+ window.maindorApplyAudience=applyAudience;
   document.querySelectorAll('[data-audience-choice]').forEach(button=>button.addEventListener('click',()=>applyAudience(button.dataset.audienceChoice)));
  document.getElementById('change-audience')?.addEventListener('click',()=>{if(gate)gate.hidden=false});
 })();
@@ -629,7 +630,7 @@ document.getElementById('cart-items').addEventListener('click',e=>{
  const change=e.target.closest('[data-qty]');if(change){const item=cart[Number(change.dataset.index)];if(!item)return;item.qty+=Number(change.dataset.qty);if(item.qty<=0)cart.splice(Number(change.dataset.index),1);renderCart();}
 });
 
-document.querySelectorAll('.category').forEach(btn=>btn.addEventListener('click',()=>{const category=btn.dataset.category;const audienceKey={Homme:'homme',Femme:'femme',Enfant:'enfant'}[category];if(audienceKey){applyAudience(audienceKey);activeFilter=category;}else{activeFilter=category;}document.getElementById('category-select').value='Tous';renderProducts();document.getElementById('boutique').scrollIntoView({behavior:'smooth'});}));
+document.querySelectorAll('.category').forEach(btn=>btn.addEventListener('click',()=>{const category=btn.dataset.category;const audienceKey={Homme:'homme',Femme:'femme',Enfant:'enfant'}[category];if(audienceKey){window.maindorApplyAudience(audienceKey);activeFilter=category;}else{activeFilter=category;}document.getElementById('category-select').value='Tous';renderProducts();document.getElementById('boutique').scrollIntoView({behavior:'smooth'});}));
 document.querySelectorAll('[data-look]').forEach(btn=>btn.addEventListener('click',()=>{activeFilter=btn.dataset.look;document.getElementById('category-select').value='Tous';renderProducts();}));
 document.getElementById('search').addEventListener('input',renderProducts);
 document.getElementById('category-select').addEventListener('change',()=>{activeFilter='Tous';renderProducts();});

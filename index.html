@@ -359,6 +359,21 @@ body[data-audience="homme"] .future-toolbar input,body[data-audience="homme"] .f
 @media(max-width:760px){.audience-options{grid-template-columns:repeat(2,minmax(0,1fr))}.audience-option{min-height:190px}}
 @media(max-width:420px){.audience-gate{padding:18px}.audience-options{gap:9px}.audience-option{min-height:165px;padding:16px 8px}.audience-enter{font-size:7px}}
 
+
+/* Univers animé réservé à la collection Fille */
+.girl-cartoon-world{display:none;position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+body[data-audience="fille"] .girl-cartoon-world{display:block}
+.girl-cartoon-sticker{position:absolute;width:clamp(82px,10vw,142px);filter:drop-shadow(0 8px 18px rgba(168,135,75,.18));opacity:.88;transform-origin:center}
+.girl-cartoon-sticker.doll{right:2.5%;top:24%;animation:girlDollFloat 5s ease-in-out infinite}
+.girl-cartoon-sticker.manga{left:2.2%;bottom:13%;width:clamp(76px,8vw,112px);animation:girlMangaFloat 4.2s ease-in-out infinite}
+.girl-cartoon-spark{position:absolute;color:#c39b54;font-size:clamp(15px,2vw,25px);text-shadow:0 0 12px rgba(255,255,255,.9);animation:girlSparkle 2.8s ease-in-out infinite}
+.girl-cartoon-spark.one{right:12%;top:18%}.girl-cartoon-spark.two{left:12%;top:54%;animation-delay:.8s}.girl-cartoon-spark.three{right:8%;bottom:15%;animation-delay:1.4s}
+@keyframes girlDollFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-15px) rotate(4deg)}}
+@keyframes girlMangaFloat{0%,100%{transform:translateY(0) rotate(5deg) scale(1)}50%{transform:translateY(13px) rotate(-5deg) scale(1.05)}}
+@keyframes girlSparkle{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(35deg)}}
+@media(max-width:760px){.girl-cartoon-sticker.doll{right:0;top:17%;width:72px}.girl-cartoon-sticker.manga{left:0;bottom:9%;width:64px}.girl-cartoon-spark.one{right:15%;top:13%}.girl-cartoon-spark.two{left:13%;top:48%}}
+@media(prefers-reduced-motion:reduce){.girl-cartoon-sticker,.girl-cartoon-spark{animation:none!important}}
+
 </style>
 
 </head>

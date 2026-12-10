@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connexion — LA MAIN D’OR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#a8874b;--ink:#25231f;--muted:#77736a;--line:#dfd4bd;--paper:#fffefa}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(135deg,#fff 0%,#fffdf8 58%,#eadbb8 100%);color:var(--ink);font-family:Montserrat,Arial,sans-serif;display:flex;flex-direction:column}
+header{height:82px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #b99b5b55;background:#ffffffd9}
+.brand{font:500 25px 'Cormorant Garamond',serif;letter-spacing:.13em}.brand span{color:var(--gold)}header a,.back{color:var(--gold);text-decoration:none;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+main{width:min(980px,92%);margin:65px auto;flex:1}.kicker{color:var(--gold);font-size:9px;font-weight:600;letter-spacing:.25em;text-align:center}h1{text-align:center;font:400 clamp(38px,6vw,58px) 'Cormorant Garamond',serif;margin:12px 0} .intro{text-align:center;color:var(--muted);font-size:12px;line-height:1.8;margin:0 auto 36px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.card{background:#fff;border:1px solid var(--line);padding:30px;box-shadow:0 12px 38px #4c3a1710}.number{font-size:10px;color:var(--gold);letter-spacing:.2em}.card h2{font:400 28px 'Cormorant Garamond',serif;margin:15px 0 7px}.card p{font-size:11px;color:var(--muted);line-height:1.8}.form{display:grid;gap:10px;margin-top:22px}.form label{font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:5px}.form input{width:100%;height:45px;padding:12px;border:1px solid var(--line);background:#fffefa;font:13px Montserrat,Arial}.form button,.dashboard button{height:46px;margin-top:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:10px;font-weight:600;letter-spacing:.14em;cursor:pointer}.form button:hover,.dashboard button:hover{background:var(--gold);border-color:var(--gold)}.message{min-height:18px;color:#8a4b35;font-size:11px;line-height:1.6}.status{text-align:center;color:var(--muted);font-size:10px;line-height:1.7;margin-top:25px}.dashboard{margin:30px auto 0;padding:30px;background:#fff;border:1px solid var(--line);max-width:620px}.dashboard h2{font:400 30px 'Cormorant Garamond',serif}.dashboard p{font-size:12px;line-height:1.8;color:var(--muted)}.dashboard button{padding:0 20px}.backrow{text-align:center;margin-top:30px}
+@media(max-width:680px){main{margin:42px auto}.cards{grid-template-columns:1fr}.card{padding:23px}header{height:70px}.brand{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="brand">LA MAIN <span>D’OR</span></div><a href="./index.html">RETOUR À LA BOUTIQUE</a></header>
+<main>
+<p class="kicker">ACCÈS PRIVÉ · LA MAIN D’OR</p><h1>Connexion</h1><p class="intro">Choisis ton espace et connecte-toi avec les identifiants de ton compte personnel.</p>
+<div class="cards" id="login-choices">
+<section class="card"><span class="number">01 · ÉQUIPE</span><h2>Espace salariés</h2><p>Connexion individuelle réservée aux membres de l’équipe.</p>
+<form class="form" data-team-login="employee"><label for="employee-email">Adresse e-mail</label><input id="employee-email" name="email" type="email" autocomplete="username" required placeholder="nom@exemple.fr"><label for="employee-password">Mot de passe</label><input id="employee-password" name="password" type="password" autocomplete="current-password" required placeholder="Mot de passe personnel"><button type="submit">SE CONNECTER</button><div class="message" aria-live="polite"></div></form></section>
+<section class="card"><span class="number">02 · DIRECTION</span><h2>Espace direction</h2><p>Accès réservé à la direction LA MAIN D’OR.</p>
+<form class="form" data-team-login="boss"><label for="boss-email">Adresse e-mail</label><input id="boss-email" name="email" type="email" autocomplete="username" required placeholder="Adresse e-mail de direction"><label for="boss-password">Mot de passe</label><input id="boss-password" name="password" type="password" autocomplete="current-password" required placeholder="Mot de passe personnel"><button type="submit">ACCÈS DIRECTION</button><div class="message" aria-live="polite"></div></form></section>
+</div>
+<section class="dashboard" id="employee-dashboard" hidden><p class="kicker">SESSION SÉCURISÉE</p><h2 id="welcome">Bienvenue</h2><p id="role-label">ESPACE SALARIÉ</p><p>Ton espace personnel est ouvert. Les outils de l’équipe pourront être ajoutés ici.</p><button id="signout" type="button">SE DÉCONNECTER</button></section>
+<p class="status" id="setup-status" role="status">Vérification de la connexion sécurisée…</p>
+<div class="backrow"><a class="back" href="./index.html">← Retour au site</a></div>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://krakfdkptwlamaqdbjae';
+const SUPABASE_ANON_KEY='sb_publishable_T8d8_K_yHAVtqY3mjGa7XQ_WSkFvh-J';
+const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const status=document.getElementById('setup-status'),choices=document.getElementById('login-choices'),dashboard=document.getElementById('employee-dashboard');
+function msg(form,text){form.querySelector('.message').textContent=text}
+async function employeeSession(user){
+ const {data,error}=await supabase.from('team_profiles').select('full_name,role').eq('user_id',user.id).single();
+ if(error||!data||data.role!=='employee'){await supabase.auth.signOut();status.textContent='Aucun profil salarié valide ne correspond à ce compte. Contacte la direction.';return}
+ choices.hidden=true;dashboard.hidden=false;document.getElementById('welcome').textContent='Bienvenue, '+data.full_name;document.getElementById('role-label').textContent='ESPACE SALARIÉ';status.textContent='Tu es connecté à ton espace personnel.';
+}
+document.querySelectorAll('.form').forEach(form=>form.addEventListener('submit',async e=>{
+ e.preventDefault();const button=form.querySelector('button');button.disabled=true;msg(form,'Vérification sécurisée…');
+ const email=form.elements.email.value.trim(),password=form.elements.password.value;
+ const {data,error}=await supabase.auth.signInWithPassword({email,password});form.elements.password.value='';button.disabled=false;
+ if(error){msg(form,'Connexion refusée. Vérifie ton adresse e-mail et ton mot de passe.');return}
+ const {data:profile,error:profileError}=await supabase.from('team_profiles').select('role').eq('user_id',data.user.id).single();
+ const expected=form.dataset.teamLogin;
+ if(profileError||!profile||profile.role!==expected){await supabase.auth.signOut();msg(form,'Ce compte ne correspond pas à cet espace. Vérifie avec la direction.');return}
+ if(expected==='boss'){window.location.href='./direction.html';return}
+ await employeeSession(data.user);
+}));
+document.getElementById('signout').addEventListener('click',async()=>{await supabase.auth.signOut();dashboard.hidden=true;choices.hidden=false;status.textContent='Tu es déconnecté.'});
+const {data:{session}}=await supabase.auth.getSession();if(session?.user)await employeeSession(session.user);
+status.textContent='Connexion sécurisée prête. Utilise les identifiants de ton compte personnel.';
+</script>
+</body></html>

@@ -868,6 +868,10 @@ document.querySelectorAll('.team-login-form').forEach(form => {
       showMessage(form, 'Ce compte ne correspond pas à cet espace. Vérifie avec la direction.');
       return;
     }
+    if (expectedRole === 'boss') {
+      window.location.href = './direction.html';
+      return;
+    }
     await showTeamSession(data.user);
   });
 });

@@ -323,6 +323,19 @@ header nav a:hover{letter-spacing:.2em}
 .team-access-notice{margin:13px 0 0;padding:13px;background:#f4f1e9;color:#625b50;font:400 11px/1.7 var(--sans)}
 .team-access-footnote{max-width:780px;margin:22px 0 0;color:var(--muted);font:400 10px/1.8 var(--sans)}
 @media(max-width:680px){.team-access{padding:58px 6%}.team-access-grid{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr 1fr;gap:25px}}
+
+/* Espace équipe — connexion Supabase */
+.team-login-form{display:grid;gap:9px;margin-top:20px}
+.team-login-form label{margin-top:5px;color:var(--muted);font:600 9px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.team-login-form input{width:100%;min-height:44px;padding:12px;border:1px solid var(--line);border-radius:0;background:#fffefa;color:var(--ink);font:400 13px var(--sans)}
+.team-login-form button,.team-dashboard button{min-height:45px;margin-top:9px;padding:12px 16px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:600 10px var(--sans);letter-spacing:.14em;cursor:pointer}
+.team-login-form button:hover,.team-dashboard button:hover{background:var(--gold);border-color:var(--gold)}
+.team-login-message{min-height:18px;margin:2px 0 0;color:#8a4b35;font:400 11px/1.6 var(--sans)}
+.team-dashboard{margin-top:25px;padding:30px;background:var(--white);border:1px solid #d8d0c1}
+.team-dashboard h3{margin:8px 0;font:400 28px var(--serif)}
+.team-dashboard-note{color:var(--muted);font:400 12px/1.8 var(--sans)}
+.team-access-footnote{overflow-wrap:anywhere}
+@media(max-width:680px){.team-login-form button{width:100%}}
 </style>
 
 </head>
@@ -474,22 +487,33 @@ header nav a:hover{letter-spacing:.2em}
   <div class="team-access-inner">
     <p class="team-access-kicker">ACCÈS PRIVÉ · LA MAIN D’OR</p>
     <h2 id="team-access-title">ESPACE <em>ÉQUIPE</em></h2>
-    <p class="team-access-intro">Un espace dédié aux membres de LA MAIN D’OR et à la direction.</p>
-    <div class="team-access-grid">
+    <p class="team-access-intro">Connexion individuelle réservée aux membres de l’équipe et à la direction.</p>
+    <div class="team-access-grid" id="team-login-choices">
       <article class="team-access-card">
-        <span class="team-access-number">01</span>
-        <h3>ESPACE SALARIÉS</h3>
-        <p>Accès individuel réservé aux membres de l’équipe.</p>
-        <details><summary>Ouvrir l’accès salariés</summary><p class="team-access-notice">La connexion sécurisée des comptes salariés n’est pas encore activée. N’entre pas ton mot de passe ici : aucun identifiant n’est demandé ni enregistré sur cette page.</p></details>
+        <span class="team-access-number">01</span><h3>ESPACE SALARIÉS</h3>
+        <p>Connecte-toi avec l’adresse e-mail et le mot de passe de ton compte personnel.</p>
+        <form class="team-login-form" data-team-login="employee">
+          <label for="employee-email">Adresse e-mail</label><input id="employee-email" name="email" type="email" autocomplete="username" required placeholder="nom@exemple.fr">
+          <label for="employee-password">Mot de passe</label><input id="employee-password" name="password" type="password" autocomplete="current-password" required placeholder="Mot de passe personnel">
+          <button type="submit">SE CONNECTER</button><p class="team-login-message" aria-live="polite"></p>
+        </form>
       </article>
       <article class="team-access-card">
-        <span class="team-access-number">02</span>
-        <h3>ESPACE DIRECTION</h3>
-        <p>Espace réservé à M. Fellah, direction de LA MAIN D’OR.</p>
-        <details><summary>Ouvrir l’accès direction</summary><p class="team-access-notice">La connexion sécurisée de la direction n’est pas encore activée. N’entre pas ton mot de passe ici : aucun identifiant n’est demandé ni enregistré sur cette page.</p></details>
+        <span class="team-access-number">02</span><h3>ESPACE DIRECTION</h3>
+        <p>Accès réservé à M. Fellah.</p>
+        <form class="team-login-form" data-team-login="boss">
+          <label for="boss-email">Adresse e-mail</label><input id="boss-email" name="email" type="email" autocomplete="username" required placeholder="Adresse e-mail de direction">
+          <label for="boss-password">Mot de passe</label><input id="boss-password" name="password" type="password" autocomplete="current-password" required placeholder="Mot de passe personnel">
+          <button type="submit">ACCÈS DIRECTION</button><p class="team-login-message" aria-live="polite"></p>
+        </form>
       </article>
     </div>
-    <p class="team-access-footnote">La protection des comptes nécessite une authentification privée côté serveur. Les mots de passe personnels ne doivent jamais être publiés dans le code du site.</p>
+    <section class="team-dashboard" id="team-dashboard" hidden aria-live="polite">
+      <p class="team-access-kicker">SESSION SÉCURISÉE</p><h3 id="team-welcome">Bienvenue</h3><p id="team-role-label"></p>
+      <p class="team-dashboard-note">Ton espace personnel est ouvert. Les outils et documents de l’équipe pourront être ajoutés ici.</p>
+      <button type="button" id="team-signout">SE DÉCONNECTER</button>
+    </section>
+    <p class="team-access-footnote" id="team-setup-status" role="status">Connexion en attente de la configuration du projet privé LA MAIN D’OR.</p>
   </div>
 </section>
   <footer id="contact"><div class="footer-inner"><div><div class="footer-brand">LA MAIN <span>D’OR</span></div><p>CE QU’ELLE TOUCHE DEVIENT LÉGENDE.<br>Paris 14e · France</p><p><a href="tel:+33156535232">01 56 53 52 32</a><br><a href="mailto:MAINDOR@GMAIL.COM">MAINDOR@GMAIL.COM</a></p></div><div><strong>LA MAISON</strong><p><a href="#categories">Univers</a><br><a href="#modeles">Lookbook</a><br><a href="#boutique">Collection</a><br><a href="#histoire">Notre histoire</a><br><a href="#manifeste">Notre manifeste</a></p></div><div><strong>CONTACT</strong><p>Une question sur une pièce ou une commande ?<br><a href="mailto:MAINDOR@GMAIL.COM">Écris-nous ↗</a></p></div><div><strong>ESPACE ÉQUIPE</strong><p><a href="#espace-equipe">Salariés &amp; direction<br>Connexion ↗</a></p></div></div><div class="copyright">© 2026 LA MAIN D’OR — TOUS DROITS RÉSERVÉS</div></footer>
@@ -771,6 +795,92 @@ if(heroCopy&&window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!win
  });
 }
 
+</script>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// À compléter avec Project URL et clé publishable/anon du projet Supabase.
+// Ne jamais placer la clé service_role dans le site public.
+const SUPABASE_URL = 'REMPLACER_PAR_SUPABASE_PROJECT_URL';
+const SUPABASE_ANON_KEY = 'REMPLACER_PAR_SUPABASE_PUBLISHABLE_OR_ANON_KEY';
+const setupStatus = document.getElementById('team-setup-status');
+const choices = document.getElementById('team-login-choices');
+const dashboard = document.getElementById('team-dashboard');
+const welcome = document.getElementById('team-welcome');
+const roleLabel = document.getElementById('team-role-label');
+let supabase = null;
+
+const configured = SUPABASE_URL.startsWith('https://') &&
+  !SUPABASE_URL.includes('REMPLACER') &&
+  SUPABASE_ANON_KEY.length > 20 &&
+  !SUPABASE_ANON_KEY.includes('REMPLACER');
+
+if (configured) {
+  supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  setupStatus.textContent = 'Connexion sécurisée prête. Utilise les identifiants de ton compte personnel.';
+} else {
+  setupStatus.textContent = 'Configuration nécessaire : le projet Supabase privé et sa clé publique doivent être renseignés avant toute connexion.';
+}
+
+function showMessage(form, message) {
+  const target = form.querySelector('.team-login-message');
+  if (target) target.textContent = message;
+}
+async function showTeamSession(user) {
+  const { data, error } = await supabase.from('team_profiles')
+    .select('full_name, role').eq('user_id', user.id).single();
+  if (error || !data) {
+    await supabase.auth.signOut();
+    if (setupStatus) setupStatus.textContent = 'Compte authentifié, mais aucun profil équipe valide ne lui est associé. Contacte la direction.';
+    return;
+  }
+  choices.hidden = true;
+  dashboard.hidden = false;
+  welcome.textContent = 'Bienvenue, ' + data.full_name;
+  roleLabel.textContent = data.role === 'boss' ? 'ESPACE DIRECTION · M. FELLAH' : 'ESPACE SALARIÉ';
+  setupStatus.textContent = 'Tu es connecté à ton espace personnel.';
+}
+document.querySelectorAll('.team-login-form').forEach(form => {
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!supabase) {
+      showMessage(form, 'La connexion n’est pas encore configurée. Aucun mot de passe n’a été envoyé.');
+      return;
+    }
+    const button = form.querySelector('button[type="submit"]');
+    const email = form.elements.email.value.trim();
+    const password = form.elements.password.value;
+    button.disabled = true;
+    showMessage(form, 'Vérification sécurisée…');
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    form.elements.password.value = '';
+    button.disabled = false;
+    if (error) {
+      showMessage(form, 'Connexion refusée. Vérifie ton adresse e-mail et ton mot de passe.');
+      return;
+    }
+    const { data: profile, error: profileError } = await supabase.from('team_profiles')
+      .select('role').eq('user_id', data.user.id).single();
+    const expectedRole = form.dataset.teamLogin;
+    if (profileError || !profile || profile.role !== expectedRole) {
+      await supabase.auth.signOut();
+      showMessage(form, 'Ce compte ne correspond pas à cet espace. Vérifie avec la direction.');
+      return;
+    }
+    await showTeamSession(data.user);
+  });
+});
+document.getElementById('team-signout')?.addEventListener('click', async () => {
+  if (supabase) await supabase.auth.signOut();
+  dashboard.hidden = true;
+  choices.hidden = false;
+  setupStatus.textContent = 'Tu es déconnecté.';
+});
+if (supabase) {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (session?.user) await showTeamSession(session.user);
+}
 </script>
 </body>
 </html>

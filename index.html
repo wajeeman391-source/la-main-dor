@@ -482,6 +482,31 @@ button:not(.audience-option):hover{box-shadow:0 8px 22px rgba(168,135,75,.16)}
 body:before{content:"✧";position:fixed;left:2.5%;top:38%;z-index:3;pointer-events:none;color:var(--gold);font-size:clamp(18px,2.4vw,30px);opacity:.55;text-shadow:0 0 18px rgba(168,135,75,.35);animation:maindorFloatingStar 7s ease-in-out infinite}
 @keyframes maindorFloatingStar{0%,100%{transform:translateY(0) rotate(0) scale(.8);opacity:.28}50%{transform:translateY(-28px) rotate(35deg) scale(1.2);opacity:.8}}
 @media(prefers-reduced-motion:reduce){.section:after,.future-hero:after,footer:after,.section-heading h1,.section-heading h2,.section-heading h3,.category,.product-card,.service-grid>*,.faq-list>*,body:before{animation:none!important}.category img,.product-card img{transition:none!important}}
+
+/* UNIVERS ANIMES ADULTES — Homme et Femme */
+.adult-man-effects,.adult-woman-effects{display:none;position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+body[data-audience="homme"] .adult-man-effects,body[data-audience="femme"] .adult-woman-effects{display:block}
+.adult-man-effects span,.adult-woman-effects span{position:absolute}
+.man-orbit{right:-95px;top:24%;width:clamp(210px,28vw,390px);aspect-ratio:1;border:1px solid rgba(168,135,75,.22);border-radius:50%;box-shadow:0 0 0 18px rgba(168,135,75,.025),0 0 0 42px rgba(168,135,75,.018);animation:manOrbit 24s linear infinite}
+.man-line{left:0;bottom:22%;width:34vw;height:1px;background:linear-gradient(90deg,transparent,#a8874b88,transparent);transform:rotate(-28deg);transform-origin:left;animation:manLine 8s ease-in-out infinite}
+.man-diamond{right:7%;top:20%;font:300 clamp(38px,6vw,76px) Georgia,serif;color:#b49458;opacity:.38;animation:manDiamond 7s ease-in-out infinite}
+.man-glint{left:13%;top:32%;color:#b49458;font-size:20px;opacity:.6;animation:adultGlint 3.8s ease-in-out infinite}
+.man-glint.second{left:auto;right:24%;bottom:18%;animation-delay:1.6s}
+@keyframes manOrbit{to{transform:rotate(360deg)}}
+@keyframes manLine{0%,100%{opacity:.15;translate:-4vw 0}50%{opacity:.65;translate:5vw -12px}}
+@keyframes manDiamond{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(45deg)}}
+.woman-petal{color:#bd9a65;text-shadow:0 0 18px rgba(255,255,255,.9);font-size:clamp(24px,3vw,42px);opacity:.62}
+.petal-one{right:10%;top:23%;animation:petalDrift 8s ease-in-out infinite}
+.petal-two{left:8%;top:48%;animation:petalDrift 9s ease-in-out infinite reverse}
+.petal-three{right:18%;bottom:16%;font-size:clamp(18px,2.4vw,32px);animation:petalDrift 7s ease-in-out infinite 1s}
+.woman-orbit{right:4%;top:17%;width:clamp(190px,24vw,330px);aspect-ratio:1;border:1px solid rgba(190,145,151,.22);border-radius:50%;box-shadow:inset 0 0 50px rgba(214,168,174,.07);animation:womanOrbit 18s ease-in-out infinite alternate}
+.woman-glow{left:-12%;bottom:3%;width:clamp(180px,26vw,360px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(218,170,178,.15),transparent 68%);filter:blur(8px);animation:womanGlow 7s ease-in-out infinite alternate}
+@keyframes petalDrift{0%,100%{transform:translate3d(0,0,0) rotate(-12deg) scale(.9);opacity:.28}50%{transform:translate3d(12px,-24px,0) rotate(22deg) scale(1.12);opacity:.8}}
+@keyframes womanOrbit{from{transform:translateY(12px) rotate(-8deg)}to{transform:translateY(-16px) rotate(8deg)}}
+@keyframes womanGlow{from{transform:scale(.88);opacity:.45}to{transform:scale(1.15);opacity:1}}
+@keyframes adultGlint{0%,100%{transform:scale(.7) rotate(0);opacity:.2}50%{transform:scale(1.3) rotate(45deg);opacity:.9}}
+@media(max-width:700px){.man-orbit{right:-150px;top:30%}.man-line{width:45vw;bottom:18%}.woman-orbit{right:-100px;top:22%}.petal-one{right:5%}.petal-two{left:4%}}
+@media(prefers-reduced-motion:reduce){.adult-man-effects span,.adult-woman-effects span{animation:none!important}}
 </style>
 
 </head>
@@ -542,6 +567,12 @@ body:before{content:"✧";position:fixed;left:2.5%;top:38%;z-index:3;pointer-eve
   </svg>
   <div class="boy-energy-orb"><span>✦</span></div>
   <div class="boy-anime-caption">HÉROS · ÉNERGIE · AVENTURE</div>
+</div>
+<div class="adult-man-effects" aria-hidden="true">
+ <span class="man-orbit"></span><span class="man-line"></span><span class="man-diamond">◇</span><span class="man-glint">✦</span><span class="man-glint second">✧</span>
+</div>
+<div class="adult-woman-effects" aria-hidden="true">
+ <span class="woman-petal petal-one">✧</span><span class="woman-petal petal-two">✦</span><span class="woman-petal petal-three">❋</span><span class="woman-orbit"></span><span class="woman-glow"></span>
 </div>
 <section class="audience-gate" id="audience-gate" aria-label="Choisir une collection" hidden>
   <div class="audience-gate-inner">

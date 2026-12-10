@@ -483,6 +483,11 @@ body:before{content:"✧";position:fixed;left:2.5%;top:38%;z-index:3;pointer-eve
 @keyframes maindorFloatingStar{0%,100%{transform:translateY(0) rotate(0) scale(.8);opacity:.28}50%{transform:translateY(-28px) rotate(35deg) scale(1.2);opacity:.8}}
 @media(prefers-reduced-motion:reduce){.section:after,.future-hero:after,footer:after,.section-heading h1,.section-heading h2,.section-heading h3,.category,.product-card,.service-grid>*,.faq-list>*,body:before{animation:none!important}.category img,.product-card img{transition:none!important}}
 
+/* Afficher les effets adultes même avant le premier choix de collection */
+body:not([data-audience]) .adult-man-effects,body:not([data-audience]) .adult-woman-effects{display:block;opacity:.78}
+body:not([data-audience]) .man-orbit{border-color:rgba(168,135,75,.38);box-shadow:0 0 0 18px rgba(168,135,75,.055),0 0 0 42px rgba(168,135,75,.035)}
+body:not([data-audience]) .woman-orbit{border-color:rgba(190,145,151,.38);box-shadow:inset 0 0 70px rgba(214,168,174,.12)}
+body:not([data-audience]) .adult-woman-effects .woman-glow{opacity:1}
 /* UNIVERS ANIMES ADULTES — Homme et Femme */
 .adult-man-effects,.adult-woman-effects{display:none;position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}
 body[data-audience="homme"] .adult-man-effects,body[data-audience="femme"] .adult-woman-effects{display:block}
@@ -759,6 +764,8 @@ body[data-audience="homme"] .adult-man-effects,body[data-audience="femme"] .adul
  }
  window.maindorApplyAudience=applyAudience;
  document.querySelectorAll('[data-audience-choice]').forEach(button=>button.addEventListener('click',()=>applyAudience(button.dataset.audienceChoice)));
+ /* Restaurer automatiquement la collection choisie lors de la visite précédente */
+ try{const savedAudience=localStorage.getItem('maindor-audience');if(labels[savedAudience])applyAudience(savedAudience);}catch(e){}
  document.getElementById('child-back')?.addEventListener('click',()=>{if(childGate)childGate.hidden=true;if(gate)gate.hidden=false;});
  document.getElementById('change-audience')?.addEventListener('click',()=>{if(childGate)childGate.hidden=true;if(gate)gate.hidden=false});
 })();

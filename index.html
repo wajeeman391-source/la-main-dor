@@ -436,8 +436,9 @@ body[data-audience="garcon"] .boy-goku-showcase{display:flex!important;visibilit
 .boy-goku-label{display:inline-block;margin-top:22px;padding:10px 16px;border:1px solid #b5965b;color:#f2dfb5;font:600 10px Arial,sans-serif;letter-spacing:.2em}
 @keyframes gokuHover{0%,100%{transform:scale(1.02)}50%{transform:scale(1.09)}}
 
-.boy-anime-showcase{display:none!important}
-body[data-audience="garcon"] .boy-anime-showcase{display:flex!important;min-height:100vh;min-height:100svh;opacity:1!important}
+.boy-anime-showcase{display:none!important;margin-block:clamp(56px,8vw,112px);width:100%;clear:both;}
+body[data-audience="garcon"] .boy-anime-showcase{display:flex!important;min-height:100vh;min-height:100svh;opacity:1!important;margin-block:clamp(56px,8vw,112px);}
+@media(max-width:620px){body[data-audience="garcon"] .boy-anime-showcase{min-height:82svh;margin-block:42px;}}
 .boy-anime-showcase .boy-goku-art{object-fit:cover;object-position:center bottom;background:radial-gradient(ellipse at 50% 80%,#173f78 0%,#071326 58%,#030914 100%);padding:clamp(12px,3vw,34px)}
 .boy-vegeta-showcase{background:#100d20;border-color:#a98bd1}
 .boy-vegeta-showcase .boy-goku-art{background:radial-gradient(ellipse at 50% 80%,#56347b 0%,#171027 58%,#080611 100%);filter:drop-shadow(0 0 34px #a76cffaa)}
@@ -650,6 +651,16 @@ body[data-audience="garcon"] .future-toolbar select{background:#fffefa!important
 
 
     
+<section class="boy-goku-showcase boy-anime-showcase" aria-label="Son Goku — transformation">
+  <img class="boy-goku-art" src="https://media1.tenor.com/m/Xgj1l2JfW5UAAAAd/goku-transformation.gif" alt="Son Goku en transformation Super Saiyan" loading="eager" decoding="async" referrerpolicy="no-referrer">
+  <div class="boy-goku-copy">
+    <p class="kicker">DRAGON BALL · SON GOKU</p>
+    <h2>LA PUISSANCE <em>SE RÉVEILLE.</em></h2>
+    <p>Son Goku libère toute son énergie dans une première scène animée en plein écran.</p>
+    <span class="boy-goku-label">GOKU · TRANSFORMATION</span>
+  </div>
+</section>
+
 <section class="girl-manga-showcase" aria-label="Univers animé de la collection fille">
  <div class="girl-manga-panel"><svg viewBox="0 0 150 170" role="img" aria-label="Héroïne manga originale">
   <path d="M75 5l13 24 28-12-11 29 32 10-30 15 20 28-33-8-19 31-10-32-33 10 20-29-30-15 32-10-11-29 28 12z" fill="#f3c7db" stroke="#bd8b43" stroke-width="2"/>
@@ -663,33 +674,9 @@ body[data-audience="garcon"] .future-toolbar select{background:#fffefa!important
  </svg><div><strong>La muse enchantée</strong><small>HÉROÏNE ORIGINALE</small></div></div>
 </section>
 
-<section class="boy-goku-showcase boy-anime-showcase" aria-label="Son Goku — transformation">
-  <img class="boy-goku-art" src="https://media1.tenor.com/m/Xgj1l2JfW5UAAAAd/goku-transformation.gif" alt="Son Goku en transformation Super Saiyan" loading="eager" decoding="async" referrerpolicy="no-referrer">
-  <div class="boy-goku-copy">
-    <p class="kicker">DRAGON BALL · SON GOKU</p>
-    <h2>LA PUISSANCE <em>SE RÉVEILLE.</em></h2>
-    <p>Son Goku libère toute son énergie dans une première scène animée en plein écran.</p>
-    <span class="boy-goku-label">GOKU · TRANSFORMATION</span>
-  </div>
-</section>
-<section class="boy-goku-showcase boy-anime-showcase boy-vegeta-showcase" aria-label="Vegeta — transformation">
-  <img class="boy-goku-art" src="https://media1.tenor.com/m/-IzdO0bxmqsAAAAd/vegeta-super.gif" alt="Vegeta en Super Saiyan" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-  <div class="boy-goku-copy">
-    <p class="kicker">DRAGON BALL · LE PRINCE DES SAIYANS</p>
-    <h2>VEGETA <em>ENTRE EN SCÈNE.</em></h2>
-    <p>Une scène différente consacrée à Vegeta, avec sa propre animation et son aura.</p>
-    <span class="boy-goku-label">VEGETA · SUPER SAIYAN</span>
-  </div>
-</section>
-<section class="boy-goku-showcase boy-anime-showcase boy-goku-power-showcase" aria-label="Son Goku — montée en puissance">
-  <img class="boy-goku-art" src="https://media1.tenor.com/m/b-d7x7yl1EoAAAAd/goku-transformation.gif" alt="Son Goku qui monte en puissance" loading="lazy" decoding="async" referrerpolicy="no-referrer">
-  <div class="boy-goku-copy">
-    <p class="kicker">DRAGON BALL · SON GOKU</p>
-    <h2>UN AUTRE <em>NIVEAU DE PUISSANCE.</em></h2>
-    <p>Une deuxième animation de Goku, différente de la première, pour varier les scènes dans la collection garçon.</p>
-    <span class="boy-goku-label">GOKU · POWER UP</span>
-  </div>
-</section>
+
+
+
 
     <section class="split-showcase" aria-label="Découvrir la collection">
       <a class="split-panel split-clothes" href="#boutique"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&fm=jpg&q=90&w=1800" alt="Sac à main en cuir noir photographié en studio" loading="lazy"><span class="split-overlay"><small>LA COLLECTION</small><strong>LES VÊTEMENTS & ACCESSOIRES</strong><em>Voir les pièces ↗</em></span></a>
@@ -713,7 +700,17 @@ body[data-audience="garcon"] .future-toolbar select{background:#fffefa!important
 <button class="category" type="button" data-category="Accessoires"><span class="category-number">12</span><span class="category-name">Accessoires</span><span class="category-arrow">↗</span></button></div>
     </section>
 
-      <div class="section-heading" id="boutique"><div><p class="kicker">LA SÉLECTION</p><h2>LES PIÈCES<br><em>À DÉCOUVRIR.</em></h2></div><p class="section-side">Une sélection pour femme, homme, fille et garçon.<br>Des pièces pour toute la famille.</p></div>
+      <section class="boy-goku-showcase boy-anime-showcase boy-vegeta-showcase" aria-label="Vegeta — transformation">
+  <img class="boy-goku-art" src="https://media1.tenor.com/m/-IzdO0bxmqsAAAAd/vegeta-super.gif" alt="Vegeta en Super Saiyan" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <div class="boy-goku-copy">
+    <p class="kicker">DRAGON BALL · LE PRINCE DES SAIYANS</p>
+    <h2>VEGETA <em>ENTRE EN SCÈNE.</em></h2>
+    <p>Une scène différente consacrée à Vegeta, avec sa propre animation et son aura.</p>
+    <span class="boy-goku-label">VEGETA · SUPER SAIYAN</span>
+  </div>
+</section>
+
+<div class="section-heading" id="boutique"><div><p class="kicker">LA SÉLECTION</p><h2>LES PIÈCES<br><em>À DÉCOUVRIR.</em></h2></div><p class="section-side">Une sélection pour femme, homme, fille et garçon.<br>Des pièces pour toute la famille.</p></div>
       <div class="shop-toolbar future-toolbar">
         <input class="search" id="search" type="search" placeholder="Rechercher une pièce, un style…" aria-label="Rechercher dans la collection">
         <select id="category-select" aria-label="Filtrer par catégorie"><option value="Tous">Toutes les catégories</option><option>Femme</option><option>Homme</option><option>Fille</option><option>Garçon</option><option>Vestes</option><option>Robes</option><option>Manteaux</option><option>Costumes</option><option>Chemises</option><option>Maille</option><option>Pantalons</option><option>Chaussures</option><option>Sacs</option><option>Accessoires</option><option>Jupes</option><option>Tops</option><option>Jeans</option><option>Polos</option><option>Blousons</option><option>Combinaisons</option><option>Shorts</option><option>Gilets</option><option>Sweats</option><option>Sport chic</option><option>Ensembles</option></select>
@@ -726,7 +723,17 @@ body[data-audience="garcon"] .future-toolbar select{background:#fffefa!important
     
     
     
-    <section class="maison-story" id="histoire">
+    <section class="boy-goku-showcase boy-anime-showcase boy-goku-power-showcase" aria-label="Son Goku — montée en puissance">
+  <img class="boy-goku-art" src="https://media1.tenor.com/m/b-d7x7yl1EoAAAAd/goku-transformation.gif" alt="Son Goku qui monte en puissance" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <div class="boy-goku-copy">
+    <p class="kicker">DRAGON BALL · SON GOKU</p>
+    <h2>UN AUTRE <em>NIVEAU DE PUISSANCE.</em></h2>
+    <p>Une deuxième animation de Goku, différente de la première, pour varier les scènes dans la collection garçon.</p>
+    <span class="boy-goku-label">GOKU · POWER UP</span>
+  </div>
+</section>
+
+<section class="maison-story" id="histoire">
   <div class="maison-story-image"><img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&fm=jpg&q=92&w=2200" alt="Silhouette éditoriale de mode"></div>
   <div class="maison-story-copy"><p class="kicker">LA MAISON · PARIS 14e</p><h2>UNE HISTOIRE<br><em>DE SÉLECTION.</em></h2>
   <p>Au début des années 2020, Éléonore imagine une adresse différente. Après dix années comme acheteuse auprès de grandes maisons de Haute Couture parisiennes, elle souhaite défendre une autre façon de découvrir la mode : plus personnelle, plus attentive, plus libre.</p>

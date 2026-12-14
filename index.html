@@ -437,7 +437,7 @@ body[data-audience="garcon"] .boy-goku-showcase{display:flex!important;visibilit
 @keyframes gokuHover{0%,100%{transform:scale(1.02)}50%{transform:scale(1.09)}}
 
 .boy-anime-showcase{display:none!important}
-body[data-audience="garcon"] .boy-anime-showcase{display:flex!important}
+body[data-audience="garcon"] .boy-anime-showcase{display:flex!important;min-height:100vh;min-height:100svh;opacity:1!important}
 .boy-anime-showcase .boy-goku-art{object-fit:cover;object-position:center bottom;background:radial-gradient(ellipse at 50% 80%,#173f78 0%,#071326 58%,#030914 100%);padding:clamp(12px,3vw,34px)}
 .boy-vegeta-showcase{background:#100d20;border-color:#a98bd1}
 .boy-vegeta-showcase .boy-goku-art{background:radial-gradient(ellipse at 50% 80%,#56347b 0%,#171027 58%,#080611 100%);filter:drop-shadow(0 0 34px #a76cffaa)}
@@ -778,6 +778,13 @@ button:not(.audience-option):hover{box-shadow:0 8px 22px rgba(168,135,75,.16)}
   }
   if(!labels[key])return;
   document.body.dataset.audience=key;
+  /* Afficher explicitement les scènes plein écran au choix Garçon */
+  document.querySelectorAll('.boy-anime-showcase').forEach(scene=>{
+   const show=key==='garcon';
+   scene.hidden=!show;
+   scene.style.setProperty('display',show?'flex':'none','important');
+   scene.setAttribute('aria-hidden',show?'false':'true');
+  });
   window.maindorAudienceChoice=labels[key];
   try{localStorage.setItem('maindor-audience',key)}catch(e){}
   if(gate)gate.hidden=true;

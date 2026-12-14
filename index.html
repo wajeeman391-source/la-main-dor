@@ -532,6 +532,33 @@ button:not(.audience-option):hover{box-shadow:0 8px 22px rgba(168,135,75,.16)}
 @keyframes adultGlint{0%,100%{transform:scale(.7) rotate(0);opacity:.2}50%{transform:scale(1.3) rotate(45deg);opacity:.9}}
 @media(max-width:700px){.man-orbit{right:-150px;top:30%}.man-line{width:45vw;bottom:18%}.woman-orbit{right:-100px;top:22%}.petal-one{right:5%}.petal-two{left:4%}}
 @media(prefers-reduced-motion:reduce){.adult-man-effects span,.adult-woman-effects span{animation:none!important}}
+
+/* GARÇON : garder le bleu uniquement dans les scènes Dragon Ball.
+   Le reste de la boutique conserve l'identité ivoire, blanc et or de la maison. */
+body[data-audience="garcon"]{
+ --paper:#f7f5f0!important;--white:#fffefa!important;--gold:#a8874b!important;
+ --line:#d8d2c5!important;--ink:#191816!important;--muted:#77736a!important;
+ background:#f7f5f0!important;color:#191816!important;
+}
+body[data-audience="garcon"] #app{background:#f7f5f0!important;color:#191816!important}
+body[data-audience="garcon"] .topline{background:#191816!important;color:#e4d3a8!important;border-color:#a8874b!important}
+body[data-audience="garcon"] header{background:#f7f5f0!important;border-color:#d8d2c5!important}
+body[data-audience="garcon"] header nav a,
+body[data-audience="garcon"] .staff-access-link{color:#292824!important}
+body[data-audience="garcon"] .section-heading h2 em,
+body[data-audience="garcon"] .future-hero h1 em,
+body[data-audience="garcon"] .kicker,
+body[data-audience="garcon"] .eyebrow,
+body[data-audience="garcon"] .category-number{color:#a8874b!important}
+body[data-audience="garcon"] .future-cta,
+body[data-audience="garcon"] .product-buy .add{background:#191816!important;border-color:#a8874b!important;color:#fffefa!important}
+body[data-audience="garcon"] .future-cta:hover,
+body[data-audience="garcon"] .product-buy .add:hover{background:#a8874b!important;border-color:#a8874b!important;color:#fff!important}
+body[data-audience="garcon"] .product-tag{background:#eee8da!important;color:#715a32!important}
+body[data-audience="garcon"] .product-fav.active{color:#a8874b!important}
+body[data-audience="garcon"] .future-product-grid .product-card{background:#fffefa!important;border-color:#d8d2c5!important}
+body[data-audience="garcon"] .future-toolbar input,
+body[data-audience="garcon"] .future-toolbar select{background:#fffefa!important;border-color:#d8d2c5!important;color:#191816!important}
 </style>
 
 </head>

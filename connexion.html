@@ -25,8 +25,8 @@ main{width:min(980px,92%);margin:65px auto;flex:1}.kicker{color:var(--gold);font
 <section class="director-access" id="director-access">
 <div class="director-heading"><span class="number">ACCÈS CONFIDENTIEL · DIRECTION</span><h2>BUREAU DE DIRECTION</h2><p>Choisissez votre profil, puis saisissez les identifiants de votre compte personnel.</p></div>
 <div class="director-profiles">
-<button class="director-profile" type="button" data-profile="Oussama REBAA" data-scope="Fondateur et PDG"><span class="profile-index">01 · ACCÈS INTÉGRAL</span><strong>Oussama REBAA</strong><span>Fondateur et PDG</span><small>Finances, ventes, équipe et décisions stratégiques.</small><em>CHOISIR CE PROFIL ↗</em></button>
-<button class="director-profile" type="button" data-profile="M. Fellah" data-scope="Directeur général"><span class="profile-index">02 · DIRECTION GÉNÉRALE</span><strong>M. Fellah</strong><span>Directeur général</span><small>Tableau de bord, ventes, finances, stocks et rapports.</small><em>CHOISIR CE PROFIL ↗</em></button>
+<button class="director-profile" type="button" data-profile="Oussama REBAA" data-user-id="b5088a22-caaa-4aab-82dd-21a41c40e79d" data-scope="Fondateur et PDG"><span class="profile-index">01 · ACCÈS INTÉGRAL</span><strong>Oussama REBAA</strong><span>Fondateur et PDG</span><small>Finances, ventes, équipe et décisions stratégiques.</small><em>CHOISIR CE PROFIL ↗</em></button>
+<button class="director-profile" type="button" data-profile="M. Fellah" data-user-id="7cdc8ff7-3faf-4d0b-a179-c953f3952c9e" data-scope="Directeur général"><span class="profile-index">02 · DIRECTION GÉNÉRALE</span><strong>M. Fellah</strong><span>Directeur général</span><small>Tableau de bord, ventes, finances, stocks et rapports.</small><em>CHOISIR CE PROFIL ↗</em></button>
 </div>
 <section class="director-login" id="director-login" hidden>
 <div class="selected-profile"><span class="number">PROFIL SÉLECTIONNÉ</span><strong id="selected-name"></strong><span id="selected-scope"></span></div>
@@ -48,7 +48,7 @@ const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const status=document.getElementById('setup-status'),choices=document.getElementById('director-access'),employeeAccess=document.getElementById('employee-access'),dashboard=document.getElementById('employee-dashboard');
 let selectedDirector=null;
 document.querySelectorAll('[data-profile]').forEach(card=>card.addEventListener('click',()=>{
- selectedDirector={name:card.dataset.profile,scope:card.dataset.scope};
+ selectedDirector={name:card.dataset.profile,userId:card.dataset.userId,scope:card.dataset.scope};
  document.querySelectorAll('[data-profile]').forEach(x=>x.classList.toggle('is-selected',x===card));
  document.getElementById('selected-name').textContent=selectedDirector.name;
  document.getElementById('selected-scope').textContent=selectedDirector.scope;
@@ -74,9 +74,10 @@ document.querySelectorAll('.form').forEach(form=>form.addEventListener('submit',
  form.elements.password.value='';
  if(error){
   button.disabled=false;
-  const isOussama=selectedDirector?.name==='Oussama REBAA' && email.toLowerCase()==='oussamarebaaa@gmail.com';
-  msg(form,isOussama
-   ? 'Le compte Oussama attend encore la confirmation de son invitation par e-mail. Ouvre le message Supabase et valide le lien avant de te connecter.'
+  const authMessage=String(error.message||'').toLowerCase();
+  const notConfirmed=authMessage.includes('email not confirmed')||authMessage.includes('email_not_confirmed');
+  msg(form,notConfirmed
+   ? 'Cette adresse e-mail n’a pas encore été confirmée. Ouvre l’invitation reçue par e-mail et valide le lien avant de te connecter.'
    : 'Connexion refusée : adresse e-mail ou mot de passe incorrect. Vérifie les identifiants du compte choisi.');
   return;
  }
@@ -98,12 +99,10 @@ document.querySelectorAll('.form').forEach(form=>form.addEventListener('submit',
    msg(form,'Ce compte ne possède pas le rôle direction dans la base. Contacte l’administrateur.');
    return;
   }
-  const actual=(profile.full_name||'').trim().toLocaleLowerCase('fr');
-  const wanted=(selectedDirector?.name||'').trim().toLocaleLowerCase('fr');
-  if(!selectedDirector || actual!==wanted){
+  if(!selectedDirector || data.user.id!==selectedDirector.userId){
    await supabase.auth.signOut();
    button.disabled=false;
-   msg(form,'Le compte connecté est « '+(profile.full_name||'Direction')+' ». Sélectionne ce même profil avant de te connecter.');
+   msg(form,'Les identifiants saisis ne correspondent pas au profil sélectionné. Choisis le bon profil ou utilise le compte associé.');
    return;
   }
   window.location.replace('./direction.html');
@@ -113,6 +112,7 @@ document.querySelectorAll('.form').forEach(form=>form.addEventListener('submit',
  const {data:profile,error:profileError}=await supabase.from('team_profiles').select('full_name,role').eq('user_id',data.user.id).maybeSingle();
  if(profileError||!profile||profile.role!=='employee'){
   await supabase.auth.signOut();
+  button.disabled=false;
   msg(form,'Aucun profil salarié valide ne correspond à ce compte.');
   return;
  }

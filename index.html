@@ -435,23 +435,21 @@ body[data-audience="garcon"] .boy-goku-showcase{display:flex!important;visibilit
 .boy-goku-copy p{margin:0 auto;color:#f0f5ff;font:400 clamp(13px,1.4vw,16px)/1.8 Arial,sans-serif;max-width:560px;text-shadow:0 2px 12px #000}
 .boy-goku-label{display:inline-block;margin-top:22px;padding:10px 16px;border:1px solid #b5965b;color:#f2dfb5;font:600 10px Arial,sans-serif;letter-spacing:.2em}
 @keyframes gokuHover{0%,100%{transform:scale(1.02)}50%{transform:scale(1.09)}}
+
+.boy-anime-showcase{display:none!important}
+body[data-audience="garcon"] .boy-anime-showcase{display:flex!important}
+.boy-anime-showcase .boy-goku-art{object-fit:contain;object-position:center bottom;background:radial-gradient(ellipse at 50% 80%,#173f78 0%,#071326 58%,#030914 100%);padding:clamp(12px,3vw,34px)}
+.boy-vegeta-showcase{background:#100d20;border-color:#a98bd1}
+.boy-vegeta-showcase .boy-goku-art{background:radial-gradient(ellipse at 50% 80%,#56347b 0%,#171027 58%,#080611 100%);filter:drop-shadow(0 0 34px #a76cffaa)}
+.boy-vegeta-showcase .boy-goku-copy .kicker,.boy-vegeta-showcase .boy-goku-label{color:#e2cfff;border-color:#a98bd1}
+.boy-vegeta-showcase .boy-goku-copy h2 em{color:#d5a5ff}
+.boy-goku-power-showcase .boy-goku-art{background:radial-gradient(ellipse at 50% 80%,#174b54 0%,#071c29 58%,#030b13 100%);filter:drop-shadow(0 0 34px #4de8e0aa)}
+
 @media(max-width:620px){.boy-goku-showcase{min-height:100svh;padding:18px}.boy-goku-art{object-position:center}.boy-goku-copy{padding:24px 16px}.boy-goku-copy h2{font-size:clamp(34px,11vw,54px)}.boy-goku-copy p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.boy-goku-art{animation:none!important}}
 
-/* Plusieurs animations Goku réparties sur toute la page */
-body[data-audience="garcon"] .boy-anime-world{display:block!important;visibility:visible!important}
-.boy-goku-float{position:absolute;z-index:3;height:auto;object-fit:contain;filter:drop-shadow(0 0 22px #3b9effbb);pointer-events:none}
-.goku-float-one{left:2%;top:9%;width:clamp(125px,17vw,235px);animation:gokuDriftOne 6s ease-in-out infinite}
-.goku-float-two{right:1.5%;top:39%;width:clamp(115px,15vw,210px);animation:gokuDriftTwo 5.2s ease-in-out infinite}
-.goku-float-three{left:7%;bottom:4%;width:clamp(105px,13vw,180px);animation:gokuDriftThree 5.8s ease-in-out infinite}
-@keyframes gokuDriftOne{0%,100%{transform:translateY(0) rotate(-4deg) scale(.96)}50%{transform:translateY(24px) rotate(4deg) scale(1.05)}}
-@keyframes gokuDriftTwo{0%,100%{transform:translateY(0) translateX(0) rotate(3deg)}50%{transform:translateY(-28px) translateX(-14px) rotate(-4deg)}}
-@keyframes gokuDriftThree{0%,100%{transform:translateY(0) rotate(4deg) scale(1)}50%{transform:translateY(-19px) rotate(-5deg) scale(1.08)}}
-@media(max-width:760px){.goku-float-one{left:-3%;top:10%;width:clamp(92px,27vw,140px)}.goku-float-two{right:-4%;top:42%;width:clamp(90px,25vw,132px)}.goku-float-three{left:0;bottom:5%;width:clamp(82px,23vw,120px)}}
-@media(prefers-reduced-motion:reduce){.boy-goku-float{animation:none!important}}
- 
 /* UNIVERS ANIME GARÇON — héros original et effets animés sur tout le site */
-.boy-anime-world{display:none;position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.boy-anime-world{display:none!important}
 body[data-audience="garcon"] .boy-anime-world{display:block}
 .boy-anime-hero{position:absolute;right:2.2%;bottom:3%;width:clamp(128px,16vw,218px);height:auto;filter:drop-shadow(0 10px 24px #1769c855);transform-origin:50% 85%;animation:boyHeroHover 3.2s ease-in-out infinite}
 .boy-anime-aura{position:absolute;right:1%;bottom:5%;width:clamp(170px,20vw,270px);aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse,#38bfff30 0%,#347bff18 42%,transparent 72%);filter:blur(5px);animation:boyAuraPulse 2.4s ease-in-out infinite}
@@ -568,37 +566,7 @@ button:not(.audience-option):hover{box-shadow:0 8px 22px rgba(168,135,75,.16)}
     <path d="M18 22l5 8 9 1-7 6 2 9-9-5-8 5 2-9-7-6 9-1zM101 90l4 7 8 1-6 5 2 8-8-4-7 4 2-8-6-5 8-1z" fill="#d5ae66"/>
   </svg>
 </div>
-<div class="boy-anime-world" aria-hidden="true">
-  <img class="boy-goku-float goku-float-one" src="https://media1.tenor.com/m/Xgj1l2JfW5UAAAAd/goku-transformation.gif" alt="" loading="eager" decoding="async">
-  <img class="boy-goku-float goku-float-two" src="https://media1.tenor.com/m/Xgj1l2JfW5UAAAAd/goku-transformation.gif" alt="" loading="eager" decoding="async">
-  <img class="boy-goku-float goku-float-three" src="https://media1.tenor.com/m/Xgj1l2JfW5UAAAAd/goku-transformation.gif" alt="" loading="eager" decoding="async">
-  <div class="boy-anime-aura"></div>
-  <div class="boy-anime-aura"></div>
-  <div class="boy-anime-speed speed-a"></div><div class="boy-anime-speed speed-b"></div><div class="boy-anime-speed speed-c"></div>
-  <span class="boy-anime-star star-a">✦</span><span class="boy-anime-star star-b">✧</span><span class="boy-anime-star star-c">✦</span>
-  <svg class="boy-anime-hero" viewBox="0 0 220 310" role="presentation">
-    <defs>
-      <linearGradient id="boySuit" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#174b9b"/><stop offset="1" stop-color="#071c43"/></linearGradient>
-      <linearGradient id="boyAura" x1="0" x2="1"><stop stop-color="#48d9ff"/><stop offset="1" stop-color="#3976ff"/></linearGradient>
-    </defs>
-    <ellipse cx="110" cy="292" rx="72" ry="10" fill="#2879dc" opacity=".18"/>
-    <path d="M56 100Q20 61 48 22l22 28Q75 8 103 3l8 39Q139 5 163 20l-8 43q34-14 40 14-30 4-41 31z" fill="#101a30" stroke="#3269c4" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M61 87Q60 47 108 42q47 2 52 46l-9 58H70z" fill="#d99a70" stroke="#713e35" stroke-width="3"/>
-    <path d="M62 78q23-19 47-18 25 0 49 17l-5 17q-20-11-43-10-24 0-45 11z" fill="#101a30"/>
-    <path d="M75 100l21-7 12 9-22 8zM126 102l19-9 10 8-20 10z" fill="#fff" stroke="#1b2b48" stroke-width="2"/>
-    <path d="M84 101l13-3M132 101l13-3" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
-    <path d="M103 128q10 8 21-1" fill="none" stroke="#713e35" stroke-width="3" stroke-linecap="round"/>
-    <path d="M64 151l-31 34 22 22 33-28M154 151l34 26-15 28-34-22" fill="#d99a70" stroke="#713e35" stroke-width="3"/>
-    <path d="M70 145q40-23 80 0l28 99-68 30-67-30z" fill="url(#boySuit)" stroke="#071c43" stroke-width="4"/>
-    <path d="M83 146l27 30 27-30 17 18-21 26 4 75h-54l4-75-21-26z" fill="#eaf6ff" stroke="#7ab8ff" stroke-width="3"/>
-    <path d="M110 176v82" stroke="#e1b85e" stroke-width="5"/>
-    <path d="M48 241l62 18 62-18 14 26-76 25-76-25z" fill="#e1b85e" stroke="#8c672d" stroke-width="3"/>
-    <path d="M75 266l-5 34h27l13-34M145 266l5 34h-27l-13-34" fill="#152b4c" stroke="#071c43" stroke-width="4"/>
-    <path d="M60 60l-20-13 25 3M158 55l27-14-19 27" fill="none" stroke="#56cfff" stroke-width="5" stroke-linecap="round"/>
-  </svg>
-  <div class="boy-energy-orb"><span>✦</span></div>
-  <div class="boy-anime-caption">HÉROS · ÉNERGIE · AVENTURE</div>
-</div>
+
 <div class="adult-man-effects" aria-hidden="true">
  <span class="man-orbit"></span><span class="man-line"></span><span class="man-diamond">◇</span><span class="man-glint">✦</span><span class="man-glint second">✧</span>
 </div>
@@ -668,13 +636,31 @@ button:not(.audience-option):hover{box-shadow:0 8px 22px rgba(168,135,75,.16)}
  </svg><div><strong>La muse enchantée</strong><small>HÉROÏNE ORIGINALE</small></div></div>
 </section>
 
-<section class="boy-goku-showcase" aria-label="Animation de Son Goku pour la collection garçon">
-  <img class="boy-goku-art" src="https://media1.tenor.com/m/Xgj1l2JfW5UAAAAd/goku-transformation.gif" alt="Son Goku en pleine transformation Super Saiyan, animation en boucle" loading="eager" decoding="async" referrerpolicy="no-referrer">
+<section class="boy-goku-showcase boy-anime-showcase" aria-label="Son Goku — transformation">
+  <img class="boy-goku-art" src="https://media1.tenor.com/m/Xgj1l2JfW5UAAAAd/goku-transformation.gif" alt="Son Goku en transformation Super Saiyan" loading="eager" decoding="async" referrerpolicy="no-referrer">
   <div class="boy-goku-copy">
-    <p class="kicker">UNIVERS GARÇON · DRAGON BALL</p>
+    <p class="kicker">DRAGON BALL · SON GOKU</p>
     <h2>LA PUISSANCE <em>SE RÉVEILLE.</em></h2>
-    <p>Retrouve l’énergie de Son Goku dans une animation dédiée à l’univers garçon, sans recouvrir les vêtements ni bloquer la navigation.</p>
-    <span class="boy-goku-label">SON GOKU · SUPER SAIYAN</span>
+    <p>Son Goku libère toute son énergie dans une première scène animée en plein écran.</p>
+    <span class="boy-goku-label">GOKU · TRANSFORMATION</span>
+  </div>
+</section>
+<section class="boy-goku-showcase boy-anime-showcase boy-vegeta-showcase" aria-label="Vegeta — transformation">
+  <img class="boy-goku-art" src="https://media1.tenor.com/m/-IzdO0bxmqsAAAAd/vegeta-super.gif" alt="Vegeta en Super Saiyan" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <div class="boy-goku-copy">
+    <p class="kicker">DRAGON BALL · LE PRINCE DES SAIYANS</p>
+    <h2>VEGETA <em>ENTRE EN SCÈNE.</em></h2>
+    <p>Une scène différente consacrée à Vegeta, avec sa propre animation et son aura.</p>
+    <span class="boy-goku-label">VEGETA · SUPER SAIYAN</span>
+  </div>
+</section>
+<section class="boy-goku-showcase boy-anime-showcase boy-goku-power-showcase" aria-label="Son Goku — montée en puissance">
+  <img class="boy-goku-art" src="https://media.tenor.com/TwjM4RJMcB0AAAAM/super-saiyan-transformation.gif" alt="Son Goku qui monte en puissance" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <div class="boy-goku-copy">
+    <p class="kicker">DRAGON BALL · SON GOKU</p>
+    <h2>UN AUTRE <em>NIVEAU DE PUISSANCE.</em></h2>
+    <p>Une deuxième animation de Goku, différente de la première, pour varier les scènes dans la collection garçon.</p>
+    <span class="boy-goku-label">GOKU · POWER UP</span>
   </div>
 </section>
 

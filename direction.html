@@ -114,7 +114,7 @@ const moduleInfo={
 };
 const safe=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function renderModule(key){
- if(key==='staff'){workspace.classList.remove('hidden');$('staff').scrollIntoView({behavior:'smooth'});return}
+ if(key==='staff'){workspace.classList.remove('hidden');$('organisation').scrollIntoView({behavior:'smooth'});return}
  if(key==='accounts'){workspace.classList.remove('hidden');workspace.innerHTML='<h2>Comptes & accès</h2><p>Comptes et rôles actuellement enregistrés dans Supabase.</p><div class="notice">La création ou la suppression d’identifiants doit passer par l’administration sécurisée des utilisateurs. Aucun mot de passe n’est affiché ici.</div>';$('staff').scrollIntoView({behavior:'smooth'});return}
  const cfg=moduleInfo[key];if(!cfg)return;
  workspace.classList.remove('hidden');

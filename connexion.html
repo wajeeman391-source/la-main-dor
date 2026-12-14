@@ -46,7 +46,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const SUPABASE_URL='https://krakfdkptwlamaqdbjae.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_T8d8_K_yHAVtqY3mjGa7XQ_WSkFvh-J';
 const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-const status=document.getElementById('setup-status'),choices=document.getElementById('director-access'),dashboard=document.getElementById('employee-dashboard');
+const status=document.getElementById('setup-status'),choices=document.getElementById('director-access'),employeeAccess=document.getElementById('employee-access'),dashboard=document.getElementById('employee-dashboard');
 let selectedDirector=null;
 document.querySelectorAll('[data-profile]').forEach(card=>card.addEventListener('click',()=>{
  selectedDirector={name:card.dataset.profile,scope:card.dataset.scope};
@@ -61,7 +61,7 @@ function msg(form,text){form.querySelector('.message').textContent=text}
 async function employeeSession(user){
  const {data,error}=await supabase.from('team_profiles').select('full_name,role').eq('user_id',user.id).single();
  if(error||!data||data.role!=='employee'){await supabase.auth.signOut();status.textContent='Aucun profil salarié valide ne correspond à ce compte. Contacte la direction.';return}
- choices.hidden=true;dashboard.hidden=false;document.getElementById('welcome').textContent='Bienvenue, '+data.full_name;document.getElementById('role-label').textContent='ESPACE SALARIÉ';status.textContent='Tu es connecté à ton espace personnel.';
+ choices.hidden=true;employeeAccess.hidden=true;dashboard.hidden=false;document.getElementById('welcome').textContent='Bienvenue, '+data.full_name;document.getElementById('role-label').textContent='ESPACE SALARIÉ';status.textContent='Tu es connecté à ton espace personnel.';
 }
 document.querySelectorAll('.form').forEach(form=>form.addEventListener('submit',async e=>{
  e.preventDefault();const button=form.querySelector('button');button.disabled=true;msg(form,'Vérification sécurisée…');
@@ -80,7 +80,7 @@ document.querySelectorAll('.form').forEach(form=>form.addEventListener('submit',
  }
  await employeeSession(data.user);
 }));
-document.getElementById('signout').addEventListener('click',async()=>{await supabase.auth.signOut();dashboard.hidden=true;choices.hidden=false;status.textContent='Tu es déconnecté.'});
+document.getElementById('signout').addEventListener('click',async()=>{await supabase.auth.signOut();dashboard.hidden=true;choices.hidden=false;employeeAccess.hidden=false;status.textContent='Tu es déconnecté.'});
 const {data:{session}}=await supabase.auth.getSession();if(session?.user){const {data:existing}=await supabase.from('team_profiles').select('full_name,role').eq('user_id',session.user.id).single();if(existing?.role==='employee')await employeeSession(session.user);else{await supabase.auth.signOut();}}
 status.textContent='Connexion sécurisée prête. Utilise les identifiants de ton compte personnel.';
 </script>

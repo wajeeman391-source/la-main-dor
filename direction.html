@@ -9,7 +9,20 @@ body{background:#f5f3ed}.direction-shell{display:grid;grid-template-columns:258p
 @media(max-width:780px){.direction-shell{grid-template-columns:1fr}.sidebar{min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:15px}.side-brand,.side-bottom{grid-column:1/-1}.side-label{grid-column:1/-1;margin:10px 8px 3px}.dashboard-content{padding:18px 13px 35px}.dash-top{align-items:flex-start;flex-direction:column}.dash-actions{flex-wrap:wrap}.welcome{display:flex;flex-direction:column;align-items:flex-start}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-two{grid-template-columns:1fr}.dash-section{padding:16px}.chart-bars{gap:3px}.bar-group small{font-size:8px}.stock-list>div{grid-template-columns:1fr auto}.stock-list>div span{grid-column:1}.stock-list>div button{grid-column:2;grid-row:1/3}.dash-footer{flex-wrap:wrap}}
 @media(max-width:430px){.kpi-grid{grid-template-columns:1fr 1fr}.kpi{padding:13px 10px}.kpi strong{font-size:19px}.demo-label{font-size:8px}.section-head{align-items:flex-start;flex-direction:column}.chart-panel{padding-left:38px}.chart-legend{left:38px}.side-link{font-size:11px;padding:9px 7px}}
 </style></head><body><div class="top"></div><header><div><div class="brand">LA MAIN <span>D’OR</span></div><div class="eyebrow">Espace confidentiel · Direction</div></div><div class="header-right"><span id="boss-email">Vérification du compte…</span><button id="logout">Déconnexion</button></div></header>
-<main id="dashboard" class="hidden">
+<div id="boot-panel" class="boot-panel"><div class="boot-card"><div class="eyebrow">LA MAIN D’OR · BUREAU DE DIRECTION</div><h1>Ouverture de votre espace…</h1><p id="boot-message">Vérification sécurisée de votre session. Cela peut prendre quelques secondes.</p><a href="./connexion.html">Retour à la connexion</a></div></div>
+<style>
+.boot-panel{min-height:75vh;display:grid;place-items:center;padding:30px;background:#f5f3ed}.boot-card{max-width:560px;width:100%;padding:38px;background:#fffefa;border:1px solid #ded8cc;text-align:center}.boot-card h1{font:32px Georgia,serif;color:#191916}.boot-card p{color:#77736a;font:13px/1.7 Arial;margin:14px 0 24px}.boot-card a{display:inline-block;background:#191916;color:#fff;text-decoration:none;padding:13px 18px;font:10px Arial;letter-spacing:.1em;text-transform:uppercase}
+</style>
+<script>
+(function(){
+ var panel=document.getElementById('boot-panel'),message=document.getElementById('boot-message');
+ window.__maindorBootReady=false;
+ window.__maindorBootDone=function(){window.__maindorBootReady=true;if(panel)panel.style.display='none';};
+ window.addEventListener('unhandledrejection',function(){if(!window.__maindorBootReady&&message){message.textContent='La vérification de votre compte n’a pas abouti. Rechargez la page ou reconnectez-vous. Votre compte et vos données ne sont pas supprimés.';}});
+ window.addEventListener('error',function(e){if(!window.__maindorBootReady&&message&&e.target&&e.target.tagName==='SCRIPT'){message.textContent='Le service de connexion ne se charge pas. Vérifiez votre connexion Internet, puis réessayez.';}});
+ setTimeout(function(){if(!window.__maindorBootReady&&message){message.textContent='Le chargement prend trop de temps. Rechargez la page ou retournez à la connexion.';}},9000);
+})();
+</script>\n<main id="dashboard" class="hidden">
 <div class="direction-shell">
 <aside class="sidebar">
  <div class="side-brand"><span class="side-monogram">OR</span><div><b id="side-name">Oussama REBAA</b><small id="side-role">Fondateur et PDG</small></div></div>
@@ -72,7 +85,7 @@ import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2
 const client=createClient('https://krakfdkptwlamaqdbjae.supabase.co','sb_publishable_T8d8_K_yHAVtqY3mjGa7XQ_WSkFvh-J');
 const $=id=>document.getElementById(id);
 $('today').textContent=new Intl.DateTimeFormat('fr-FR',{dateStyle:'long'}).format(new Date());
-function deny(){ $('dashboard').classList.add('hidden');$('blocked').classList.remove('hidden'); }
+function deny(){ $('dashboard').classList.add('hidden');$('blocked').classList.remove('hidden');window.__maindorBootDone(); }
 const {data:{session}}=await client.auth.getSession();
 if(!session){deny()}else{
  $('boss-email').textContent=session.user.email||'Compte direction';
@@ -83,7 +96,7 @@ if(!session){deny()}else{
   $('side-name').textContent=own.full_name||'Direction';
   $('side-role').textContent=own.role==='boss'?(own.full_name==='Oussama REBAA'?'Fondateur et PDG':'Directeur général'):'Direction';
   $('welcome-role').textContent=(own.full_name==='Oussama REBAA'?'Fondateur et PDG':'Directeur général')+' · période analysée : Exercice 2026 (cumul). Données arrêtées au 14/12/2026.';
-  $('dashboard').classList.remove('hidden');
+  $('dashboard').classList.remove('hidden');window.__maindorBootDone();
   const {data:team,error}=await client.from('team_profiles').select('full_name,role,created_at').order('created_at',{ascending:true});
   if(error){$('staff-list').innerHTML='<tr><td colspan="3">Impossible de charger l’annuaire. Vérifie la politique SQL de lecture direction.</td></tr>';$('status').textContent='Le compte direction est reconnu, mais la lecture de l’annuaire nécessite la mise à jour SQL indiquée dans la conversation.';}
   else{

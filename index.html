@@ -827,8 +827,15 @@ body[data-audience="garcon"] .future-toolbar select{background:#fffefa!important
  }
  window.maindorApplyAudience=applyAudience;
  document.querySelectorAll('[data-audience-choice]').forEach(button=>button.addEventListener('click',()=>applyAudience(button.dataset.audienceChoice)));
- /* Restaurer automatiquement la collection choisie lors de la visite précédente */
- try{const savedAudience=localStorage.getItem('maindor-audience');if(labels[savedAudience])applyAudience(savedAudience);}catch(e){}
+ /* Toujours demander le choix Fille / Garçon à chaque nouvelle ouverture.
+    Aucun univers animé ne s'affiche avant le clic de l'utilisateur. */
+ try{localStorage.removeItem('maindor-audience')}catch(e){}
+ document.body.removeAttribute('data-audience');
+ document.querySelectorAll('.boy-anime-showcase').forEach(scene=>{
+  scene.hidden=true;
+  scene.style.setProperty('display','none','important');
+  scene.setAttribute('aria-hidden','true');
+ });
  document.getElementById('child-back')?.addEventListener('click',()=>{if(childGate)childGate.hidden=true;if(gate)gate.hidden=false;});
  document.getElementById('change-audience')?.addEventListener('click',()=>{if(childGate)childGate.hidden=true;if(gate)gate.hidden=false});
 })();

@@ -425,7 +425,7 @@ body[data-audience="fille"] .girl-manga-center{position:relative;z-index:1;text-
 
 /* GOKU — animation localisée dans la page, jamais en plein écran */
 .boy-goku-showcase{display:none;position:relative;isolation:isolate;min-height:290px;overflow:hidden;align-items:center;justify-content:center;gap:clamp(18px,4vw,55px);padding:30px 7%;background:radial-gradient(ellipse at 68% 50%,#173d78 0%,#101b31 42%,#0d111b 100%);color:#fff;border-block:1px solid #b5965b}
-body[data-audience="garcon"] .boy-goku-showcase{display:flex}
+body[data-audience="garcon"] .boy-goku-showcase{display:flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:2}
 .boy-goku-showcase:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(115deg,transparent 0 42px,#67caff0b 43px 45px);pointer-events:none}
 .boy-goku-art{width:clamp(170px,25vw,300px);max-height:230px;object-fit:contain;filter:drop-shadow(0 0 18px #3b9eff99);animation:gokuHover 3.2s ease-in-out infinite}
 .boy-goku-copy{max-width:440px;text-align:left}
@@ -653,7 +653,7 @@ button:not(.audience-option):hover{box-shadow:0 8px 22px rgba(168,135,75,.16)}
 </section>
 
 <section class="boy-goku-showcase" aria-label="Animation de Son Goku pour la collection garçon">
-  <img class="boy-goku-art" src="https://media1.tenor.com/m/Xgj1l2JfW5UAAAAd/goku-transformation.gif" alt="Son Goku en pleine transformation Super Saiyan, animation en boucle" loading="lazy" decoding="async">
+  <img class="boy-goku-art" src="https://media1.tenor.com/m/Xgj1l2JfW5UAAAAd/goku-transformation.gif" alt="Son Goku en pleine transformation Super Saiyan, animation en boucle" loading="eager" decoding="async" referrerpolicy="no-referrer">
   <div class="boy-goku-copy">
     <p class="kicker">UNIVERS GARÇON · DRAGON BALL</p>
     <h2>LA PUISSANCE <em>SE RÉVEILLE.</em></h2>

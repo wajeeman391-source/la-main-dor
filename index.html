@@ -360,6 +360,10 @@ body[data-audience="homme"] .future-toolbar input,body[data-audience="homme"] .f
 @media(max-width:420px){.audience-gate{padding:18px}.audience-options{gap:9px}.audience-option{min-height:165px;padding:16px 8px}.audience-enter{font-size:7px}}
 
 
+/* Les personnages et effets flottants plein écran sont désactivés.
+   Les animations intégrées aux sections et aux cartes restent actives. */
+.girl-cartoon-world,.boy-anime-world,.adult-man-effects,.adult-woman-effects{display:none!important}
+
 /* Univers animé réservé à la collection Fille */
 .girl-cartoon-world{display:none;position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
 body[data-audience="fille"] .girl-cartoon-world{display:block}
